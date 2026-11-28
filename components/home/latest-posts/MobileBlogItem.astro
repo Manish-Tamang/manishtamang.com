@@ -23,7 +23,7 @@ const { id, data } = Astro.props.post
       <h3 class="truncate text-sm font-subsection text-heading">{data.title}</h3>
       <ArrowUpRight class="size-3 shrink-0 text-muted-foreground" />
     </div>
-    <p class="line-clamp-1 text-xs text-muted-foreground">{data.description}</p>
-    <time datetime={data.date.toISOString()} class="block text-xs text-muted-foreground tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
+    <p class="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{data.description}</p>
+    <time datetime={data.date.toISOString()} class="mt-0.5 block text-xs text-muted-foreground tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
   </div>
 </a>
