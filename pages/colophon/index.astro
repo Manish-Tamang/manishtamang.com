@@ -183,7 +183,16 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       <Link href="https://www.websitecarbon.com/website/manishtamang-com/">Website Carbon</Link>, and appears to run on
       sustainable energy.
     </p>
-    <div id="wcb" class="carbonbadge mt-4"></div>
+    <a
+      href="https://www.websitecarbon.com/website/manishtamang-com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-4 inline-flex text-[15px] leading-[1.15] font-[-apple-system,BlinkMacSystemFont,sans-serif] no-underline"
+      aria-label="A+ carbon rating on Website Carbon"
+    >
+      <span class="min-w-[8.2em] rounded-l-[0.3em] border-[0.13em] border-r-0 border-[#00ffbc] bg-white px-[0.5em] py-[0.3em] text-center text-[#0e11a8]">A+ carbon rating</span>
+      <span class="rounded-r-[0.3em] border-[0.13em] border-l-0 border-[#0e11a8] bg-[#0e11a8] px-[0.5em] py-[0.3em] font-bold text-white dark:border-[#00ffbc] dark:bg-[#00ffbc] dark:text-[#0e11a8]">Website Carbon</span>
+    </a>
   </section>
 
   <section class={section}>
@@ -226,11 +235,6 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
     />
   </a>
 </StoryLayout>
-
-<script is:inline>
-  document.getElementById("wcb")?.classList.toggle("wcb-d", document.documentElement.classList.contains("dark"))
-</script>
-<script is:inline src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
 
 <script>
   // Keep the day count current between deploys (same maths as the frontmatter)
