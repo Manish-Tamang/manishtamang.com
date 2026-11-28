@@ -31,13 +31,12 @@ const rotations = ["-rotate-3", "rotate-1", "rotate-3"]
     )}
     <div class="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
   </div>
-  <!-- Badge row 18 + 12, title 2×25 + 6, description 3×22: fills the 156px under the cover -->
   <div class="flex flex-1 flex-col rounded-b-xl border-t border-border bg-white p-5 dark:bg-[#1C1C1C]">
-    <div class="mb-3 flex items-center justify-between">
-      <span class="rounded-sm bg-muted px-1.5 text-xs font-medium text-muted-foreground">Blog</span>
-      <time datetime={data.date.toISOString()} class="text-xs text-muted-foreground tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
+    <div class="mb-3 flex items-center justify-between text-xs leading-[1.125rem] text-muted-foreground">
+      <span class="rounded-sm bg-muted px-1.5 font-medium">Blog</span>
+      <time datetime={data.date.toISOString()} class="tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
     </div>
-    <h3 class="mb-1.5 line-clamp-2 font-subsection text-heading">{data.title}</h3>
-    <p class="line-clamp-3 text-sm text-muted-foreground">{data.description}</p>
+    <h3 class="mb-1 line-clamp-2 text-base leading-[1.375rem] tracking-[-0.011em] font-subsection text-heading">{data.title}</h3>
+    <p class="line-clamp-3 text-[0.8125rem]/[1.125rem] tracking-[-0.003em] text-muted-foreground">{data.description}</p>
   </div>
 </a>
