@@ -177,6 +177,16 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
   </section>
 
   <section class={section}>
+    <h2 class={sectionTitle}>Carbon footprint</h2>
+    <p class="text-sm">
+      This website gets an A+ carbon rating from{" "}
+      <Link href="https://www.websitecarbon.com/website/manishtamang-com/">Website Carbon</Link>, and appears to run on
+      sustainable energy.
+    </p>
+    <div id="wcb" class="carbonbadge mt-4"></div>
+  </section>
+
+  <section class={section}>
     <h2 class={sectionTitle}>Acknowledgements</h2>
     <p class="text-sm">
       Thanks to{" "}
@@ -216,6 +226,11 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
     />
   </a>
 </StoryLayout>
+
+<script is:inline>
+  document.getElementById("wcb")?.classList.toggle("wcb-d", document.documentElement.classList.contains("dark"))
+</script>
+<script is:inline src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
 
 <script>
   // Keep the day count current between deploys (same maths as the frontmatter)
