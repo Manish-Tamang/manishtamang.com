@@ -98,8 +98,8 @@ const toolButton = "flex size-7 cursor-pointer items-center justify-center round
       <p class="text-sm text-muted-foreground">Log in to leave a message and join the building of this space.</p>
     </div>
     <div class="mt-4 grid grid-cols-2 gap-3">
-      <Button variant="outline" data-sign-in="github" class="h-10 gap-2 rounded-md border-transparent bg-background text-sm hover:border-transparent"><GitHub class="size-4" /> GitHub</Button>
-      <Button variant="outline" data-sign-in="google" class="h-10 gap-2 rounded-md border-transparent bg-background text-sm hover:border-transparent"><Google class="size-4" /> Google</Button>
+      <Button variant="outline" data-sign-in="github" data-umami-event="guestbook-sign-in" data-umami-event-provider="github" class="h-10 gap-2 rounded-md border-transparent bg-background text-sm hover:border-transparent"><GitHub class="size-4" /> GitHub</Button>
+      <Button variant="outline" data-sign-in="google" data-umami-event="guestbook-sign-in" data-umami-event-provider="google" class="h-10 gap-2 rounded-md border-transparent bg-background text-sm hover:border-transparent"><Google class="size-4" /> Google</Button>
     </div>
   </WashFrame>
 )}

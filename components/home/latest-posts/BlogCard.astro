@@ -16,6 +16,9 @@ const rotations = ["-rotate-3", "rotate-1", "rotate-3"]
 
 <a
   href={`/blog/${id}`}
+  data-umami-event="post-click"
+  data-umami-event-slug={id}
+  data-umami-event-from="home-cards"
   class:list={[
     "group relative flex h-[340px] w-[260px] flex-col rounded-xl border border-border/50 bg-white shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:z-30 hover:-translate-y-8 hover:scale-105 hover:rotate-0 dark:bg-[#1C1C1C]",
     rotations[index % rotations.length],

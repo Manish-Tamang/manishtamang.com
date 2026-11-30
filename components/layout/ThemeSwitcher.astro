@@ -165,6 +165,7 @@
       localStorage.setItem("theme", toggle.checked ? "dark" : "light")
     } catch {}
     apply(toggle.checked)
+    window.umami?.track("theme-toggle", { to: toggle.checked ? "dark" : "light" })
   })
 
   // Follow the OS until a choice has been made

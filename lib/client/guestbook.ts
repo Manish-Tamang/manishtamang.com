@@ -116,6 +116,7 @@ form?.addEventListener("submit", async (event) => {
       const result = await response.json().catch(() => ({}));
       throw new Error(result.error);
     }
+    window.umami?.track("guestbook-post", { image: Boolean(attachment_url) });
     input.value = "";
     // Clears the rich editor too (lib/client/rich-editor.ts)
     form.dispatchEvent(new Event("guestbook:reset"));

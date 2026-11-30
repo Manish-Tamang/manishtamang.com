@@ -122,7 +122,7 @@ const choice =
         <p class="mx-auto max-w-sm text-sm text-muted-foreground">
           The quickest way to start a conversation is a free 30-minute consultation.
         </p>
-        <Button href={PUBLIC_CALENDLY_URL} target="_blank" rel="noopener noreferrer" variant="secondary" class="mt-4 h-10 text-sm">
+        <Button href={PUBLIC_CALENDLY_URL} target="_blank" rel="noopener noreferrer" variant="secondary" data-umami-event="contact-book-call" class="mt-4 h-10 text-sm">
           Book a 30-min call <ArrowUpRight class="size-4" />
         </Button>
       </section>
@@ -131,7 +131,7 @@ const choice =
 
   <p class="mt-8 text-center text-sm text-muted-foreground">
     You can also reach me directly at<br />
-    <Link href={`mailto:${email}`} class="font-subsection">{email}</Link>
+    <Link href={`mailto:${email}`} data-umami-event="contact-email-click" class="font-subsection">{email}</Link>
   </p>
 
   <Fragment slot="note">
@@ -208,6 +208,7 @@ const choice =
         const data = await response.json().catch(() => ({}))
         if (!response.ok || !data.success) throw new Error(data.message)
 
+        window.umami?.track("contact-submit", { category: String(fields.category ?? "") })
         form.reset()
         pickedEmotion = null
         status.textContent = "Message sent. Thank you!"
