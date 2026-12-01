@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import blogViews from "@/data/blog/views.json"
+import { plainBody } from "./markdown"
 
 export type Post = CollectionEntry<"blog">
 
@@ -20,9 +21,9 @@ export async function getDevDrafts() {
 /** View count at build time; the post page swaps in the live one from /api/blog-views. */
 export const viewCount = (post: Post) => (blogViews as Record<string, number>)[post.id] ?? 0
 
-/** Rough reading time from the raw MDX body (code counts as words too). */
+/** Rough reading time from the post's Markdown, without imports or demos (code counts as words too). */
 export function readingTime(post: { body?: string }) {
-  const words = (post.body ?? "").split(/\s+/).filter(Boolean).length
+  const words = plainBody(post.body ?? "").split(/\s+/).filter(Boolean).length
   return Math.max(1, Math.round(words / 220))
 }
 

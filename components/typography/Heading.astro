@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types"
 
 type Level = 1 | 2 | 3 | 4
-type Size = "4xl" | "3xl" | "2xl" | "xl" | "lg" | "base"
+type Size = "4xl" | "3xl" | "title" | "2xl" | "xl" | "lg" | "base"
 
 export interface Props extends HTMLAttributes<"h1"> {
   level?: Level
@@ -25,6 +25,7 @@ const { level = 2, size = defaultSize[level], class: className, ...rest } = Astr
 const sizes: Record<Size, string> = {
   "4xl": "text-3xl sm:text-4xl",
   "3xl": "text-2xl sm:text-3xl",
+  title: "text-[1.75rem]/[2.25rem] tracking-[-0.022em] text-balance sm:text-2xl",
   "2xl": "text-2xl",
   xl: "text-xl",
   lg: "text-lg",

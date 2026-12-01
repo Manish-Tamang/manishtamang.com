@@ -1,0 +1,171 @@
+---
+import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+import Check from "@/components/icons/Check.astro"
+import ChevronDown from "@/components/icons/ChevronDown.astro"
+import Claude from "@/components/icons/Claude.astro"
+import Copy from "@/components/icons/Copy.astro"
+import Grok from "@/components/icons/Grok.astro"
+import Markdown from "@/components/icons/Markdown.astro"
+import OpenAI from "@/components/icons/OpenAI.astro"
+import Perplexity from "@/components/icons/Perplexity.astro"
+import { site } from "@/lib/site"
+
+interface Props {
+  title: string
+  markdown: string
+}
+
+const { title, markdown } = Astro.props
+const markdownUrl = new URL(markdown, site.url).href
+const prompt = encodeURIComponent(`Read "${title}" from ${markdownUrl} so I can ask questions about it.`)
+
+const assistants = [
+  { name: "ChatGPT", Icon: OpenAI, href: `https://chatgpt.com/?hints=search&q=${prompt}` },
+  { name: "Claude", Icon: Claude, href: `https://claude.ai/new?q=${prompt}` },
+  { name: "Perplexity", Icon: Perplexity, href: `https://www.perplexity.ai/search/new?q=${prompt}` },
+  { name: "Grok", Icon: Grok, href: `https://grok.com/?q=${prompt}` },
+]
+
+const item =
+  "flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left text-heading transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+const hint = "block text-xs text-muted-foreground"
+---
+
+<div class="relative" data-page-actions data-markdown={markdown}>
+  <div class="inline-flex h-7 items-stretch rounded-full border border-border text-sm text-heading">
+    <button
+      type="button"
+      data-copy
+      class="inline-flex items-center gap-1.5 rounded-l-full pr-2 pl-2.5 transition-colors hover:bg-muted"
+    >
+      <Copy class="size-3.5" data-copy-icon />
+      <Check class="hidden size-3.5" data-check-icon />
+      <span data-copy-label>Copy page</span>
+    </button>
+    <button
+      type="button"
+      data-toggle
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="More ways to read this post"
+      class="inline-flex items-center rounded-r-full border-l border-border px-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-heading"
+    >
+      <ChevronDown class="size-3.5" />
+    </button>
+  </div>
+
+  <div
+    data-menu
+    role="menu"
+    hidden
+    class="absolute right-0 z-40 mt-2 w-68 rounded-lg border border-border bg-background p-1 text-sm shadow-[0_8px_24px_rgb(0_0_0/0.08)]"
+  >
+    <button type="button" role="menuitem" data-copy class={item}>
+      <Copy class="mt-[3px] size-4 flex-none text-muted-foreground" />
+      <span class="flex-1">
+        Copy page
+        <span class={hint}>As Markdown, ready to paste into any AI chat</span>
+      </span>
+    </button>
+    <a role="menuitem" href={markdown} target="_blank" class={item}>
+      <Markdown class="mt-[3px] size-4 flex-none text-muted-foreground" />
+      <span class="flex-1">
+        View as Markdown
+        <span class={hint}>Plain text of this post</span>
+      </span>
+    </a>
+    <div class="my-1 border-t border-border" role="separator"></div>
+    {
+      assistants.map(({ name, Icon, href }) => (
+        <a role="menuitem" href={href} target="_blank" rel="noopener" class:list={[item, "group"]}>
+          <Icon class="mt-[3px] size-4 flex-none text-muted-foreground" />
+          <span class="flex-1">
+            Open in {name}
+            <span class={hint}>Ask questions about this post</span>
+          </span>
+          <ArrowUpRight class="mt-1 size-3 flex-none text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-page-actions]")) {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!
+    const menu = root.querySelector<HTMLElement>("[data-menu]")!
+    const label = root.querySelector<HTMLElement>("[data-copy-label]")!
+    const copyIcon = root.querySelector<SVGElement>("[data-copy-icon]")!
+    const checkIcon = root.querySelector<SVGElement>("[data-check-icon]")!
+    const items = () => [...menu.querySelectorAll<HTMLElement>("[role=menuitem]")]
+    let reset: number | undefined
+
+    const setOpen = (open: boolean, focus = false) => {
+      menu.hidden = !open
+      toggle.setAttribute("aria-expanded", String(open))
+      if (open && focus) items()[0]?.focus()
+    }
+
+    const showResult = (text: string, copied: boolean) => {
+      label.textContent = text
+      copyIcon.classList.toggle("hidden", copied)
+      checkIcon.classList.toggle("hidden", !copied)
+      clearTimeout(reset)
+      reset = window.setTimeout(() => showResult("Copy page", false), 2000)
+    }
+
+    const copy = async () => {
+      const markdown = fetch(root.dataset.markdown!).then((response) => {
+        if (!response.ok) throw new Error(`Markdown ${response.status}`)
+        return response.text()
+      })
+      try {
+        // Safari only allows the write while the click is still "active", so hand it the pending text
+        if (typeof ClipboardItem !== "undefined") {
+          const blob = markdown.then((text) => new Blob([text], { type: "text/plain" }))
+          await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
+        } else {
+          await navigator.clipboard.writeText(await markdown)
+        }
+        showResult("Copied", true)
+      } catch {
+        showResult("Couldn't copy", false)
+      }
+    }
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as Element
+      if (target.closest("[data-toggle]")) return setOpen(menu.hidden)
+      if (target.closest("[data-copy]")) {
+        setOpen(false)
+        copy()
+      } else if (target.closest("[role=menuitem]")) {
+        setOpen(false)
+      }
+    })
+
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault()
+        setOpen(true, true)
+      }
+    })
+
+    menu.addEventListener("keydown", (event) => {
+      const list = items()
+      const index = list.indexOf(document.activeElement as HTMLElement)
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault()
+        const step = event.key === "ArrowDown" ? 1 : -1
+        list[(index + step + list.length) % list.length]?.focus()
+      } else if (event.key === "Escape") {
+        setOpen(false)
+        toggle.focus()
+      }
+    })
+
+    document.addEventListener("click", (event) => {
+      if (!root.contains(event.target as Node)) setOpen(false)
+    })
+  }
+</script>

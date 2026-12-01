@@ -8,7 +8,9 @@ import MdxImage from "@/components/blog/MdxImage.astro"
 import Badge from "@/components/ui/Badge.astro"
 import Prose from "@/components/typography/Prose.astro"
 import Separator from "@/components/ui/Separator.astro"
+import PageActions from "@/components/blog/PageActions.astro"
 import { formatDate, getDevDrafts, getPosts, readingTime, viewCount, type Post } from "@/lib/blog"
+import { markdownPath } from "@/lib/blog/markdown"
 import { blogPostingJsonLd, toJsonLd } from "@/lib/seo"
 import { site } from "@/lib/site"
 
@@ -35,10 +37,12 @@ const { post, newer, older } = Astro.props
 const { data } = post
 const { Content } = await render(post)
 const description = data.metaDescription ?? data.description
+const markdown = markdownPath(post)
 ---
 
 <PageLayout
   column
+  headingSize="title"
   heading={data.title}
   title={data.title}
   description={description}
@@ -47,6 +51,7 @@ const description = data.metaDescription ?? data.description
 >
   <Fragment slot="head">
     <meta property="article:published_time" content={data.date.toISOString()} />
+    <link rel="alternate" type="text/markdown" href={markdown} title="This post as Markdown" />
     <script
       type="application/ld+json"
       set:html={toJsonLd(
@@ -62,15 +67,18 @@ const description = data.metaDescription ?? data.description
     />
   </Fragment>
 
-  <p class="-mt-6 mb-8 flex flex-wrap gap-x-2 text-sm text-muted-foreground">
-    <span>Published <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></span>
-    <span aria-hidden="true">·</span>
-    <span>{readingTime(post)} min read</span>
-    <span aria-hidden="true">·</span>
-    <span class="tabular-nums"><span data-views={post.id}>{viewCount(post).toLocaleString("en-GB")}</span> views</span>
-    {data.ai && <a href="/ai" title="Written with AI help"><Badge variant="accent">AI</Badge></a>}
-    {data.draft && <Badge variant="outline" title="Only visible in local dev">Draft</Badge>}
-  </p>
+  <div slot="meta" class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+    <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+      <span>Published <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></span>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime(post)} min read</span>
+      <span aria-hidden="true">·</span>
+      <span class="tabular-nums"><span data-views={post.id}>{viewCount(post).toLocaleString("en-GB")}</span> views</span>
+      {data.ai && <a href="/ai" title="Written with AI help"><Badge variant="accent">AI</Badge></a>}
+      {data.draft && <Badge variant="outline" title="Only visible in local dev">Draft</Badge>}
+    </p>
+    <PageActions title={data.title} markdown={markdown} />
+  </div>
 
   {
     data.cover && (

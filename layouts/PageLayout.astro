@@ -17,6 +17,7 @@ export interface Props extends BaseProps {
   column?: boolean
   /** Last-changed date (YYYY-MM-DD). Defaults to this page's entry in data/page-dates.ts. */
   updated?: string
+  headingSize?: "3xl" | "title"
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   column = false,
   title = heading,
   updated = pageUpdated[normalizePath(Astro.url.pathname)],
+  headingSize = "3xl",
   ...rest
 } = Astro.props
 
@@ -40,7 +42,8 @@ const updatedLabel = updated
     <div class:list={[column && "max-w-[37rem]"]}>
       <header class="mb-10">
         <Breadcrumbs current={heading} />
-        <Heading level={1}>{heading}</Heading>
+        <Heading level={1} size={headingSize}>{heading}</Heading>
+        <slot name="meta" />
         {updatedLabel && (
           <p class="mt-2 text-sm text-muted-foreground tabular-nums">
             <time datetime={updated}>{updatedLabel}</time>
