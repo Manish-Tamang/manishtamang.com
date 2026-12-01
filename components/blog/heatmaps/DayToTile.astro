@@ -1,0 +1,30 @@
+---
+import Demo from "../demo/Demo.astro"
+
+const examples = [
+  { date: "2026-11-15", count: 0, level: 0 },
+  { date: "2026-11-16", count: 2, level: 1 },
+  { date: "2026-11-17", count: 5, level: 2 },
+  { date: "2026-11-18", count: 8, level: 3 },
+  { date: "2026-11-19", count: 14, level: 4 },
+]
+const shades = ["rgba(107, 114, 128, 0.125)", "rgba(34, 197, 94, 0.25)", "rgba(34, 197, 94, 0.5)", "rgba(34, 197, 94, 0.75)", "rgb(34, 197, 94)"]
+---
+
+<Demo caption="Five days in the shared shape and the square each one becomes. Only level decides the colour.">
+  <div class="space-y-2 overflow-x-auto">
+    {
+      examples.map(({ date, count, level }) => (
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs whitespace-nowrap text-muted-foreground">
+            {"{ "}date: <span class="text-heading">"{date}"</span>, count: <span class="text-heading">{count}</span>, level:{" "}
+            <span class="font-semibold text-accent">{level}</span>
+            {" }"}
+          </span>
+          <span class="text-xs text-muted-foreground" aria-hidden="true">→</span>
+          <span class="size-4 flex-none rounded-[3px]" style={`background: ${shades[level]}`} title={`Level ${level}`} />
+        </div>
+      ))
+    }
+  </div>
+</Demo>

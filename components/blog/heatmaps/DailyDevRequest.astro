@@ -1,0 +1,30 @@
+---
+import NetworkPanel from "./NetworkPanel.astro"
+---
+
+<NetworkPanel
+  url="app.daily.dev/yourname"
+  filter="graphql"
+  requests={[
+    { name: "graphql", status: 200, type: "fetch" },
+    { name: "graphql", status: 200, type: "fetch" },
+    { name: "graphql", status: 200, type: "fetch", selected: true },
+    { name: "graphql", status: 200, type: "fetch" },
+  ]}
+  tabs={["Headers", "Payload", "Preview", "Response"]}
+  activeTab="Payload"
+  caption="An illustration of what to look for (your ID will be different). Click through the graphql requests until the Payload mentions userReadHistory; the id in its variables is your user ID."
+>
+  <p class="muted">Request Payload</p>
+  <p class="line">▾ {"{"}query: "…", variables: {"{"}…{"}"}{"}"}</p>
+  <p class="line indent">
+    <span class="key">query:</span> "query ReadingHistory(…) {"{"} <mark>userReadHistory</mark>(id: $id, after: $after, before:
+    $before) {"{"} date reads {"}"} … {"}"}"
+  </p>
+  <p class="line indent">▾ <span class="key">variables:</span></p>
+  <p class="line indent2"><span class="key">after:</span> "2025-11-13T00:00:00.000Z"</p>
+  <p class="line indent2"><span class="key">before:</span> "2026-11-20T00:00:00.000Z"</p>
+  <p class="line indent2">
+    <span class="key">id:</span> "<mark>a1B2c3D4e5F6g7H8</mark>"<span class="callout">your user ID</span>
+  </p>
+</NetworkPanel>

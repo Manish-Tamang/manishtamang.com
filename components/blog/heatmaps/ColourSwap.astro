@@ -1,0 +1,30 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+import MiniHeatmap from "./MiniHeatmap.astro"
+import { COLOURS, sampleDays } from "./sample"
+
+const days = sampleDays(11)
+const expected = 51 * 7 + new Date().getDay() + 1
+---
+
+<Demo
+  vars={{ "--heat": COLOURS.github }}
+  caption="One component, one set of sample data. Switching the colour prop is the only difference between the three graphs. Hover a square for its tooltip."
+>
+  <Tabs
+    slot="controls"
+    label="color"
+    var="--heat"
+    selected={COLOURS.github}
+    options={[
+      { label: "GitHub", value: COLOURS.github },
+      { label: "daily.dev", value: COLOURS.daily },
+      { label: "WakaTime", value: COLOURS.wakatime },
+    ]}
+  />
+  <MiniHeatmap days={days.slice(-expected)} size={8} />
+  <p class="mt-3 font-mono text-xs text-muted-foreground">
+    color="<output class="text-heading" data-var="--heat" data-raw>{COLOURS.github}</output>"
+  </p>
+</Demo>

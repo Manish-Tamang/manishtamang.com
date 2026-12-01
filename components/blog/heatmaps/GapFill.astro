@@ -1,0 +1,44 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+import MiniHeatmap from "./MiniHeatmap.astro"
+import { COLOURS, sampleDays } from "./sample"
+
+// Six weeks that end today, starting on a Sunday
+const weeks = sampleDays(7, 5 * 7 + new Date().getDay() + 1)
+const latest = weeks.at(-1)!.date
+const readDaysOnly = weeks.filter((day) => day.count > 0)
+---
+
+<Demo
+  state="api"
+  vars={{ "--heat": COLOURS.daily }}
+  caption="Six weeks of sample reads. With only the days you read, every square slides up into the wrong weekday and the latest day (ringed) lands far from the end. Filling in the empty days puts each one back on its own row."
+>
+  <Tabs
+    slot="controls"
+    label="Data"
+    selected="api"
+    options={[
+      { label: "What the API returns", value: "api" },
+      { label: "Every day filled in", value: "filled" },
+    ]}
+  />
+  <div class="view api">
+    <MiniHeatmap days={readDaysOnly} size={16} noun="read" highlight={latest} labels />
+  </div>
+  <div class="view filled">
+    <MiniHeatmap days={weeks} size={16} noun="read" highlight={latest} labels />
+  </div>
+</Demo>
+
+<style>
+  .view {
+    display: none;
+  }
+
+  :global([data-state="api"]) .api,
+  :global([data-state="filled"]) .filled {
+    display: block;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import Demo from "../demo/Demo.astro"
+
+interface Props {
+  color: string
+  labels: string[]
+  caption: string
+}
+
+const { color, labels, caption } = Astro.props
+const shades = ["rgba(107, 114, 128, 0.125)", `rgba(${color}, 0.25)`, `rgba(${color}, 0.5)`, `rgba(${color}, 0.75)`, `rgb(${color})`]
+---
+
+<Demo caption={caption}>
+  <div class="grid grid-cols-5 gap-2">
+    {
+      labels.map((label, level) => (
+        <div>
+          <span class="block h-6 rounded-[3px]" style={`background: ${shades[level]}`} />
+          <p class="mt-1.5 text-xs text-muted-foreground">Level {level}</p>
+          <p class="text-sm text-heading tabular-nums">{label}</p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

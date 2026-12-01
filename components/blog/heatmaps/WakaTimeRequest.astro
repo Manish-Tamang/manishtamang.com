@@ -1,0 +1,26 @@
+---
+import NetworkPanel from "./NetworkPanel.astro"
+
+const id = "1f2e3d4c-5b6a-4980-a1b2-c3d4e5f60718"
+---
+
+<NetworkPanel
+  url="wakatime.com/@yourname"
+  requests={[
+    { name: "@yourname", status: 200, type: "doc" },
+    { name: "app.js", status: 200, type: "script" },
+    { name: "public", path: `/api/v1/users/${id.slice(0, 8)}…/insights/days/public`, status: 200, type: "fetch", selected: true },
+    { name: "avatar.png", status: 200, type: "img" },
+  ]}
+  tabs={["Headers", "Preview", "Response"]}
+  activeTab="Headers"
+  caption="An illustration of what to look for (your ID will be different). Pick the request that ends in insights/days/public; the highlighted part of its URL is your user ID."
+>
+  <p class="muted">General</p>
+  <p class="line indent"><span class="key">Request URL:</span></p>
+  <p class="line indent2">
+    https://wakatime.com/api/v1/users/<mark>{id}</mark>/insights/days/public<span class="callout">your user ID</span>
+  </p>
+  <p class="line indent"><span class="key">Request Method:</span> GET</p>
+  <p class="line indent"><span class="key">Status Code:</span> 200 OK</p>
+</NetworkPanel>

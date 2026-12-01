@@ -1,0 +1,40 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+import MiniHeatmap from "./MiniHeatmap.astro"
+import { COLOURS, sampleDays } from "./sample"
+
+const days = sampleDays(5)
+const expected = 51 * 7 + new Date().getDay() + 1
+---
+
+<Demo
+  state="up"
+  vars={{ "--heat": COLOURS.wakatime }}
+  caption="Sample data. When WakaTime fails, its source returns an empty list and the graph swaps itself for one quiet line. Nothing else on the page notices."
+>
+  <Tabs
+    slot="controls"
+    label="WakaTime"
+    selected="up"
+    options={[
+      { label: "API working", value: "up" },
+      { label: "API down", value: "down" },
+    ]}
+  />
+  <div class="view up">
+    <MiniHeatmap days={days.slice(-expected)} size={8} noun="hour" />
+  </div>
+  <p class="view down min-h-[77px] text-sm text-muted-foreground">Coding graph is unavailable right now.</p>
+</Demo>
+
+<style>
+  .view {
+    display: none;
+  }
+
+  :global([data-state="up"]) .up,
+  :global([data-state="down"]) .down {
+    display: block;
+  }
+</style>

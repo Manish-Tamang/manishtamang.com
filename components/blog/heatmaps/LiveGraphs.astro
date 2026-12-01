@@ -1,0 +1,25 @@
+---
+import DashboardIsland from "@/components/dashboard/DashboardIsland.astro"
+import Demo from "../demo/Demo.astro"
+
+const graphs = [
+  { label: "GitHub contributions", section: "contributions" },
+  { label: "Articles read on daily.dev", section: "reading" },
+  { label: "Hours coded, from WakaTime", section: "codingDays" },
+] as const
+---
+
+<Demo caption="Live from my dashboard, not a screenshot. Hover a square to see its day.">
+  <div class="space-y-5">
+    {
+      graphs.map(({ label, section }) => (
+        <div>
+          <p class="mb-2 text-xs text-muted-foreground">{label}</p>
+          <DashboardIsland server:defer section={section}>
+            <div slot="fallback" class="h-[77px] animate-pulse rounded-lg bg-muted" />
+          </DashboardIsland>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

@@ -1,0 +1,45 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+import MiniHeatmap from "./MiniHeatmap.astro"
+import { sampleDays, WEEKDAYS } from "./sample"
+
+const days = sampleDays(3)
+const latest = days.at(-1)!.date
+const today = WEEKDAYS[new Date().getDay()]
+const naive = days.slice(-365)
+const expected = 51 * 7 + new Date().getDay() + 1
+const fixed = days.slice(-expected)
+---
+
+<Demo
+  state="fixed"
+  caption={`The ringed square is the latest day, a ${today}. With the last 365 days, the grid starts on whatever weekday that was, so every column is shifted and the latest day always lands in the Sunday row. With 51 weeks plus this week, it sits in the last column on its own weekday.`}
+>
+  <Tabs
+    slot="controls"
+    label="Days shown"
+    selected="fixed"
+    options={[
+      { label: "51 weeks + this week", value: "fixed" },
+      { label: "Last 365 days", value: "naive" },
+    ]}
+  />
+  <div class="view fixed">
+    <MiniHeatmap days={fixed} size={8} highlight={latest} labels />
+  </div>
+  <div class="view naive">
+    <MiniHeatmap days={naive} size={8} highlight={latest} labels />
+  </div>
+</Demo>
+
+<style>
+  .view {
+    display: none;
+  }
+
+  :global([data-state="fixed"]) .fixed,
+  :global([data-state="naive"]) .naive {
+    display: block;
+  }
+</style>

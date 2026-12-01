@@ -1,16 +1,28 @@
 ---
 title: "GitHub, WakaTime and daily.dev Activity Graphs on My Dashboard"
 description: "How I built the three heatmaps on my dashboard: GitHub contributions, hours coded from WakaTime and articles read on daily.dev. One small component and no API keys."
-date: 2026-11-19T12:00:00.000Z
+date: 2026-12-01T09:00:00.000Z
+cover: ./cover.webp
+coverAlt: "Three activity heatmaps in green, purple and blue: GitHub contributions, articles read on daily.dev and hours coded from WakaTime"
 ai: true
-draft: true
 ---
+
+import LiveGraphs from "@/components/blog/heatmaps/LiveGraphs.astro"
+import DayToTile from "@/components/blog/heatmaps/DayToTile.astro"
+import WakaTimeRequest from "@/components/blog/heatmaps/WakaTimeRequest.astro"
+import DailyDevRequest from "@/components/blog/heatmaps/DailyDevRequest.astro"
+import LevelLegend from "@/components/blog/heatmaps/LevelLegend.astro"
+import GapFill from "@/components/blog/heatmaps/GapFill.astro"
+import GridFlow from "@/components/blog/heatmaps/GridFlow.astro"
+import TodayCorner from "@/components/blog/heatmaps/TodayCorner.astro"
+import ColourSwap from "@/components/blog/heatmaps/ColourSwap.astro"
+import GraphStates from "@/components/blog/heatmaps/GraphStates.astro"
 
 My [dashboard](/dashboard) has three of those green-square graphs you know from GitHub. One shows my GitHub contributions, one shows how many hours I coded each day (from WakaTime), and one shows how many articles I read each day on daily.dev.
 
 They look the same because they are the same component. Only the data changes. And none of them need an API key.
 
-{/* SCREENSHOT 0 (optional cover): the three graphs on /dashboard, one under the other. */}
+<LiveGraphs />
 
 ## One shape for every graph
 
@@ -25,6 +37,8 @@ type Day = {
 ```
 
 `count` is shown in the tooltip. `level` picks the colour, from empty (0) to full (4). Once a source gives me this list, the graph doesn't care where it came from.
+
+<DayToTile />
 
 ## GitHub
 
@@ -46,8 +60,7 @@ WakaTime has a proper API, but it needs a login. Your public WakaTime profile al
 
 Open your WakaTime profile, open dev tools (F12), go to the **Network** tab and reload. Look for a request ending in `insights/days/public`. The long ID in its URL is your user ID.
 
-{/* SCREENSHOT 1: WakaTime profile page with the Network tab open. Arrow to the
-    insights/days/public request, and to the user ID inside its URL. */}
+<WakaTimeRequest />
 
 This only works if your profile is public in your WakaTime settings.
 
@@ -72,12 +85,17 @@ export async function getCodingActivity(): Promise<Day[]> {
 }
 ```
 
+<LevelLegend
+  color="59, 130, 246"
+  labels={["0 h", "up to 3 h", "3–6 h", "6–9 h", "9 h+"]}
+  caption="Every 3 hours is one more level, so a 2.4-hour day is level 1 and anything past 9 hours is full blue."
+/>
+
 ## daily.dev
 
 daily.dev shows a reading heatmap on your profile too, and it does the same thing: the page asks daily.dev's GraphQL API for your read history. Same dev tools trick, but this time filter the Network tab by `graphql` and click the requests until you find one with `userReadHistory` in its **Payload**. Your user ID is in the variables.
 
-{/* SCREENSHOT 2: daily.dev profile page with the Network tab open, filtered by
-    "graphql". Arrow to the request's Payload, at userReadHistory and the id. */}
+<DailyDevRequest />
 
 Now ask for the last year of reads. I ask for the streak in the same request, because it's free.
 
@@ -118,11 +136,21 @@ const days = Array.from({ length: 371 }, (_, i) => {
 })
 ```
 
+<GapFill />
+
 Every 2 articles is one more level.
+
+<LevelLegend
+  color="206, 61, 243"
+  labels={["0", "1–2", "3–4", "5–6", "7+"]}
+  caption="Articles read in a day and the level each count becomes."
+/>
 
 ## The graph
 
 Now the fun part. The graph is a CSS grid with 7 rows, one for each day of the week. `grid-auto-flow: column` fills it top to bottom, then moves to the next column, so each column is one week.
+
+<GridFlow />
 
 ```astro
 ---
@@ -155,6 +183,8 @@ const tiles = days.slice(-expected)
 
 The `expected` line is the one I got wrong first. If you just take the last 365 days, the last column doesn't end on today and the weekdays shift. Taking 51 full weeks plus the days of this week so far keeps today in the bottom-right corner, like on GitHub.
 
+<TodayCorner />
+
 Each graph only passes its own colour:
 
 ```astro
@@ -165,7 +195,7 @@ Each graph only passes its own colour:
 
 On my site I swapped `title` for one small tooltip that follows the mouse, but `title` works fine to start.
 
-{/* SCREENSHOT 3: one graph up close with the tooltip showing on a square. */}
+<ColourSwap />
 
 ## Keep it from breaking
 
@@ -183,5 +213,7 @@ const getCoding = async () => {
 ```
 
 When the list is empty, the graph shows "Coding graph is unavailable right now." instead. If one API goes down, the other two graphs and the rest of the dashboard keep working.
+
+<GraphStates />
 
 That's all. Three sources, one shape, one component. You can see them live on my [dashboard](/dashboard).
