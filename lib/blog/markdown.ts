@@ -3,10 +3,6 @@ import type { Post } from "@/lib/blog"
 
 const FENCE = /^\s*(`{3,}|~{3,})/
 
-/**
- * The post's MDX as plain Markdown: imports, comments and embedded components removed,
- * code blocks left untouched.
- */
 export function plainBody(body: string) {
   const parts: { code: boolean; text: string }[] = []
   let fence: string | null = null

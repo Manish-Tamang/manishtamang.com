@@ -4,7 +4,6 @@ import Tabs from "../demo/Tabs.astro"
 import MiniHeatmap from "./MiniHeatmap.astro"
 import { COLOURS, sampleDays } from "./sample"
 
-// Six weeks that end today, starting on a Sunday
 const weeks = sampleDays(7, 5 * 7 + new Date().getDay() + 1)
 const latest = weeks.at(-1)!.date
 const readDaysOnly = weeks.filter((day) => day.count > 0)

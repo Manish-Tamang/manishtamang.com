@@ -2,7 +2,6 @@ import type { Contribution } from "@/lib/services/github"
 
 const DAY = 24 * 60 * 60 * 1000
 
-// Made-up but believable activity for the previews: busier on weekdays, the same every build.
 export function sampleDays(seed = 1, length = 371): Contribution[] {
   let state = seed
   const random = () => {

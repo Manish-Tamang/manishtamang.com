@@ -120,7 +120,6 @@ const hint = "block text-xs text-muted-foreground"
         return response.text()
       })
       try {
-        // Safari only allows the write while the click is still "active", so hand it the pending text
         if (typeof ClipboardItem !== "undefined") {
           const blob = markdown.then((text) => new Blob([text], { type: "text/plain" }))
           await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })])
