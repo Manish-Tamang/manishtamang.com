@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets"
+import StoryLayout from "@/layouts/StoryLayout.astro"
+import Link from "@/components/ui/Link.astro"
+import Apple from "@/components/icons/Apple.astro"
+import { admired, artists, games } from "@/data/favorites"
+
+const sectionTitle = "mb-3 text-sm font-subsection text-heading"
+---
+
+<StoryLayout heading="Favorites" description="Games, music and other things Manish Tamang keeps coming back to.">
+  <p class="font-lead text-lead text-heading">Things I keep coming back to.</p>
+
+  <section class="mt-8">
+    <h2 class={sectionTitle}>Games</h2>
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-4 text-heading">
+      {
+        games.map(({ name, Logo, size }) => (
+          <li>
+            <Logo role="img" aria-label={name} class:list={["w-auto", size]} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-8">
+    <h2 class={sectionTitle}>Artists lately</h2>
+    <ul class="space-y-4">
+      {
+        artists.map(({ name, href, photo, about }) => (
+          <li class="flex items-center gap-4">
+            <Image src={photo} alt={name} width={64} height={64} densities={[1, 2]} class="size-16 shrink-0 rounded-lg object-cover object-[center_35%]" />
+            <div class="text-sm">
+              <Link href={href} class="font-subsection">{name}</Link>
+              <p class="mt-0.5 text-muted-foreground">{about}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-8">
+    <h2 class={sectionTitle}>Design I admire</h2>
+    <ul class="space-y-4">
+      {
+        admired.map(({ name, about }) => (
+          <li class="flex items-center gap-4">
+            <span class="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted text-heading">
+              <Apple class="size-6" />
+            </span>
+            <div class="text-sm">
+              <p class="font-subsection text-heading">{name}</p>
+              <p class="mt-0.5 text-muted-foreground">{about}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</StoryLayout>

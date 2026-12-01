@@ -37,6 +37,7 @@ export const navGroups = [
       { href: "/bio", label: "Bio" },
       { href: "/photos", label: "Photos" },
       { href: "/uses", label: "Uses" },
+      { href: "/favorites", label: "Favorites" },
       { href: "/bookmarks", label: "Bookmarks" },
       { href: "/manifest", label: "Manifest" },
     ],

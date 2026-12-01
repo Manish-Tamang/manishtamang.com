@@ -18,6 +18,7 @@ const extraDescriptions: Record<string, string> = {
   "/projects": "Web apps, client sites, experiments and creative builds.",
   "/blog": "Articles and notes on web development, design and life.",
   "/photos": "A photo gallery from my camera roll.",
+  "/favorites": "Games I keep replaying and artists I am listening to lately.",
   "/digitalpathshala": "My MERN stack internship at Digital Pathshala, Itahari.",
 };
 

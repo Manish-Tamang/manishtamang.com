@@ -17,6 +17,7 @@ export const staticPages: { path: string; changefreq: ChangeFrequency; priority:
   { path: "/guestbook", changefreq: "daily", priority: 0.7 },
   { path: "/photos", changefreq: "weekly", priority: 0.6 },
   { path: "/uses", changefreq: "monthly", priority: 0.6 },
+  { path: "/favorites", changefreq: "monthly", priority: 0.5 },
   { path: "/bookmarks", changefreq: "monthly", priority: 0.6 },
   { path: "/bio", changefreq: "monthly", priority: 0.6 },
   { path: "/contact", changefreq: "yearly", priority: 0.5 },
