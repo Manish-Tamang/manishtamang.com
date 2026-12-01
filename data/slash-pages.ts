@@ -244,14 +244,15 @@ export const aiSpend = {
   totalNpr: "≈ रू 18,600",
 };
 
-export const ai: { title: string; body: string; spend?: boolean }[] = [
+export const ai: { title: string; body: string; spend?: boolean; posts?: boolean }[] = [
   {
     title: "How this site was built",
     body: "This site was originally made with human effort back in 2024, in Next.js, after I finished my 10th (SEE). It started as a fork of leerob's 2021 portfolio, when I was new to Next.js and AI was barely used for coding. In mid 2025 I used some AI while testing the {cursor}Cursor IDE, though I've forgotten the model names. This Astro port was migrated using {claude-code}Claude Opus 5.5 in Claude Code, because I wanted to test its potential.",
   },
   {
     title: "Blog posts",
-    body: "Some of my blogs are written using AI. Not the full content: they're guided by me, with the actual content I want. Still, that's what people hate, so I've added an AI tag to those posts so you're informed before reading.",
+    body: "Some of my blog posts are written with the help of AI. I decide what each one says and guide it from start to finish, but AI helps with the writing. Those posts carry an {ai-tag} tag next to the date, on the post and in the blog list, so you know before you start reading.",
+    posts: true,
   },
   {
     title: "What I use it for",

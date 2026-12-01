@@ -3,10 +3,13 @@ import type { ImageMetadata } from "astro"
 import { Image } from "astro:assets"
 import StoryLayout from "@/layouts/StoryLayout.astro"
 import Link from "@/components/ui/Link.astro"
+import Badge from "@/components/ui/Badge.astro"
 import { ai, aiSpend } from "@/data/slash-pages"
+import { formatDate, getPosts } from "@/lib/blog"
 
 const icons = import.meta.glob<{ default: ImageMetadata }>("/assets/uses/icons/*.png", { eager: true })
 const icon = (name: string) => icons[`/assets/uses/icons/${name}.png`]?.default
+const aiPosts = (await getPosts()).filter((post) => post.data.ai)
 
 const sectionTitle = "mb-3 text-sm font-subsection text-heading"
 const th = "px-2 py-2 text-left font-subsection text-heading"
@@ -17,18 +20,30 @@ const th = "px-2 py-2 text-left font-subsection text-heading"
 <StoryLayout heading="AI" description="How Manish Tamang uses, and doesn't use, AI in his work and on this website.">
   <p class="font-lead text-lead text-heading">How I use, and don't use, AI.</p>
 
-  {ai.map(({ title, body, spend }) => (
+  {ai.map(({ title, body, spend, posts }) => (
     <section class="mt-8">
       <h2 class={sectionTitle}>{title}</h2>
       <p class="text-sm">
         {body.split(/\{([\w-]+)\}/).map((part, i) =>
-          i % 2 && icon(part) ? (
+          i % 2 && part === "ai-tag" ? (
+            <Badge variant="accent">AI</Badge>
+          ) : i % 2 && icon(part) ? (
             <Image src={icon(part)!} alt="" width={16} height={16} densities={[1, 2]} class="mr-1 inline-block size-[1em] -translate-y-[0.1em] rounded-[3px] align-middle" />
           ) : (
             part
           ),
         )}
       </p>
+      {posts && aiPosts.length > 0 && (
+        <ul class="mt-3 space-y-1 text-sm">
+          {aiPosts.map((post) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <Link href={`/blog/${post.id}`}>{post.data.title}</Link>
+              <span class="text-xs text-muted-foreground tabular-nums">{formatDate(post.data.date)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {spend && (
         <div class="mt-3 overflow-x-auto">
           <table class="w-full text-sm">
