@@ -48,8 +48,8 @@ const badgeRows = [
           {badgeRows.map((row) => (
             <div class="flex flex-wrap gap-2.5">
               {row.map(({ href, src, alt }) => (
-                <a href={href} data-track="footer-badge" data-track-to={href} class="block">
-                  <img src={BLANK_IMAGE} data-defer-src={src} alt={alt} width="88" height="31" class="block [image-rendering:pixelated]" />
+                <a href={href} data-track="footer-badge" data-track-to={href} class="block bg-muted has-data-loaded:bg-transparent">
+                  <img src={BLANK_IMAGE} data-defer-src={src} alt={alt} width="88" height="31" decoding="async" class="block opacity-0 transition-opacity duration-300 [image-rendering:pixelated] data-loaded:opacity-100" />
                 </a>
               ))}
             </div>
