@@ -1,0 +1,71 @@
+---
+/**
+ * Frame for live demos in blog posts. Controls inside are declarative: a radio or slider with
+ * `data-var` sets that CSS custom property on the frame, a radio with `data-state` swaps the
+ * frame's `data-state`, so each demo is only markup and CSS.
+ */
+interface Props {
+  caption?: string
+  vars?: Record<string, string>
+  state?: string
+  plain?: boolean
+}
+
+const { caption, vars = {}, state, plain = false } = Astro.props
+const style = Object.entries(vars)
+  .map(([key, value]) => `${key}: ${value}`)
+  .join("; ")
+---
+
+<figure class="type-demo" data-type-demo data-state={state} style={style}>
+  {
+    Astro.slots.has("controls") && (
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <slot name="controls" />
+      </div>
+    )
+  }
+  <div class:list={["text-foreground", { "rounded-lg border border-border p-4 sm:p-5": !plain }]}>
+    <slot />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .type-demo {
+    margin-block: 2rem;
+  }
+</style>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-type-demo]")) {
+    const sync = (name: string, value: string) => {
+      demo.style.setProperty(name, value)
+      for (const radio of demo.querySelectorAll<HTMLInputElement>(`input[type="radio"][data-var="${name}"]`)) {
+        radio.checked = radio.value === value
+      }
+      for (const range of demo.querySelectorAll<HTMLInputElement>(`input[type="range"][data-var="${name}"]`)) {
+        range.value = String(parseFloat(value))
+      }
+      for (const output of demo.querySelectorAll<HTMLOutputElement>(`output[data-var="${name}"]`)) {
+        if (output.dataset.raw !== undefined) {
+          output.textContent = value
+          continue
+        }
+        const digits = Number(output.dataset.digits ?? 2)
+        output.textContent = `${parseFloat(value).toFixed(digits)}${output.dataset.suffix ?? ""}`
+      }
+    }
+
+    demo.addEventListener("input", (event) => {
+      const input = event.target as HTMLInputElement
+      if (input.type === "radio" && input.dataset.state) {
+        demo.dataset.state = input.dataset.state
+      } else if (input.type === "radio" && input.dataset.var) {
+        sync(input.dataset.var, input.value)
+      } else if (input.type === "range" && input.dataset.var) {
+        sync(input.dataset.var, `${input.value}${input.dataset.unit ?? ""}`)
+      }
+    })
+  }
+</script>

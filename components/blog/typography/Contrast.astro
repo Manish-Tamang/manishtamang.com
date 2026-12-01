@@ -1,0 +1,28 @@
+---
+import Demo from "../demo/Demo.astro"
+
+const rows = [
+  { colour: "#b5bfbf", ratio: "1.9:1", verdict: "Fails", pass: false },
+  { colour: "#8a9191", ratio: "3.2:1", verdict: "Fails for body text", pass: false },
+  { colour: "#626a6a", ratio: "5.5:1", verdict: "Passes AA (4.5:1)", pass: true },
+  { colour: "#2a2d2d", ratio: "13.9:1", verdict: "Passes AAA (7:1)", pass: true },
+]
+---
+
+<Demo
+  plain
+  caption="Grey text on white, measured against the WCAG minimum of 4.5:1 for body text. Light grey looks refined in a mockup and disappears on a sunny phone screen."
+>
+  <div class="divide-y divide-[#eef0f0] rounded-lg border border-border bg-white px-4 sm:px-5">
+    {
+      rows.map((row) => (
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3">
+          <p style={`color: ${row.colour}`}>Readable text needs enough contrast.</p>
+          <p class="text-xs" style={`color: ${row.pass ? "#17703a" : "#b3245a"}`}>
+            <span class="font-subsection tabular-nums">{row.ratio}</span> {row.verdict}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

@@ -1,0 +1,42 @@
+---
+import Demo from "../demo/Demo.astro"
+import Slider from "../demo/Slider.astro"
+import Tabs from "../demo/Tabs.astro"
+---
+
+<Demo
+  vars={{ "--leading": "1.5" }}
+  caption="The same paragraph at different line heights. Around 1.5 times the font size (16px type on 24px lines) gives the eye a clear path back to the start of each line."
+>
+  <Fragment slot="controls">
+    <Tabs
+      label="Line height preset"
+      var="--leading"
+      selected="1.5"
+      options={[
+        { label: "Tight", value: "1" },
+        { label: "Balanced", value: "1.5" },
+        { label: "Loose", value: "2.2" },
+      ]}
+    />
+    <Slider label="Line height" var="--leading" min={0.9} max={2.6} step={0.05} value={1.5} suffix="×" />
+  </Fragment>
+  <p class="sample text-heading">
+    Line spacing is the vertical room between lines of text. When lines sit too close, the eye slips onto the wrong
+    line on its way back. Give them room and even a long paragraph becomes easy to follow, on a large monitor or a
+    small phone scrolled in a hurry. Too much room, though, and the lines drift apart into separate strips.
+  </p>
+</Demo>
+
+<style>
+  .sample {
+    line-height: var(--leading);
+    transition: line-height 200ms var(--ease-out-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sample {
+      transition: none;
+    }
+  }
+</style>

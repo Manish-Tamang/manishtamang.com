@@ -1,0 +1,68 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+---
+
+<Demo
+  state="flat"
+  caption="The same four lines with and without hierarchy. With it, you know the topic, the cost and what to click in one glance."
+>
+  <Tabs
+    slot="controls"
+    label="Hierarchy"
+    selected="flat"
+    options={[
+      { label: "No hierarchy", value: "flat" },
+      { label: "Clear hierarchy", value: "clear" },
+    ]}
+  />
+  <div class="card text-heading">
+    <p class="title">Learn the basics of type in a weekend</p>
+    <p class="meta">12 short lessons · free</p>
+    <p class="body">Pick fonts, set spacing and build a clear hierarchy, with a small exercise after every lesson.</p>
+    <p class="cta">Start the course →</p>
+  </div>
+</Demo>
+
+<style>
+  .card > * {
+    font-size: 1rem;
+    line-height: 1.5625rem;
+    font-weight: 400;
+    transition:
+      font-size 250ms var(--ease-out-soft),
+      color 250ms,
+      margin 250ms var(--ease-out-soft);
+  }
+
+  :global([data-state="clear"]) .title {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+    font-weight: 560;
+    letter-spacing: -0.018em;
+  }
+
+  :global([data-state="clear"]) .meta {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: var(--color-muted-foreground);
+  }
+
+  :global([data-state="clear"]) .body {
+    margin-top: 0.5rem;
+    color: var(--color-muted-foreground);
+  }
+
+  :global([data-state="clear"]) .cta {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 560;
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card > * {
+      transition: none;
+    }
+  }
+</style>

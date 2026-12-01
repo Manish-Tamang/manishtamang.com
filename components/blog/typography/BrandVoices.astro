@@ -1,0 +1,29 @@
+---
+import Demo from "../demo/Demo.astro"
+import { stacks } from "./stacks"
+
+const words = ["Grand", "opening", "this", "Saturday"]
+const colours = ["var(--pink)", "var(--blue)", "var(--green-strong)", "var(--orange)"]
+const tilts = [-3, 2, -2, 3]
+---
+
+<Demo caption="The same four words for three different brands. The letters alone tell you what kind of shop you are walking into.">
+  <div class="space-y-4">
+    <div>
+      <p class="text-xs text-muted-foreground">Toy store</p>
+      <p class="mt-1 flex flex-wrap gap-x-[0.35em] text-xl font-extrabold tracking-normal" style={`font-family: ${stacks.rounded}`}>
+        {words.map((word, i) => <span class="inline-block" style={`color: ${colours[i]}; transform: rotate(${tilts[i]}deg)`}>{word}</span>)}
+      </p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">High-end fashion</p>
+      <p class="mt-1 text-sm tracking-[0.32em] text-heading uppercase" style={`font-family: ${stacks.didone}`}>
+        {words.join(" ")}
+      </p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">Tech startup</p>
+      <p class="mt-1 text-xl font-semibold tracking-tight text-heading">{words.join(" ")}</p>
+    </div>
+  </div>
+</Demo>

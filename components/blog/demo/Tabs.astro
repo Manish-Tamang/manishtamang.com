@@ -1,0 +1,38 @@
+---
+interface Option {
+  label: string
+  value: string
+}
+
+interface Props {
+  label: string
+  options: Option[]
+  selected: string
+  /** CSS custom property to set; without it the tabs switch the demo's state. */
+  var?: string
+}
+
+const { label, options, selected, var: name } = Astro.props
+const group = `tabs-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<div role="radiogroup" aria-label={label} class="flex flex-wrap gap-x-4 gap-y-1">
+  {
+    options.map((option) => (
+      <label class="cursor-pointer text-sm text-muted-foreground transition-colors hover:text-heading has-checked:text-heading">
+        <input
+          type="radio"
+          class="peer sr-only"
+          name={group}
+          value={option.value}
+          checked={option.value === selected}
+          data-var={name}
+          data-state={name ? undefined : option.value}
+        />
+        <span class="inline-block border-b border-transparent pb-0.5 peer-checked:border-current peer-focus-visible:rounded-xs peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">
+          {option.label}
+        </span>
+      </label>
+    ))
+  }
+</div>

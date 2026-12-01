@@ -1,0 +1,30 @@
+---
+import Demo from "../demo/Demo.astro"
+
+const word = "WAVE Today"
+---
+
+<Demo caption="Kerning fixes the gaps between awkward letter pairs like W–A, A–V and T–o. Without it, letters with slanted or overhanging shapes leave holes in the word.">
+  <div class="space-y-3">
+    <div>
+      <p class="text-xs text-muted-foreground">Kerning off</p>
+      <p class="off text-3xl font-subsection tracking-normal text-heading">{word}</p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">Kerning on</p>
+      <p class="on text-3xl font-subsection tracking-normal text-heading">{word}</p>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .off {
+    font-kerning: none;
+    font-feature-settings: "kern" 0;
+  }
+
+  .on {
+    font-kerning: normal;
+    font-feature-settings: "kern" 1;
+  }
+</style>

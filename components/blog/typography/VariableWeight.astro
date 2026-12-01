@@ -1,0 +1,50 @@
+---
+import Demo from "../demo/Demo.astro"
+import Slider from "../demo/Slider.astro"
+import Tabs from "../demo/Tabs.astro"
+---
+
+<Demo
+  vars={{ "--wght": "400" }}
+  state="still"
+  caption="This site's own font, Inter, is a variable font: a single file holds every weight from 100 to 900. Drag along its weight axis, or let it animate."
+>
+  <Fragment slot="controls">
+    <Tabs
+      label="Animation"
+      selected="still"
+      options={[
+        { label: "Still", value: "still" },
+        { label: "Animate", value: "animate" },
+      ]}
+    />
+    <Slider label="Weight" var="--wght" min={100} max={900} step={1} value={400} digits={0} />
+  </Fragment>
+  <p class="weighted text-4xl text-heading">Variable</p>
+  <p class="weighted mt-1 text-lg text-heading">One file, every weight in between.</p>
+</Demo>
+
+<style>
+  .weighted {
+    font-weight: var(--wght);
+  }
+
+  :global([data-state="animate"]) .weighted {
+    animation: type-demo-wght 2.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes type-demo-wght {
+    from {
+      font-weight: 100;
+    }
+    to {
+      font-weight: 900;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-state="animate"]) .weighted {
+      animation: none;
+    }
+  }
+</style>

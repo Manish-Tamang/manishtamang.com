@@ -1,0 +1,42 @@
+---
+import Demo from "../demo/Demo.astro"
+import Slider from "../demo/Slider.astro"
+---
+
+<Demo
+  vars={{ "--scale": "100%" }}
+  caption="Many readers raise their browser's default text size. Text sized in rem grows with that setting; text locked in px ignores it."
+>
+  <Slider slot="controls" label="Reader's text size" var="--scale" min={100} max={200} step={10} value={100} unit="%" suffix="%" digits={0} />
+  <div class="space-y-3 text-heading">
+    <div>
+      <p class="text-xs text-muted-foreground">Sized in px</p>
+      <p class="fixed">Fixed at 16px, whatever the reader asks for.</p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">Sized in rem</p>
+      <div class="scaled">
+        <p>Grows with the reader's setting.</p>
+      </div>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .fixed {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .scaled {
+    font-size: var(--scale);
+    line-height: 1.5;
+    transition: font-size 200ms var(--ease-out-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scaled {
+      transition: none;
+    }
+  }
+</style>

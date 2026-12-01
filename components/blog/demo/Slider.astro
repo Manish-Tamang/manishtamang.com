@@ -1,0 +1,32 @@
+---
+interface Props {
+  label: string
+  var: string
+  min: number
+  max: number
+  step: number
+  value: number
+  unit?: string
+  suffix?: string
+  digits?: number
+}
+
+const { label, var: name, min, max, step, value, unit = "", suffix = "", digits = 2 } = Astro.props
+---
+
+<label class="flex min-w-48 flex-1 items-center gap-3 text-sm text-muted-foreground">
+  <span>{label}</span>
+  <input
+    type="range"
+    class="h-1 min-w-20 flex-1 cursor-pointer accent-heading"
+    data-var={name}
+    data-unit={unit}
+    min={min}
+    max={max}
+    step={step}
+    value={value}
+  />
+  <output class="min-w-[5ch] text-right text-heading tabular-nums" data-var={name} data-suffix={suffix} data-digits={digits}>
+    {value.toFixed(digits)}{suffix}
+  </output>
+</label>

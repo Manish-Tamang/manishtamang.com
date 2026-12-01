@@ -1,0 +1,27 @@
+---
+import Demo from "../demo/Demo.astro"
+import { stacks } from "./stacks"
+
+const sample = "Built with care, made to last."
+const rows = [
+  { name: "Serif", feel: "tradition, reliability, elegance", font: stacks.serif },
+  { name: "Sans-serif", feel: "modern, clean, approachable", font: stacks.sans },
+]
+---
+
+<Demo caption="The same sentence in a serif and a sans-serif. Only the letterforms changed, yet one reads like an old firm and the other like a startup.">
+  <div class="space-y-4">
+    {
+      rows.map((row) => (
+        <div>
+          <p class="text-xs text-muted-foreground">
+            {row.name} · {row.feel}
+          </p>
+          <p class="mt-1 text-xl tracking-normal text-heading" style={`font-family: ${row.font}`}>
+            {sample}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>

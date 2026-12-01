@@ -1,0 +1,31 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+---
+
+<Demo
+  vars={{ "--align": "left" }}
+  caption="A short centred line draws attention. A centred paragraph makes the eye hunt for where each line starts; left-aligned text gives every line the same starting edge."
+>
+  <Tabs
+    slot="controls"
+    label="Alignment"
+    var="--align"
+    selected="left"
+    options={[
+      { label: "Left", value: "left" },
+      { label: "Centred", value: "center" },
+    ]}
+  />
+  <p class="aligned text-xl font-subsection text-heading">Fresh bread, every morning</p>
+  <p class="aligned mt-1 text-muted-foreground">
+    We start baking at four, so the first loaves are still warm when the doors open at seven. Sourdough, rye and
+    seeded rolls sell out by noon most days, so come early or order the evening before and we will set yours aside.
+  </p>
+</Demo>
+
+<style>
+  .aligned {
+    text-align: var(--align);
+  }
+</style>

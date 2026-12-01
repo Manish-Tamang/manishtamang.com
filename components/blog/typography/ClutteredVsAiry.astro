@@ -1,0 +1,37 @@
+---
+import Demo from "../demo/Demo.astro"
+
+const headline = "City council approves new bike lanes"
+const paragraphs = [
+  "The plan adds 40 kilometres of protected lanes over the next three years. Work on the first stretch starts in spring, beginning with the busiest routes into the centre.",
+  "Residents can comment on the proposed routes online until the end of the month.",
+]
+---
+
+<Demo caption="The same story twice. Cramped leading, tiny type and justified text make it feel careless; room between lines makes it feel considered.">
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <p class="mb-2 text-xs text-muted-foreground">Cluttered blog</p>
+      <div class="cluttered text-heading">
+        <p class="font-bold">{headline}</p>
+        {paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+    <div>
+      <p class="mb-2 text-xs text-muted-foreground">Clean news site</p>
+      <p class="font-subsection text-heading">{headline}</p>
+      <div class="mt-1 space-y-2 text-sm text-muted-foreground">
+        {paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .cluttered {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-align: justify;
+  }
+</style>

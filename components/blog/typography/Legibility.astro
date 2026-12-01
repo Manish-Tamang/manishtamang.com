@@ -1,0 +1,38 @@
+---
+import Demo from "../demo/Demo.astro"
+import Slider from "../demo/Slider.astro"
+import { stacks } from "./stacks"
+
+const sample = "Your order ships on Monday. Track it any time from your account page."
+const rows = [
+  { name: "Script", style: `font-family: ${stacks.script}` },
+  { name: "Hairline sans-serif", style: "font-weight: 200" },
+  { name: "Sturdy sans-serif (Roboto, Arial)", style: `font-family: ${stacks.sturdy}` },
+]
+---
+
+<Demo
+  vars={{ "--size": "13px" }}
+  caption="Small text, the way it often lands on a phone. Shrink it further: sturdy sans-serifs stay readable long after scripts and hairline weights fall apart."
+>
+  <Slider slot="controls" label="Text size" var="--size" min={9} max={18} step={1} value={13} unit="px" suffix="px" digits={0} />
+  <div class="space-y-3">
+    {
+      rows.map((row) => (
+        <div>
+          <p class="text-xs text-muted-foreground">{row.name}</p>
+          <p class="sample text-heading" style={row.style}>
+            {sample}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  .sample {
+    font-size: var(--size);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import Demo from "../demo/Demo.astro"
+import Tabs from "../demo/Tabs.astro"
+import { stacks } from "./stacks"
+---
+
+<Demo
+  state="five"
+  caption="One card, five fonts versus two. A serif for headings and a sans-serif for text is usually all a site needs."
+>
+  <Tabs
+    slot="controls"
+    label="Number of fonts"
+    selected="five"
+    options={[
+      { label: "Five fonts", value: "five" },
+      { label: "Two fonts", value: "two" },
+    ]}
+  />
+  <div
+    class="text-heading"
+    style={`--script: ${stacks.script}; --mono: ${stacks.mono}; --serif: ${stacks.serif}; --impact: ${stacks.impact}; --comic: ${stacks.comic}`}
+  >
+    <p class="title text-xl tracking-normal">Autumn reading list</p>
+    <p class="subtitle text-sm text-muted-foreground">Twelve books for the long evenings</p>
+    <p class="body mt-2">From quiet novels to sharp essays, picked by our staff and reviewed in one sentence each.</p>
+    <p class="quote mt-2">“The best book I read this year.”</p>
+    <p class="cta mt-3 text-sm text-accent">See the list →</p>
+  </div>
+</Demo>
+
+<style>
+  :global([data-state="five"]) .title {
+    font-family: var(--script);
+  }
+  :global([data-state="five"]) .subtitle {
+    font-family: var(--mono);
+  }
+  :global([data-state="five"]) .body {
+    font-family: var(--serif);
+  }
+  :global([data-state="five"]) .quote {
+    font-family: var(--impact);
+  }
+  :global([data-state="five"]) .cta {
+    font-family: var(--comic);
+  }
+
+  :global([data-state="two"]) .title,
+  :global([data-state="two"]) .quote {
+    font-family: var(--serif);
+  }
+  :global([data-state="two"]) .quote {
+    font-style: italic;
+  }
+  :global([data-state="two"]) .body {
+    color: var(--color-muted-foreground);
+  }
+  :global([data-state="two"]) .cta {
+    font-weight: 560;
+  }
+</style>

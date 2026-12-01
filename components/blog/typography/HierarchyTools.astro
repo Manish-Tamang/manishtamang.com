@@ -1,0 +1,38 @@
+---
+import Demo from "../demo/Demo.astro"
+
+const sizes = ["text-3xl", "text-2xl", "text-xl", "text-base", "text-xs"]
+const weights = [
+  { label: "Light", weight: 300 },
+  { label: "Regular", weight: 400 },
+  { label: "Semibold", weight: 600 },
+  { label: "Bold", weight: 800 },
+]
+const row = "grid grid-cols-[4rem_1fr] items-baseline gap-4"
+const items = "flex flex-wrap items-baseline gap-x-5 gap-y-1 text-lg text-heading"
+---
+
+<Demo caption="The three levers of hierarchy. Each step up in size or weight tells the reader to look here first.">
+  <div class="space-y-4">
+    <div class={row}>
+      <p class="text-xs text-muted-foreground">Size</p>
+      <div class={items}>
+        {sizes.map((size) => <span class:list={[size, "leading-none font-subsection"]}>Aa</span>)}
+      </div>
+    </div>
+    <div class={row}>
+      <p class="text-xs text-muted-foreground">Weight</p>
+      <div class={items}>
+        {weights.map(({ label, weight }) => <span style={`font-weight: ${weight}`}>{label}</span>)}
+      </div>
+    </div>
+    <div class={row}>
+      <p class="text-xs text-muted-foreground">Style</p>
+      <div class={items}>
+        <span>Regular</span>
+        <span class="italic">Italic</span>
+        <span class="tracking-wide uppercase">Uppercase</span>
+      </div>
+    </div>
+  </div>
+</Demo>
