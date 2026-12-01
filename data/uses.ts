@@ -84,7 +84,7 @@ export const sections: Section[] = [
     id: "editors",
     title: "Editors",
     tools: [
-      { name: "Cursor", note: "Agentic coding", url: "https://cursor.com/" },
+      { name: "Cursor", note: "Agentic coding, until October 13, 2026", url: "https://cursor.com/", tag: "Formerly" },
       {
         name: "Claude Code",
         note: "Agentic coding in the terminal",
