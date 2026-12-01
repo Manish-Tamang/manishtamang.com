@@ -33,3 +33,19 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))]
     ))}
   </SearchableList>
 </PageLayout>
+
+<script>
+  fetch("/api/blog-views")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((views: Record<string, number> | null) => {
+      if (!views) return
+      for (const counter of document.querySelectorAll<HTMLElement>("[data-view-count]")) {
+        const count = views[counter.dataset.viewCount!]
+        if (count === undefined) continue
+        counter.textContent = count.toLocaleString("en-GB")
+        const row = counter.closest<HTMLElement>("[data-item]")
+        if (row) row.dataset.views = String(count)
+      }
+    })
+    .catch(() => {})
+</script>
