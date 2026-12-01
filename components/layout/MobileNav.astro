@@ -41,9 +41,9 @@ const more = navGroups.flatMap(({ links }) => links as readonly { href: string; 
     {mobileLinks.map(({ href, label, viewBox, paths }) => (
       <a
         href={href}
-        data-umami-event="nav-click"
-        data-umami-event-to={label}
-        data-umami-event-from="mobile-menu"
+        data-track="nav-click"
+        data-track-to={label}
+        data-track-from="mobile-menu"
         aria-current={isActivePath(current, href) ? "page" : undefined}
         class="group flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-foreground/60 transition-all hover:bg-foreground/5 hover:text-foreground aria-[current=page]:bg-foreground/5 aria-[current=page]:text-foreground"
       >
@@ -61,9 +61,9 @@ const more = navGroups.flatMap(({ links }) => links as readonly { href: string; 
         <li>
           <a
             href={href}
-            data-umami-event="nav-click"
-            data-umami-event-to={label}
-            data-umami-event-from="mobile-menu-more"
+            data-track="nav-click"
+            data-track-to={label}
+            data-track-from="mobile-menu-more"
             aria-current={isActivePath(current, href) ? "page" : undefined}
             class="block rounded-xl px-4 py-2 text-sm text-foreground/60 transition-all hover:bg-foreground/5 hover:text-foreground aria-[current=page]:bg-foreground/5 aria-[current=page]:text-foreground"
           >

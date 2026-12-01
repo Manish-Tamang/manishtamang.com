@@ -9,7 +9,7 @@ document.addEventListener("click", (event) => {
   link.target = "_blank"
   link.relList.add("noopener", "noreferrer")
 
-  if (!link.closest("[data-umami-event]")) {
+  if (!link.closest("[data-track]")) {
     window.umami?.track("outbound-link", { url: link.hostname + link.pathname })
   }
 })

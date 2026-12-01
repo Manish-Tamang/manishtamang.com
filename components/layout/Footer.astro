@@ -35,10 +35,10 @@ const badgeRows = [
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="text-xs text-foreground">
-          © 2023-{year} {site.name}{" · "}<a href="/feed.xml" data-umami-event="footer-click" data-umami-event-to="rss" class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">RSS</a>{" · "}<a
+          © 2023-{year} {site.name}{" · "}<a href="/feed.xml" data-track="footer-click" data-track-to="rss" class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">RSS</a>{" · "}<a
             href={site.social.github}
-            data-umami-event="footer-click"
-            data-umami-event-to="github"
+            data-track="footer-click"
+            data-track-to="github"
             class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">GitHub</a
           ><span data-last-visitor hidden>{" · "}Last visitor from <img data-last-visitor-flag src={BLANK_IMAGE} alt="" width="16" height="12" class="inline-block h-3 w-4 -translate-y-px object-contain align-middle" /> <span data-last-visitor-name></span></span>
         </p>
@@ -48,7 +48,7 @@ const badgeRows = [
           {badgeRows.map((row) => (
             <div class="flex flex-wrap gap-2.5">
               {row.map(({ href, src, alt }) => (
-                <a href={href} data-umami-event="footer-badge" data-umami-event-to={href} class="block">
+                <a href={href} data-track="footer-badge" data-track-to={href} class="block">
                   <img src={BLANK_IMAGE} data-defer-src={src} alt={alt} width="88" height="31" class="block [image-rendering:pixelated]" />
                 </a>
               ))}

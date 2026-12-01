@@ -18,9 +18,9 @@ const current = normalizePath(Astro.url.pathname)
             <li>
               <a
                 href={href}
-                data-umami-event="nav-click"
-                data-umami-event-to={text}
-                data-umami-event-from="sidebar"
+                data-track="nav-click"
+                data-track-to={text}
+                data-track-from="sidebar"
                 aria-current={isActivePath(current, href) ? "page" : undefined}
                 class="group flex items-center gap-2.5 text-nav leading-5 text-muted-foreground transition-colors hover:text-heading aria-[current=page]:text-link"
               >

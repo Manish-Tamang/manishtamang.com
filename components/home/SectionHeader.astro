@@ -16,8 +16,8 @@ const { title, href, linkLabel } = Astro.props
     {href && (
       <a
         href={href}
-        data-umami-event="see-all"
-        data-umami-event-to={href}
+        data-track="see-all"
+        data-track-to={href}
         class="inline-flex shrink-0 items-center gap-1 text-sm text-link decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-link-hover hover:underline"
       >
         {linkLabel}

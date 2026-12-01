@@ -25,7 +25,7 @@ const excerpt = words.length > 20 ? `${words.slice(0, 20).join(" ")}...` : descr
 ---
 
 <li data-item data-date={date.getTime()} data-views={views} data-search={[title, description, ...keywords].join(" ").toLowerCase()}>
-  <a href={href} data-umami-event="list-click" data-umami-event-to={href} class="group -mx-2 flex items-start gap-3 rounded-2xl p-2 transition-all hover:bg-foreground/5 sm:gap-5">
+  <a href={href} data-track="list-click" data-track-to={href} class="group -mx-2 flex items-start gap-3 rounded-2xl p-2 transition-all hover:bg-foreground/5 sm:gap-5">
     <div class="h-[60px] w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-muted sm:h-[84px] sm:w-[134px]">
       {image ? (
         <BlurImage
