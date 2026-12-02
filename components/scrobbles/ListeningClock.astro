@@ -24,7 +24,7 @@ const labelAt = (hour: number) => {
 ---
 
 <div class="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-  <svg viewBox={`0 0 ${size} ${size}`} class="mx-auto w-full max-w-xs overflow-visible" role="img" aria-label="Scrobbles by hour of day">
+  <svg viewBox={`0 0 ${size} ${size}`} class="mx-auto w-full max-w-xs overflow-visible" role="img" aria-label="Plays by hour of day">
     <circle cx={c} cy={c} r={inner + length} fill="none" class="stroke-border" stroke-dasharray="2 3" />
     <circle cx={c} cy={c} r={inner + length / 2} fill="none" class="stroke-border" stroke-dasharray="2 3" />
     <circle cx={c} cy={c} r={inner - 6} fill="none" class="stroke-border" />
@@ -52,7 +52,7 @@ const labelAt = (hour: number) => {
       <dd class="text-2xl font-semibold tracking-tight text-heading">{hourLabel(busiest)}</dd>
     </div>
     <div>
-      <dt class="text-xs text-muted-foreground">Scrobbles in busiest hour</dt>
+      <dt class="text-xs text-muted-foreground">Plays in busiest hour</dt>
       <dd class="text-2xl font-semibold tracking-tight text-heading tabular-nums">{hours[busiest]}</dd>
     </div>
   </dl>

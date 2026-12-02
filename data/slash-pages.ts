@@ -34,7 +34,7 @@ export const slashPages = [
   {
     href: "/scrobbles",
     label: "Scrobbles",
-    description: "My weekly listening report from Last.fm.",
+    description: "My weekly listening report from stats.fm.",
   },
   {
     href: "/concerts",
@@ -274,6 +274,12 @@ export const ai: { title: string; body: string; spend?: boolean; posts?: boolean
 ];
 
 export const changelog: { date: string; changes: string[] }[] = [
+  {
+    date: "2026-12-02",
+    changes: [
+      "Music now comes from stats.fm instead of Last.fm, whose API went Pro-only. Now playing, the dashboard and /scrobbles all read from it, and /scrobbles charts genres instead of tags.",
+    ],
+  },
   {
     date: "2026-11-21",
     changes: [

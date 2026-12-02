@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro"
-import { getNowPlaying } from "@/lib/services/lastfm"
+import { getNowPlaying } from "@/lib/services/statsfm"
 
 export const prerender = false
 

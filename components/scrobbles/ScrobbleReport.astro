@@ -25,7 +25,7 @@ try {
 const range = report
   ? `${fmtDate(report.start, { day: "numeric", month: "short", year: "numeric" })} – ${fmtDate(report.end - 1, { day: "numeric", month: "short", year: "numeric" })}`
   : ""
-const lastfmLink = report?.profileUrl ?? "https://www.last.fm/user/golecodes"
+const profileLink = report?.profileUrl ?? "https://stats.fm/golecodes"
 
 const facts = report && [
   {
@@ -33,17 +33,17 @@ const facts = report && [
     value: report.listeningMinutes ? `${Math.round(report.listeningMinutes.value / 60)}` : "—",
     unit: "hours",
     compare: report.listeningMinutes,
-    note: report.listeningMinutes ? `vs. ${Math.round(report.listeningMinutes.previous / 60)} hours (last week)` : "Track lengths unavailable",
+    note: report.listeningMinutes ? `vs. ${Math.round(report.listeningMinutes.previous / 60)} hours (last week)` : "No plays yet",
   },
   {
-    label: "Average scrobbles",
+    label: "Average plays",
     value: `${Math.round(report.scrobbles.value / 7)}`,
     unit: "/day",
     compare: { value: Math.round(report.scrobbles.value / 7), previous: Math.round(report.scrobbles.previous / 7) },
     note: `vs. ${Math.round(report.scrobbles.previous / 7)} (last week)`,
   },
   {
-    label: "Scrobbles in most active day",
+    label: "Plays in most active day",
     value: `${report.busiestDay.plays}`,
     unit: fmtDate(report.busiestDay.date, { day: "numeric", month: "short" }),
     compare: { value: report.busiestDay.plays, previous: report.busiestDay.previous },
@@ -59,7 +59,7 @@ const facts = report && [
         <p class="text-sm text-muted-foreground">{range}</p>
         <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span class="text-4xl font-semibold tracking-tight text-heading tabular-nums">{report.scrobbles.value}</span>
-          <span class="text-lg text-heading">scrobbles</span>
+          <span class="text-lg text-heading">plays</span>
           <Change value={report.scrobbles.value} previous={report.scrobbles.previous} />
         </div>
       </div>
@@ -86,8 +86,8 @@ const facts = report && [
       <Fingerprint items={report.fingerprint} />
     </DashboardSection>
 
-    <DashboardSection title="Top tags">
-      <Fragment slot="description">Last.fm tags of the artists I played, weighted by plays, over five weeks.</Fragment>
+    <DashboardSection title="Top genres">
+      <Fragment slot="description">Genres of the artists I played, weighted by plays, over five weeks.</Fragment>
       <TagChart weekStarts={report.tags.weekStarts} series={report.tags.series} />
     </DashboardSection>
 
@@ -97,7 +97,7 @@ const facts = report && [
     </DashboardSection>
 
     <DashboardSection title="Listening clock">
-      <Fragment slot="description">When in the day I scrobbled, Nepal time.</Fragment>
+      <Fragment slot="description">When in the day I listened, Nepal time.</Fragment>
       <ListeningClock hours={report.hours} />
     </DashboardSection>
 
@@ -118,14 +118,14 @@ const facts = report && [
     </DashboardSection>
 
     <p class="text-xs text-muted-foreground">
-      From my <Link href={lastfmLink}>Last.fm</Link> scrobbles, refreshed every few minutes. Weeks run midnight to midnight in
-      Nepal. Artist photos and missing covers come from Deezer and iTunes.
+      From my Spotify plays on <Link href={profileLink}>stats.fm</Link>, refreshed every few minutes. Weeks run midnight to
+      midnight in Nepal.
     </p>
 
     <div data-scrobble-tip hidden class="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-sm bg-black px-2 py-1 text-xs whitespace-nowrap text-white"></div>
   </div>
 ) : (
   <p class="text-sm text-muted-foreground">
-    Last.fm isn't answering right now. My listening lives on <Link href={lastfmLink}>Last.fm</Link> in the meantime.
+    stats.fm isn't answering right now. My listening lives on <Link href={profileLink}>stats.fm</Link> in the meantime.
   </p>
 )}

@@ -27,7 +27,7 @@ const bar = Math.min(20, group * 0.3)
     <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-(--viz-now)"></span>This week</span>
     <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-sm bg-(--viz-prev)"></span>Last week</span>
   </div>
-  <svg viewBox={`0 0 ${W} ${H}`} class="w-full overflow-visible" role="img" aria-label="Scrobbles per day, this week and last week">
+  <svg viewBox={`0 0 ${W} ${H}`} class="w-full overflow-visible" role="img" aria-label="Plays per day, this week and last week">
     {grid.map((value) => (
       <g>
         <line x1={left} x2={W} y1={y(value)} y2={y(value)} class="stroke-border" stroke-width="1" stroke-dasharray={value ? "2 3" : undefined} />

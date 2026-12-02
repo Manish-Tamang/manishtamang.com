@@ -80,7 +80,7 @@ const { title, artist, albumImageUrl, songUrl, class: className } = Astro.props
 
 <script>
   import { pollNowPlaying } from "@/lib/client/now-playing"
-  import type { NowPlaying } from "@/lib/services/lastfm"
+  import type { NowPlaying } from "@/lib/services/statsfm"
 
   const root = document.querySelector<HTMLElement>("[data-now-playing]")
 

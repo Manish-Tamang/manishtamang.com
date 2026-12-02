@@ -82,7 +82,7 @@ content/        Blog posts and projects, each folder with its images
 data/           Editable site content (bookmarks, uses, about, ...)
 layouts/        Page shells
 lib/            Logic with no markup
-  services/     External APIs: Supabase, Last.fm, Umami, WakaTime, daily.dev
+  services/     External APIs: Supabase, stats.fm, Umami, WakaTime, daily.dev
   blog/         Posts and view counts
   guestbook/    Entries, emails and SEO
   client/       Larger browser scripts

@@ -48,19 +48,9 @@ export const stack: Tool[] = [
 
 export const services: Tool[] = [
   {
-    name: "Last.fm API",
+    name: "stats.fm",
     note: "Now playing, /scrobbles and music stats",
-    url: "https://www.last.fm/api",
-  },
-  {
-    name: "iTunes Search API",
-    note: "Album covers Last.fm is missing",
-    url: "https://performance-partners.apple.com/search-api",
-  },
-  {
-    name: "Deezer API",
-    note: "Artist photos and release years",
-    url: "https://developers.deezer.com/api",
+    url: "https://stats.fm",
   },
   {
     name: "WakaTime API",

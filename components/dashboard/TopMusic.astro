@@ -1,7 +1,6 @@
 ---
-/* Last.fm-style mosaic: the #1 item takes a double-size tile. Five items fill it exactly. */
 import DashIcon from "./DashIcon.astro"
-import type { TopItem } from "@/lib/services/lastfm"
+import type { TopItem } from "@/lib/services/statsfm"
 
 export interface Props {
   items: TopItem[]
@@ -11,8 +10,8 @@ export interface Props {
 const { items, empty } = Astro.props
 
 const label = ({ artist, plays }: TopItem) => {
-  const count = `${plays.toLocaleString("en-US")} ${plays === 1 ? "play" : "plays"}`
-  return artist ? `${artist} · ${count}` : count
+  const count = plays === undefined ? undefined : `${plays.toLocaleString("en-US")} ${plays === 1 ? "play" : "plays"}`
+  return [artist, count].filter(Boolean).join(" · ")
 }
 ---
 
@@ -34,7 +33,7 @@ const label = ({ artist, plays }: TopItem) => {
         )}
         <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-3 pt-10 pb-2.5 text-white sm:px-4">
           <p class:list={["truncate font-bold", index === 0 ? "text-lg" : "text-sm"]}>{item.name}</p>
-          <p class="truncate text-xs">{label(item)}</p>
+          {label(item) && <p class="truncate text-xs">{label(item)}</p>}
         </div>
       </a>
     ))}

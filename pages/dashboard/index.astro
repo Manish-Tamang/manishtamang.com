@@ -46,7 +46,7 @@ const skeleton = "animate-pulse rounded-lg bg-muted"
     </DashboardSection>
 
     <DashboardSection title="Listening Overview">
-      <Fragment slot="description">Songs I played each day, from <Link href="https://www.last.fm/user/golecodes">Last.fm</Link>.</Fragment>
+      <Fragment slot="description">Songs I played each day, from <Link href="https://stats.fm/golecodes">stats.fm</Link>.</Fragment>
       <DashboardIsland server:defer section="listeningDays">
         <div slot="fallback" class:list={[skeleton, "h-36"]} />
       </DashboardIsland>
@@ -78,21 +78,21 @@ const skeleton = "animate-pulse rounded-lg bg-muted"
     </DashboardSection>
 
     <DashboardSection title="Recently Listened">
-      <Fragment slot="description">The last few songs I played on Spotify, via <Link href="https://www.last.fm/user/golecodes">Last.fm</Link>.</Fragment>
+      <Fragment slot="description">The last few songs I played on Spotify, via <Link href="https://stats.fm/golecodes">stats.fm</Link>.</Fragment>
       <DashboardIsland server:defer section="tracks">
         <div slot="fallback" class:list={[skeleton, "h-[568px]"]} />
       </DashboardIsland>
     </DashboardSection>
 
     <DashboardSection title="Top Artists">
-      <Fragment slot="description">Who I've played the most of all time, via <Link href="https://www.last.fm/user/golecodes">Last.fm</Link>.</Fragment>
+      <Fragment slot="description">Who I've played the most in the last six months, via <Link href="https://stats.fm/golecodes">stats.fm</Link>.</Fragment>
       <DashboardIsland server:defer section="artists">
         <div slot="fallback" class:list={[skeleton, "h-[670px] sm:h-[356px]"]} />
       </DashboardIsland>
     </DashboardSection>
 
     <DashboardSection title="Top Albums">
-      <Fragment slot="description">The albums I've played the most of all time.</Fragment>
+      <Fragment slot="description">The albums I've played the most in the last six months.</Fragment>
       <DashboardIsland server:defer section="albums">
         <div slot="fallback" class:list={[skeleton, "h-[670px] sm:h-[356px]"]} />
       </DashboardIsland>

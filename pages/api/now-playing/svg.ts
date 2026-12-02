@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro"
-import { getNowPlaying, loadLastSong, saveLastSong, type NowPlaying } from "@/lib/services/lastfm"
+import { getNowPlaying, loadLastSong, saveLastSong, type NowPlaying } from "@/lib/services/statsfm"
 
 // Renders the current (or last played) song as an SVG so it can be embedded
 // where JS can't run, like the GitHub profile README.
@@ -16,7 +16,7 @@ const THEMES = {
   dark: { title: "#f0f6fc", artist: "#9198a1", rim: "#3d444d" },
 }
 
-// Last good song, so a Last.fm hiccup still shows the last thing listened to
+// Last good song, so a stats.fm hiccup still shows the last thing listened to
 let lastSong: NowPlaying | undefined
 const thumbnailCache = new Map<string, { dataUri?: string; expires: number }>()
 
@@ -36,9 +36,9 @@ const textWidth = (text: string, fontSize: number) =>
     return width + 0.75
   }, 0) * fontSize
 
-// The cover only shows at 30px, so ask Last.fm and iTunes for a small size (2x for retina)
+// The cover only shows at 30px, so ask Spotify and Apple Music for a small size (2x for retina)
 // instead of inlining a 300–600px image into every response
-const toThumbnailUrl = (url: string) => url.replace(/\/i\/u\/[^/]+\//, "/i/u/64s/").replace(/\d+x\d+bb/, "60x60bb")
+const toThumbnailUrl = (url: string) => url.replace(/ab67616d0000(b273|1e02)/, "ab67616d00004851").replace(/\d+x\d+bb/, "60x60bb")
 
 // GitHub's image proxy blocks external images inside an SVG, so inline the artwork
 const toDataUri = async (url?: string) => {

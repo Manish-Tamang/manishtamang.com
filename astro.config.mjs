@@ -50,8 +50,6 @@ export default defineConfig({
 
   env: {
     schema: {
-      LASTFM_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
-      LASTFM_USERNAME: envField.string({ context: "server", access: "secret", optional: true }),
       DATABASE_URL: envField.string({ context: "server", access: "secret", optional: true }),
       BETTER_AUTH_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
       BETTER_AUTH_URL: envField.string({ context: "server", access: "secret", optional: true }),

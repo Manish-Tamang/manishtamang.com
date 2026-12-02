@@ -1,5 +1,5 @@
 /* Polls /api/now-playing while the tab is visible. */
-import type { NowPlaying } from "@/lib/services/lastfm"
+import type { NowPlaying } from "@/lib/services/statsfm"
 
 const POLL_INTERVAL = 30_000
 
