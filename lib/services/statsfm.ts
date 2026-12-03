@@ -4,7 +4,7 @@ export const STATSFM_USER = "golecodes"
 export const STATSFM_PROFILE = `https://stats.fm/${STATSFM_USER}`
 export const TIME_ZONE = "Asia/Kathmandu"
 
-const API = `https://api.stats.fm/api/v1/users/${STATSFM_USER}`
+const ROOT = "https://api.stats.fm/api/v1"
 
 export interface NowPlaying {
   isPlaying: boolean
@@ -68,17 +68,19 @@ export interface Ranked<T> {
 
 type Params = Record<string, string | number>
 
-export const statsfm = async (path: string, params: Params = {}, attempt = 0): Promise<any> => {
+export const statsfmApi = async (path: string, params: Params = {}, attempt = 0): Promise<any> => {
   const query = new URLSearchParams(Object.entries(params).map(([name, value]) => [name, String(value)]))
-  const response = await fetch(`${API}/${path}${query.size ? `?${query}` : ""}`, { signal: AbortSignal.timeout(8000) })
+  const response = await fetch(`${ROOT}/${path}${query.size ? `?${query}` : ""}`, { signal: AbortSignal.timeout(8000) })
 
   if ((response.status === 429 || response.status >= 500) && attempt < 2) {
     await new Promise((resolve) => setTimeout(resolve, 800 * (attempt + 1)))
-    return statsfm(path, params, attempt + 1)
+    return statsfmApi(path, params, attempt + 1)
   }
   if (!response.ok) throw new Error(`stats.fm ${path} failed (${response.status})`)
   return response.json()
 }
+
+export const statsfm = (path: string, params: Params = {}) => statsfmApi(`users/${STATSFM_USER}/${path}`, params)
 
 export const linkTo = (kind: "artist" | "album" | "track", item: { id: number; externalIds?: ExternalIds }) => {
   const spotify = item.externalIds?.spotify?.[0]
