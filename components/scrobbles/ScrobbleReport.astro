@@ -118,14 +118,14 @@ const facts = report && [
     </DashboardSection>
 
     <p class="text-xs text-muted-foreground">
-      From my Spotify plays on <Link href={profileLink}>stats.fm</Link>, refreshed every few minutes. Weeks run midnight to
-      midnight in Nepal.
+      From my Spotify listening history since April 2024, kept up to date through <Link href={profileLink}>stats.fm</Link> and
+      refreshed every few minutes. Weeks run midnight to midnight in Nepal.
     </p>
 
     <div data-scrobble-tip hidden class="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-sm bg-black px-2 py-1 text-xs whitespace-nowrap text-white"></div>
   </div>
 ) : (
   <p class="text-sm text-muted-foreground">
-    stats.fm isn't answering right now. My listening lives on <Link href={profileLink}>stats.fm</Link> in the meantime.
+    The listening report isn't available right now. My listening lives on <Link href={profileLink}>stats.fm</Link> in the meantime.
   </p>
 )}
