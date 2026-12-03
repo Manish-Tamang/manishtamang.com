@@ -6,3 +6,8 @@ minimumReleaseAgeExclude:
   - '@astrojs/internal-helpers@0.13.3'
   - '@astrojs/runtime@0.1.3'
   - '@astrojs/vite-plugin-astro@0.1.4'
+
+overrides:
+  "@mapbox/node-pre-gyp>tar": ^8.0.0
+  "@vercel/routing-utils>path-to-regexp": 6.3.0
+  "@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime": 1.11.3
