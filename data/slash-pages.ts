@@ -34,7 +34,7 @@ export const slashPages = [
   {
     href: "/scrobbles",
     label: "Scrobbles",
-    description: "My weekly listening report from stats.fm.",
+    description: "My weekly Spotify listening report.",
   },
   {
     href: "/concerts",
