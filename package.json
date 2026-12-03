@@ -15,13 +15,13 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.2",
-    "@astrojs/vercel": "^11.0.16",
+    "@astrojs/vercel": "^11.0.22",
     "@tailwindcss/vite": "^4.3.3",
     "@vercel/functions": "3.10.6",
     "@videojs/html": "10.5.0",
     "@videojs/youtube-video": "10.5.0",
-    "astro": "^7.4.4",
-    "better-auth": "~1.6.33",
+    "astro": "^7.4.14",
+    "better-auth": "~1.7.29",
     "pg": "^8.23.1",
     "sharp": "0.35.5",
     "tailwindcss": "^4.3.3"
