@@ -275,6 +275,12 @@ export const ai: { title: string; body: string; spend?: boolean; posts?: boolean
 
 export const changelog: { date: string; changes: string[] }[] = [
   {
+    date: "2026-12-03",
+    changes: [
+      "/scrobbles and the dashboard's listening graph now use my full Spotify listening history since April 2024, with new plays added from stats.fm.",
+    ],
+  },
+  {
     date: "2026-12-02",
     changes: [
       "Music now comes from stats.fm instead of Last.fm, whose API went Pro-only. Now playing, the dashboard and /scrobbles all read from it, and /scrobbles charts genres instead of tags.",
