@@ -638,3 +638,22 @@ export const concerts: {
     artist: "Trishna Gurung",
   },
 ];
+
+export const caps = {
+  countedOn: "2026-12-10",
+  since: "2026-04",
+  previous: { count: 450, years: "2023–24" },
+  pricePerFlavour: { min: 250, max: 280 },
+  stacks: [
+    { colour: "Peach", count: 30, image: "peach.png" },
+    { colour: "Pink", count: 35, image: "pink.png" },
+    { colour: "Yellow", count: 34, image: "yellow.png" },
+    { colour: "Orange", count: 17, image: "orange.png" },
+    { colour: "Green", count: 29, image: "green.png" },
+    { colour: "Coral", count: 12, image: "coral.png" },
+    { colour: "Red", count: 6, image: "red.png" },
+    { colour: "Magenta", count: 1, image: "magenta.png" },
+    { colour: "Purple", count: 1, image: "purple.png" },
+    { colour: "Teal", count: 1, image: "teal.png" },
+  ],
+};
