@@ -42,6 +42,11 @@ export const slashPages = [
     description: "Concerts and live shows I've been to.",
   },
   {
+    href: "/caps",
+    label: "Caps",
+    description: "My collection of hookah pipe caps.",
+  },
+  {
     href: "/slashes",
     label: "Slashes",
     description: "An index of all my slash pages.",
