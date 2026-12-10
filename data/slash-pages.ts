@@ -280,6 +280,10 @@ export const ai: { title: string; body: string; spend?: boolean; posts?: boolean
 
 export const changelog: { date: string; changes: string[] }[] = [
   {
+    date: "2026-12-10",
+    changes: ["Added /caps, my hookah pipe cap collection, with all 166 caps counted by colour."],
+  },
+  {
     date: "2026-12-03",
     changes: [
       "/scrobbles and the dashboard's listening graph now use my full Spotify listening history since April 2024, with new plays added from stats.fm.",
