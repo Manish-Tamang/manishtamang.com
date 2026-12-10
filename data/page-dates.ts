@@ -34,5 +34,5 @@ export const pageUpdated: Record<string, string> = {
   "/concerts": "2026-11-18",
   "/chris-cornell": "2026-10-29",
   "/blank": "2026-10-29",
-  "/slashes": "2026-11-01",
+  "/slashes": "2026-12-10",
 }
