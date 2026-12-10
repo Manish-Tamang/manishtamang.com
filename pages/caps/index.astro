@@ -1,0 +1,66 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+import PageLayout from "@/layouts/PageLayout.astro"
+import Text from "@/components/typography/Text.astro"
+import { caps } from "@/data/slash-pages"
+
+const images = import.meta.glob<{ default: ImageMetadata }>("/assets/caps/*.png", { eager: true })
+const image = (file: string) => images[`/assets/caps/${file}`]!.default
+
+const stacks = [...caps.stacks].sort((a, b) => b.count - a.count)
+const total = stacks.reduce((sum, { count }) => sum + count, 0)
+const longest = Math.max(...stacks.map(({ image: file }) => image(file).width))
+const minFlavours = stacks.reduce((sum, { count }) => sum + Math.ceil(count / 2), 0)
+const { min, max } = caps.pricePerFlavour
+const npr = (amount: number) => amount.toLocaleString("en-IN")
+
+const countedLabel = new Date(`${caps.countedOn}T00:00:00`).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+})
+const sinceLabel = new Date(`${caps.since}-01T00:00:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+---
+
+<PageLayout
+  heading="Caps"
+  intro="A weirdo collecting odd things. This one's hookah pipe caps."
+  description={`Manish Tamang's collection of ${total} hookah pipe caps, stacked and counted by colour.`}
+>
+  <ul class="space-y-2">
+    {stacks.map(({ colour, count, image: file }) => {
+      const raw = image(file)
+      return (
+        <li class="flex items-center gap-3">
+          <div style={`width: calc((100% - 6rem) * ${((raw.width / longest) * 0.75).toFixed(4)})`} class="shrink-0">
+            <Image
+              src={raw}
+              alt={`A stack of ${count} ${colour.toLowerCase()} hookah pipe caps`}
+              width={Math.round(raw.width / 2)}
+              densities={[1, 2]}
+              format="webp"
+              quality={85}
+              class="h-auto w-full"
+            />
+          </div>
+          <p class="text-sm whitespace-nowrap">
+            <span class="font-semibold text-heading tabular-nums">{count}</span>
+            <span class="text-heading"> {colour.toLowerCase()}</span>
+          </p>
+        </li>
+      )
+    })}
+  </ul>
+
+  <p class="mt-6 flex items-baseline justify-between border-t border-border pt-3 text-sm">
+    <span class="text-heading">Last counted on <time datetime={caps.countedOn}>{countedLabel}</time></span>
+    <span class="font-semibold text-heading tabular-nums">{total} caps</span>
+  </p>
+
+  <Text size="sm" class="mt-8">
+    Collected since {sinceLabel}. A flavour costs NPR {min}–{max} and comes with one or two caps, so that's at least
+    {minFlavours} flavours, roughly NPR {npr(minFlavours * min)}–{npr(minFlavours * max)}. I had {caps.previous.count}+
+    back in {caps.previous.years}, somehow lost every one, and started again.
+  </Text>
+</PageLayout>
