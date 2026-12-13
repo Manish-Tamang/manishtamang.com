@@ -56,8 +56,8 @@ export const navGroups = [
   {
     label: "Slash pages",
     marker: "bg-pink",
-    // /chris-cornell and /blank stay reachable through /slashes
-    links: slashPages.filter(({ href }) => href !== "/chris-cornell" && href !== "/blank").map(({ href, label }) => ({ href, label })),
+    // these stay reachable through /slashes
+    links: slashPages.filter(({ href }) => !["/chris-cornell", "/blank", "/caps"].includes(href)).map(({ href, label }) => ({ href, label })),
   },
 ] as const
 
