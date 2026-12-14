@@ -9,8 +9,9 @@ import Reactions from "@/components/blog/Reactions.astro"
 import MdxImage from "@/components/blog/MdxImage.astro"
 import Badge from "@/components/ui/Badge.astro"
 import Prose from "@/components/typography/Prose.astro"
-import Separator from "@/components/ui/Separator.astro"
+import Text from "@/components/typography/Text.astro"
 import PageActions from "@/components/blog/PageActions.astro"
+import CodeCopy from "@/components/blog/mdx/CodeCopy.astro"
 import { formatDate, getDevDrafts, getPosts, postPath, readingTime, viewCount, type Post } from "@/lib/blog"
 import { markdownPath } from "@/lib/blog/markdown"
 import { blogPostingJsonLd, toJsonLd } from "@/lib/seo"
@@ -70,7 +71,8 @@ const markdown = markdownPath(post)
     />
   </Fragment>
 
-  <div slot="meta" class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+  <Text slot="meta" class="mt-3">{data.description}</Text>
+  <div slot="meta" class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
     <p class="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
       <span>Published <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time></span>
       <span aria-hidden="true">·</span>
@@ -92,12 +94,12 @@ const markdown = markdownPath(post)
         sizes="(max-width: 640px) 100vw, 592px"
         loading="eager"
         fetchpriority="high"
-        class="mb-10 w-full rounded-lg border border-border"
+        class="mb-10 w-full rounded-lg"
       />
     )
   }
 
-  <Prose class="max-w-none">
+  <Prose class="prose-borderless max-w-none" data-post>
     <!-- Markdown images get blurred loading previews -->
     <Content components={{ img: MdxImage }} />
   </Prose>
@@ -106,11 +108,10 @@ const markdown = markdownPath(post)
 
   <Comments />
 
-  <Separator class="mt-16 mb-6" />
-  <nav aria-label="More posts" class="grid gap-4 text-sm sm:grid-cols-2">
+  <nav aria-label="More posts" class="mt-16 grid gap-2 text-sm sm:grid-cols-2">
     {
       newer && (
-        <a href={postPath(newer)} class="group">
+        <a href={postPath(newer)} class="group rounded-2xl bg-subtle px-4 py-3 transition-colors hover:bg-muted">
           <span class="flex items-center gap-1 text-xs text-muted-foreground"><ArrowLeft class="size-3.5" />Newer</span>
           <span class="text-heading group-hover:text-link-hover">{newer.data.title}</span>
         </a>
@@ -118,14 +119,22 @@ const markdown = markdownPath(post)
     }
     {
       older && (
-        <a href={postPath(older)} class="group sm:col-start-2 sm:text-right">
+        <a href={postPath(older)} class="group rounded-2xl bg-subtle px-4 py-3 transition-colors hover:bg-muted sm:col-start-2 sm:text-right">
           <span class="flex items-center gap-1 text-xs text-muted-foreground sm:justify-end">Older<ArrowRight class="size-3.5" /></span>
           <span class="text-heading group-hover:text-link-hover">{older.data.title}</span>
         </a>
       )
     }
   </nav>
+
+  <CodeCopy />
 </PageLayout>
+
+<style is:global>
+  body:has([data-post]) footer hr {
+    border-color: transparent;
+  }
+</style>
 
 <script>
   const counter = document.querySelector<HTMLElement>("[data-views]")
