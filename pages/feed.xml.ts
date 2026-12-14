@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro"
 import { site } from "@/lib/site"
-import { getPosts } from "@/lib/blog"
+import { getPosts, postPath } from "@/lib/blog"
 
 const escapeXml = (text: string) =>
   text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!)
@@ -10,8 +10,9 @@ export const GET: APIRoute = async () => {
   const posts = await getPosts()
 
   const items = posts
-    .map(({ id, data }) => {
-      const url = `${site.url}/blog/${id}`
+    .map((post) => {
+      const { data } = post
+      const url = `${site.url}${postPath(post)}`
       return `<item><title>${escapeXml(data.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><description>${escapeXml(data.description)}</description><pubDate>${data.date.toUTCString()}</pubDate></item>`
     })
     .join("")

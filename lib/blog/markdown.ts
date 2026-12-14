@@ -1,5 +1,5 @@
 import { site } from "@/lib/site"
-import type { Post } from "@/lib/blog"
+import { postPath, type Post } from "@/lib/blog"
 
 const FENCE = /^\s*(`{3,}|~{3,})/
 
@@ -37,7 +37,7 @@ export const markdownPath = (post: Post) => `/blog/${post.id}.md`
 
 export function postMarkdown(post: Post) {
   const { title, description, date } = post.data
-  const url = `${site.url}/blog/${post.id}`
+  const url = `${site.url}${postPath(post)}`
   const published = date.toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 
   return [

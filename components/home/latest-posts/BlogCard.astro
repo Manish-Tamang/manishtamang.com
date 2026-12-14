@@ -1,7 +1,7 @@
 ---
 import BlurImage from "@/components/ui/BlurImage.astro"
 import GitHub from "@/components/icons/GitHub.astro"
-import { formatDate, type Post } from "@/lib/blog"
+import { formatDate, postPath, type Post } from "@/lib/blog"
 
 export interface Props {
   post: Post
@@ -15,7 +15,7 @@ const rotations = ["-rotate-3", "rotate-1", "rotate-3"]
 ---
 
 <a
-  href={`/blog/${id}`}
+  href={postPath(post)}
   data-track="post-click"
   data-track-slug={id}
   data-track-from="home-cards"

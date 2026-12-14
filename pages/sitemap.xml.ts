@@ -2,7 +2,7 @@ import type { APIRoute } from "astro"
 import { getCollection } from "astro:content"
 import { site } from "@/lib/site"
 import { staticPages } from "@/lib/routes"
-import { getPosts, isoDate } from "@/lib/blog"
+import { getPosts, isoDate, postPath } from "@/lib/blog"
 import { slashPages } from "@/data/slash-pages"
 
 // Served at /sitemap.xml like the Next.js site (not @astrojs/sitemap's sitemap-index.xml),
@@ -13,11 +13,11 @@ export const GET: APIRoute = async () => {
   const projects = await getCollection("projects")
   const entries = [
     ...staticPages.map((page) => ({ ...page, path: page.path === "/" ? "" : page.path })),
-    ...posts.map(({ id, data }) => ({
-      path: `/blog/${id}`,
+    ...posts.map((post) => ({
+      path: postPath(post),
       changefreq: "monthly",
       priority: 0.8,
-      lastmod: isoDate(data.updated ?? data.date),
+      lastmod: isoDate(post.data.updated ?? post.data.date),
     })),
     ...projects.map(({ id, data }) => ({
       path: `/projects/${id}`,

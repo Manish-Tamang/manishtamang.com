@@ -4,6 +4,8 @@ import { plainBody } from "./markdown"
 
 export type Post = CollectionEntry<"blog">
 
+export const postPath = (post: Post) => (post.data.kind === "docs" ? `/${post.id}` : `/blog/${post.id}`)
+
 /** Published posts, newest first. */
 export async function getPosts() {
   const posts = await getCollection("blog", ({ data }) => !data.draft)
