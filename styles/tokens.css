@@ -31,6 +31,7 @@
   --subtle: #f7f8f8;
   --border: #d7dada;
   --border-strong: #b5bfbf;
+  --code-background: #f6f8fa;
 
   /* Interactive */
   --primary: var(--purple);
@@ -89,6 +90,7 @@
   --subtle: #222222;
   --border: #333333;
   --border-strong: #666666;
+  --code-background: #151b23;
 
   --primary: var(--purple);
   --primary-border: rgb(185 150 224 / 0.5);

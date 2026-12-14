@@ -20,7 +20,7 @@ const style = Object.entries(vars)
       </div>
     )
   }
-  <div class:list={["text-foreground", { "rounded-lg border border-border p-4 sm:p-5": !plain }]}>
+  <div class:list={["text-foreground", { "rounded-2xl bg-subtle p-4 sm:p-5": !plain }]}>
     <slot />
   </div>
   {caption && <figcaption>{caption}</figcaption>}

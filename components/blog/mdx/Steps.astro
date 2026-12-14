@@ -1,0 +1,50 @@
+<div class="mdx-steps">
+  <slot />
+</div>
+
+<style is:global>
+  .mdx-steps {
+    counter-reset: step;
+    position: relative;
+    margin-block: 2rem;
+  }
+
+  .prose .mdx-steps > * {
+    position: relative;
+  }
+
+  .prose .mdx-steps > :not(.mdx-callout, .mdx-tree, .mdx-details, .mdx-card) {
+    padding-left: 2.75rem;
+  }
+
+  .prose .mdx-steps > :is(.mdx-callout, .mdx-tree, .mdx-details, .mdx-card) {
+    margin-left: 2.75rem;
+  }
+
+  .mdx-steps > h3 {
+    counter-increment: step;
+    margin-top: 2.25rem;
+  }
+
+  .mdx-steps > h3:first-child {
+    margin-top: 0;
+  }
+
+  .mdx-steps > h3::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    display: grid;
+    width: 1.625rem;
+    height: 1.625rem;
+    place-items: center;
+    border-radius: 9999px;
+    background: var(--docs-accent, var(--color-primary));
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    translate: 0 -50%;
+  }
+</style>

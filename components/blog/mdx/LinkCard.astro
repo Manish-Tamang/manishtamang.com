@@ -1,0 +1,69 @@
+---
+import ArrowRight from "@/components/icons/ArrowRight.astro"
+import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+
+interface Props {
+  href: string
+  title: string
+  description?: string
+}
+
+const { href, title, description } = Astro.props
+const external = /^https?:\/\//.test(href)
+---
+
+<a class="mdx-card" href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
+  <span class="mdx-card-text">
+    <span class="mdx-card-title">{title}</span>
+    {description && <span class="mdx-card-description">{description}</span>}
+  </span>
+  {external ? <ArrowUpRight class="mdx-card-icon size-4" /> : <ArrowRight class="mdx-card-icon size-4" />}
+</a>
+
+<style is:global>
+  .prose a.mdx-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 1rem;
+    background: var(--color-subtle);
+    padding: 1rem 1.25rem;
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: background-color 150ms;
+  }
+
+  .prose a.mdx-card:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+
+  .mdx-card-text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .mdx-card-title {
+    font-weight: var(--font-weight-subsection);
+    color: var(--color-heading);
+  }
+
+  .mdx-card-description {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+
+  .mdx-card-icon {
+    flex: none;
+    color: var(--color-muted-foreground);
+    transition: translate 150ms, color 150ms;
+  }
+
+  .mdx-card:hover .mdx-card-icon {
+    color: var(--color-heading);
+    translate: 2px 0;
+  }
+</style>

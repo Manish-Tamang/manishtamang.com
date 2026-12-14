@@ -1,0 +1,35 @@
+---
+interface Props {
+  cols?: 2 | 3
+  narrow?: boolean
+}
+
+const { cols = 2, narrow = false } = Astro.props
+---
+
+<div class="mdx-grid" data-cols={cols} data-narrow={narrow ? "" : undefined}>
+  <slot />
+</div>
+
+<style is:global>
+  .mdx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mdx-grid[data-narrow] {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .mdx-grid :is(p, figure) {
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .mdx-grid[data-cols="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -181,6 +181,15 @@
     border: 0;
   }
 
+  .prose-borderless pre {
+    border: 0;
+  }
+
+  .prose-borderless pre.astro-code,
+  .dark .prose-borderless pre.astro-code {
+    background-color: var(--code-background);
+  }
+
   .prose .phones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,6 +233,39 @@
 
   .prose th {
     font-weight: var(--font-weight-subsection);
+  }
+
+  .prose-borderless table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .prose-borderless :is(th, td) {
+    border: 0;
+  }
+
+  .prose-borderless th {
+    background: var(--color-subtle);
+  }
+
+  .prose-borderless th:first-child {
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+
+  .prose-borderless th:last-child {
+    border-radius: 0 0.75rem 0.75rem 0;
+  }
+
+  .prose-borderless tbody tr:nth-child(even) td {
+    background: color-mix(in oklab, var(--color-subtle) 55%, transparent);
+  }
+
+  .prose-borderless tbody tr:nth-child(even) td:first-child {
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+
+  .prose-borderless tbody tr:nth-child(even) td:last-child {
+    border-radius: 0 0.75rem 0.75rem 0;
   }
 
   /*

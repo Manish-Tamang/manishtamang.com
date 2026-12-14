@@ -27,12 +27,12 @@ const assistants = [
 ]
 
 const item =
-  "flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left text-heading transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+  "flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left text-heading transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
 const hint = "block text-xs text-muted-foreground"
 ---
 
 <div class="relative" data-page-actions data-markdown={markdown}>
-  <div class="inline-flex h-7 items-stretch rounded-full border border-border text-sm text-heading">
+  <div class="inline-flex h-7 items-stretch rounded-full bg-subtle text-sm text-heading">
     <button
       type="button"
       data-copy
@@ -48,7 +48,7 @@ const hint = "block text-xs text-muted-foreground"
       aria-haspopup="menu"
       aria-expanded="false"
       aria-label="More ways to read this post"
-      class="inline-flex items-center rounded-r-full border-l border-border px-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-heading"
+      class="inline-flex items-center rounded-r-full px-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-heading"
     >
       <ChevronDown class="size-3.5" />
     </button>
@@ -58,7 +58,7 @@ const hint = "block text-xs text-muted-foreground"
     data-menu
     role="menu"
     hidden
-    class="absolute right-0 z-40 mt-2 w-68 rounded-lg border border-border bg-background p-1 text-sm shadow-[0_8px_24px_rgb(0_0_0/0.08)]"
+    class="absolute right-0 z-40 mt-2 w-68 rounded-2xl bg-background p-1 text-sm shadow-[0_8px_24px_rgb(0_0_0/0.08)] dark:bg-subtle"
   >
     <button type="button" role="menuitem" data-copy class={item}>
       <Copy class="mt-[3px] size-4 flex-none text-muted-foreground" />
@@ -74,7 +74,7 @@ const hint = "block text-xs text-muted-foreground"
         <span class={hint}>Plain text of this post</span>
       </span>
     </a>
-    <div class="my-1 border-t border-border" role="separator"></div>
+    <div class="my-1" role="separator"></div>
     {
       assistants.map(({ name, Icon, href }) => (
         <a role="menuitem" href={href} target="_blank" rel="noopener" class:list={[item, "group"]}>

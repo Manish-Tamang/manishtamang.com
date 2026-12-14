@@ -14,18 +14,21 @@ product:
 ---
 
 import GoleArchitecture from "@/components/blog/docs/GoleArchitecture.astro"
+import Callout from "@/components/blog/mdx/Callout.astro"
+import Steps from "@/components/blog/mdx/Steps.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
 
 My motivation for creating [Gole Photos](/projects/gole-photos) was to have a photo storage system I own and control, without a cloud-based price tag. Gole Photos functions similarly to Google Photos, except photos and videos are encrypted on your device before being uploaded. Photo and video files are stored on Sanity (whose free tier of 100 GB we utilize) and metadata for these files are stored in Supabase.
 
 I will walk you step-by-step through how to set up a Gole Photos instance from scratch. The entire stack comprises three parts: the web app (deployed on Vercel), an uploader Worker (optional, deployed on Cloudflare), and an Android app. It will likely take you about an hour, most of it devoted to interacting with UIs.
 
-<figure>
+<Figure caption="The web app, with memories along the top and the timeline grouped by day. Photos are blurred here.">
 
 ![The Gole Photos web app: a memories row and a timeline of photos grouped by day, with the photos blurred](./app-preview.webp)
 
-<figcaption>The web app, with memories along the top and the timeline grouped by day. Photos are blurred here.</figcaption>
-
-</figure>
+</Figure>
 
 ## How it fits together
 
@@ -38,11 +41,11 @@ Four services each do one job:
 - In **Supabase** are the sign-in sessions, the library key (encrypted with a key only your server knows) and a sealed record per photo.
 - In **Sanity** are the encrypted chunks and thumbnails; having a link to a file provides only access to a random data blob.
 
-<div class="docs-callout">
+<Callout>
 
 **Encrypted, but not E2E.** The server stores the library key so it can decrypt your library. Signing in through Google rather than entering a passphrase is where that compromise lies. Nothing is readable from Sanity itself, from a Sanity token that has leaked, or from a leaked database alone. [SECURITY.md](https://github.com/Manish-Tamang/gole-photos/blob/main/SECURITY.md) sets out the complete threat model.
 
-</div>
+</Callout>
 
 ## Before you start
 
@@ -67,7 +70,7 @@ Because plan limits are subject to change, each pricing page should be checked b
 
 ## Set up the services
 
-<div class="docs-steps">
+<Steps>
 
 ### Get the code
 
@@ -80,6 +83,16 @@ pnpm install
 ```
 
 The repo is a compact monorepo: the web app and server live in `apps/web`, the Android app in `apps/android`, the upload Worker in `workers/upload`, and the database schema in `supabase/`.
+
+<FileTree tree={`
+apps/
+  web/        # web app and server
+  android/    # Kotlin app
+workers/
+  upload/     # optional upload Worker
+supabase/
+  schema.sql  # tables and row-level security
+`} />
 
 ### Create a Sanity project
 
@@ -120,17 +133,17 @@ The file lists each variable alongside the value to be entered. `SANITY_PROJECT_
 
 Finally, the application can be started with `pnpm dev`. Opening [localhost:3000](http://localhost:3000) and signing in with an allowed Google account follows; the first sign-in generates your library key. A few photos should then be dropped onto the page to confirm that uploads function.
 
-</div>
+</Steps>
 
-<div class="docs-callout" data-tone="warning">
+<Callout tone="warning">
 
 **`VAULT_KEY_SECRET` should be backed up at this point, since it unlocks the library key.** If it is lost, nobody will be able to open your library, yourself included. It is best kept in a password manager alongside `BETTER_AUTH_SECRET`.
 
-</div>
+</Callout>
 
 ## Deploy to Vercel
 
-<div class="docs-steps">
+<Steps>
 
 ### Import the repo
 
@@ -154,21 +167,19 @@ Every variable from your `.env` is to be added, with two changes:
 
 Once deployed, the live URL can be opened and signed in to. From then on, every push to `main` triggers a fresh deploy.
 
-</div>
+</Steps>
 
-<figure>
+<Figure caption="The storage page, showing how much of Sanity's 100 GB is in use, split into photos, videos and the bin.">
 
 ![The storage page, showing 29 GB of 100 GB used, split into photos, videos and the bin](./storage.webp)
 
-<figcaption>The storage page, showing how much of Sanity's 100 GB is in use, split into photos, videos and the bin.</figcaption>
-
-</figure>
+</Figure>
 
 ## Set up the upload Worker (optional)
 
 Every byte uploaded through a Vercel function is counted against the Hobby plan's 10 GB per month. The Worker receives the encrypted chunks directly from the browser or phone and forwards them to Sanity, so that only a small signed ticket request reaches your server. It is able to store files but has no means of decrypting anything.
 
-<div class="docs-steps">
+<Steps>
 
 ### Allow your site
 
@@ -195,35 +206,31 @@ node -e "const c=require('crypto');console.log(c.createHmac('sha256',Buffer.from
 
 In Vercel, `UPLOAD_URL` should be set to the Worker's URL (printed by wrangler, ending in `workers.dev`), followed by a redeploy. Uploads are then routed through the Worker. Removing `UPLOAD_URL` returns uploads to the server.
 
-</div>
+</Steps>
 
 ## Install the Android app
 
 The Android app is written natively in Kotlin with Jetpack Compose and weighs about 1.8 MB. It signs in with Google, decrypts on the phone itself and backs up your camera folder in the background.
 
-<div class="docs-phones">
+<Grid narrow>
 
-<figure>
+<Figure caption="The Photos tab, with photos blurred.">
 
 ![The Photos tab of the Android app, with the photos blurred](./phone-photos.jpg)
 
-<figcaption>The Photos tab, with photos blurred.</figcaption>
+</Figure>
 
-</figure>
-
-<figure>
+<Figure caption="The Collections tab: favourites, videos, archive, bin and storage.">
 
 ![The Collections tab, with favourites, videos, archive, bin and storage use](./phone-collections.jpg)
 
-<figcaption>The Collections tab: favourites, videos, archive, bin and storage.</figcaption>
+</Figure>
 
-</figure>
-
-</div>
+</Grid>
 
 Because Google sign-in on Android is tied to your own Google client and signing key, the APK has to be built by you. An APK built by someone else will not be able to sign in to your server.
 
-<div class="docs-steps">
+<Steps>
 
 ### Add an Android sign-in client
 
@@ -248,7 +255,7 @@ The finished APK is placed in `apps/android/app/build/outputs/apk/release/`.
 
 Once the APK is installed, your server's address (the live `https://` URL) should be entered, followed by signing in with an allowed Google account. With backup turned on in the app, new photos from your camera folder are uploaded automatically.
 
-</div>
+</Steps>
 
 ## Troubleshooting
 

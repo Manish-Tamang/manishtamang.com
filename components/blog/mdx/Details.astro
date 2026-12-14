@@ -1,0 +1,65 @@
+---
+import ChevronDown from "@/components/icons/ChevronDown.astro"
+
+interface Props {
+  summary: string
+  open?: boolean
+}
+
+const { summary, open = false } = Astro.props
+---
+
+<details class="mdx-details" open={open}>
+  <summary>
+    <span>{summary}</span>
+    <ChevronDown class="mdx-details-icon size-4" />
+  </summary>
+  <div class="mdx-details-body">
+    <slot />
+  </div>
+</details>
+
+<style is:global>
+  .mdx-details {
+    border-radius: 1rem;
+    background: var(--color-subtle);
+  }
+
+  .mdx-details + .mdx-details {
+    margin-top: 0.5rem;
+  }
+
+  .mdx-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    font-weight: var(--font-weight-subsection);
+    color: var(--color-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mdx-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mdx-details-icon {
+    flex: none;
+    color: var(--color-muted-foreground);
+    transition: rotate 200ms;
+  }
+
+  .mdx-details[open] .mdx-details-icon {
+    rotate: 180deg;
+  }
+
+  .mdx-details-body {
+    padding: 0 1.25rem 1rem;
+  }
+
+  .mdx-details-body > * + * {
+    margin-top: 0.75rem;
+  }
+</style>

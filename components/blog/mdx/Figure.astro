@@ -1,0 +1,18 @@
+---
+interface Props {
+  caption?: string
+}
+
+const { caption } = Astro.props
+---
+
+<figure class="mdx-figure">
+  <slot />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  .mdx-figure > p {
+    margin: 0;
+  }
+</style>
