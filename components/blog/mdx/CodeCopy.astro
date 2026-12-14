@@ -1,0 +1,113 @@
+---
+import Copy from "@/components/icons/Copy.astro"
+import Check from "@/components/icons/Check.astro"
+
+interface Props {
+  inline?: boolean
+}
+
+const { inline = false } = Astro.props
+---
+
+<template id="code-copy" data-inline={inline ? "" : undefined}>
+  <Copy class="size-3.5" data-icon="copy" />
+  <Check class="size-3.5" data-icon="check" />
+</template>
+
+<style is:global>
+  .code-block {
+    position: relative;
+  }
+
+  .code-block pre {
+    padding-right: 3.25rem;
+  }
+
+  .code-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    width: 1.875rem;
+    height: 1.875rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+    transition: color 150ms;
+  }
+
+  .code-copy:hover {
+    color: var(--color-heading);
+  }
+
+  .code-copy [data-icon="check"],
+  .code-copy[data-copied] [data-icon="copy"] {
+    display: none;
+  }
+
+  .code-copy[data-copied] [data-icon="check"] {
+    display: block;
+  }
+
+  .prose code[data-copy] {
+    cursor: copy;
+    transition: background-color 150ms, color 150ms;
+  }
+
+  .prose code[data-copy]:hover {
+    background: color-mix(in oklab, var(--color-muted) 70%, var(--color-border-strong));
+  }
+
+  .prose code[data-copy][data-copied] {
+    background: color-mix(in oklab, var(--docs-accent, var(--color-primary)) 16%, var(--color-background));
+    color: var(--docs-accent, var(--color-primary));
+  }
+</style>
+
+<script>
+  const icons = document.querySelector<HTMLTemplateElement>("#code-copy")
+  const timers = new WeakMap<HTMLElement, number>()
+
+  const flash = (element: HTMLElement) => {
+    element.dataset.copied = ""
+    clearTimeout(timers.get(element))
+    timers.set(
+      element,
+      window.setTimeout(() => delete element.dataset.copied, 1500),
+    )
+  }
+
+  const copy = async (text: string, element: HTMLElement) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      flash(element)
+    } catch {}
+  }
+
+  for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre")) {
+    const wrap = document.createElement("div")
+    wrap.className = "code-block"
+    pre.replaceWith(wrap)
+    wrap.append(pre)
+
+    const button = document.createElement("button")
+    button.type = "button"
+    button.className = "code-copy"
+    button.setAttribute("aria-label", "Copy code")
+    button.title = "Copy"
+    if (icons) button.append(icons.content.cloneNode(true))
+    button.addEventListener("click", () => copy((pre.textContent ?? "").replace(/\n$/, ""), button))
+    wrap.append(button)
+  }
+
+  if (icons?.hasAttribute("data-inline")) {
+    for (const code of document.querySelectorAll<HTMLElement>(".prose :not(pre, a) > code")) {
+      code.dataset.copy = ""
+      code.title = "Click to copy"
+      code.addEventListener("click", () => copy(code.textContent ?? "", code))
+    }
+  }
+</script>
