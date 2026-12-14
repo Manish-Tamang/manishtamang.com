@@ -15,6 +15,12 @@ import Kbd from "@/components/ui/Kbd.astro"
 import Link from "@/components/ui/Link.astro"
 import Separator from "@/components/ui/Separator.astro"
 import Textarea from "@/components/ui/Textarea.astro"
+import Callout from "@/components/blog/mdx/Callout.astro"
+import Steps from "@/components/blog/mdx/Steps.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import Details from "@/components/blog/mdx/Details.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+import LinkCard from "@/components/blog/mdx/LinkCard.astro"
 
 const colors = [
   "background",
@@ -154,6 +160,46 @@ const weights = [300, 400, 560, 650]
         </ul>
         <blockquote>A pull quote, large and light, <mark>with a highlighted phrase.</mark><cite>Someone, somewhere</cite></blockquote>
         <pre><code>const greeting = "namaste"</code></pre>
+      </Prose>
+    </section>
+    <Separator />
+
+    <section class="space-y-4">
+      <Heading>Blog components</Heading>
+      <Prose class="prose-borderless">
+        <Callout><p><strong>Note.</strong> A borderless callout for side information.</p></Callout>
+        <Callout tone="tip" title="Tip"><p>Green, with a lightbulb.</p></Callout>
+        <Callout tone="warning"><p><strong>Warning.</strong> Something to back up or double-check.</p></Callout>
+        <Callout tone="danger"><p><strong>Danger.</strong> Something that loses data.</p></Callout>
+        <Steps>
+          <h3>Install</h3>
+          <p>Each h3 inside Steps gets a numbered circle.</p>
+          <h3>Configure</h3>
+          <p>Paragraphs, lists and code blocks line up with the step text.</p>
+        </Steps>
+        <FileTree tree={`
+src/
+  pages/      # routes
+  styles/
+    tokens.css
+package.json
+`} />
+        <div>
+          <Details summary="A collapsible question"><p>Answers, troubleshooting or long asides.</p></Details>
+          <Details summary="Another one"><p>Stacked details sit close together.</p></Details>
+        </div>
+        <Grid>
+          <LinkCard href="/blog" title="Internal link" description="An arrow that nudges right" />
+          <LinkCard href="https://github.com/Manish-Tamang" title="External link" description="Opens in a new tab" />
+        </Grid>
+        <table>
+          <thead><tr><th>Service</th><th>Free plan</th></tr></thead>
+          <tbody>
+            <tr><td>Sanity</td><td>100 GB storage</td></tr>
+            <tr><td>Supabase</td><td>500 MB database</td></tr>
+            <tr><td>Vercel</td><td>10 GB transfer</td></tr>
+          </tbody>
+        </table>
       </Prose>
     </section>
   </div>
