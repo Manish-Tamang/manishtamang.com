@@ -52,10 +52,10 @@ const { Content } = await render(project)
     sizes="(max-width: 768px) 100vw, 720px"
     loading="eager"
     fetchpriority="high"
-    class="mb-10 aspect-video w-full rounded-lg border border-border object-cover"
+    class:list={["mb-10 aspect-video w-full rounded-lg object-cover", !data.borderless && "border border-border"]}
   />
 
-  <Prose class="max-w-none">
+  <Prose class:list={["max-w-none", data.borderless && "prose-borderless"]}>
     <Content />
   </Prose>
 

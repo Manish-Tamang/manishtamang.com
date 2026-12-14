@@ -1,0 +1,68 @@
+---
+import type { MarkdownHeading } from "astro"
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const toc = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3)
+---
+
+{
+  toc.length > 0 && (
+    <nav aria-label="On this page" class="text-sm">
+      <p class="mb-2 pl-2.5 font-medium text-heading">On this page</p>
+      <ul class="grid gap-0.5">
+        {toc.map((heading) => (
+          <li>
+            <a
+              href={`#${heading.slug}`}
+              data-toc={heading.slug}
+              class:list={[
+                "block rounded-lg py-1 pr-2 text-muted-foreground transition-colors hover:bg-subtle hover:text-heading",
+                heading.depth === 3 ? "pl-6 text-[13px]" : "pl-2.5",
+              ]}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const links = new Map(
+    Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc]"), (link) => [link.dataset.toc ?? "", link]),
+  )
+
+  if (links.size) {
+    const headings = Array.from(links.keys())
+      .map((id) => document.getElementById(id))
+      .filter((heading): heading is HTMLElement => heading !== null)
+
+    const update = () => {
+      let current = headings[0]
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 120) current = heading
+        else break
+      }
+      for (const [id, link] of links) {
+        if (id === current?.id) link.setAttribute("aria-current", "true")
+        else link.removeAttribute("aria-current")
+      }
+    }
+
+    let frame = 0
+    addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(update)
+      },
+      { passive: true },
+    )
+    update()
+  }
+</script>

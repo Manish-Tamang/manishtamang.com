@@ -1,4 +1,6 @@
 ---
+import ArrowLeft from "@/components/icons/ArrowLeft.astro"
+import ArrowRight from "@/components/icons/ArrowRight.astro"
 import BlurImage from "@/components/ui/BlurImage.astro"
 import { render } from "astro:content"
 import PageLayout from "@/layouts/PageLayout.astro"
@@ -9,7 +11,7 @@ import Badge from "@/components/ui/Badge.astro"
 import Prose from "@/components/typography/Prose.astro"
 import Separator from "@/components/ui/Separator.astro"
 import PageActions from "@/components/blog/PageActions.astro"
-import { formatDate, getDevDrafts, getPosts, readingTime, viewCount, type Post } from "@/lib/blog"
+import { formatDate, getDevDrafts, getPosts, postPath, readingTime, viewCount, type Post } from "@/lib/blog"
 import { markdownPath } from "@/lib/blog/markdown"
 import { blogPostingJsonLd, toJsonLd } from "@/lib/seo"
 import { site } from "@/lib/site"
@@ -34,6 +36,7 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props
+if (post.data.kind === "docs") return Astro.redirect(postPath(post), 301)
 const { data } = post
 const { Content } = await render(post)
 const description = data.metaDescription ?? data.description
@@ -107,16 +110,16 @@ const markdown = markdownPath(post)
   <nav aria-label="More posts" class="grid gap-4 text-sm sm:grid-cols-2">
     {
       newer && (
-        <a href={`/blog/${newer.id}`} class="group">
-          <span class="block text-xs text-muted-foreground">← Newer</span>
+        <a href={postPath(newer)} class="group">
+          <span class="flex items-center gap-1 text-xs text-muted-foreground"><ArrowLeft class="size-3.5" />Newer</span>
           <span class="text-heading group-hover:text-link-hover">{newer.data.title}</span>
         </a>
       )
     }
     {
       older && (
-        <a href={`/blog/${older.id}`} class="group sm:col-start-2 sm:text-right">
-          <span class="block text-xs text-muted-foreground">Older →</span>
+        <a href={postPath(older)} class="group sm:col-start-2 sm:text-right">
+          <span class="flex items-center gap-1 text-xs text-muted-foreground sm:justify-end">Older<ArrowRight class="size-3.5" /></span>
           <span class="text-heading group-hover:text-link-hover">{older.data.title}</span>
         </a>
       )

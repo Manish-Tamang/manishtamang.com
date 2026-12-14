@@ -1,0 +1,222 @@
+---
+import Badge from "@/components/ui/Badge.astro"
+
+const icons = {
+  vercel: { color: "#000000", path: "m12 1.608 12 20.784H0Z" },
+  cloudflare: { color: "#F38020", path: "M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727" },
+  supabase: { color: "#3FCF8E", path: "M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z" },
+  sanity: { color: "#F03E2F", path: "m23.327 15.205-.893-1.555-4.321 2.632 4.799-6.11.726-.426-.179-.27.33-.421-1.515-1.261-.693.883-13.992 8.186 5.173-6.221 9.636-5.282-.915-1.769-5.248 2.876 2.584-3.106-1.481-1.305-5.816 6.994-5.777 3.168 4.423-5.847 2.771-1.442-.88-1.789-8.075 4.203L6.186 4.43 4.648 3.198 0 9.349l.072.058.868 1.768 5.153-2.683-4.696 6.207.77.617.458.885 5.425-2.974-5.974 7.185 1.481 1.304.297-.358 14.411-8.459-4.785 6.094.078.065-.007.005.992 1.726 6.364-3.877-2.451 3.954 1.642 1.077L24 15.648z" },
+}
+
+
+const logo = `<svg viewBox="0 0 32 32" aria-hidden="true" class="size-5"><path d="M20.5 13.4L30.64 19.25A15 15 0 0 1 20.5 30.31L20.5 18.6Z" fill="#4f7cff"/><path d="M20.5 18.6L20.5 30.31A15 15 0 0 1 5.86 27.05L16 21.2Z" fill="#2fbf71"/><path d="M16 21.2L5.86 27.05A15 15 0 0 1 1.36 12.75L11.5 18.6Z" fill="#ffc21a"/><path d="M11.5 18.6L1.36 12.75A15 15 0 0 1 11.5 1.69L11.5 13.4Z" fill="#ff8a2a"/><path d="M11.5 13.4L11.5 1.69A15 15 0 0 1 26.14 4.95L16 10.8Z" fill="#ff4d5e"/><path d="M16 10.8L26.14 4.95A15 15 0 0 1 30.64 19.25L20.5 13.4Z" fill="#9b6bff"/><path d="M20.5 13.4L30.64 19.25A15 15 0 0 1 27.05 26.14Z" fill="#3a63e6"/><path d="M20.5 18.6L20.5 30.31A15 15 0 0 1 12.75 30.64Z" fill="#22a35d"/><path d="M16 21.2L5.86 27.05A15 15 0 0 1 1.69 20.5Z" fill="#f0ab00"/><path d="M11.5 18.6L1.36 12.75A15 15 0 0 1 4.95 5.86Z" fill="#f2731a"/><path d="M11.5 13.4L11.5 1.69A15 15 0 0 1 19.25 1.36Z" fill="#e83a4b"/><path d="M16 10.8L26.14 4.95A15 15 0 0 1 30.31 11.5Z" fill="#8452f0"/><path d="M16 10.8L20.5 13.4L20.5 18.6L16 21.2L11.5 18.6L11.5 13.4Z" fill="#fff"/><circle cx="16" cy="15" r="1.35" fill="#1f2937"/><path d="M15.25 15.6h1.5l.45 2.6h-2.4z" fill="#1f2937"/></svg>`
+---
+
+<figure class="arch not-prose">
+  <div class="canvas">
+    <div class="node node-top">
+      <span class="tile"><Fragment set:html={logo} /></span>
+      <span class="text">
+        <span class="name">Your browser or the Android app</span>
+        <span class="note">Encrypts every file before upload and decrypts it on screen.</span>
+      </span>
+    </div>
+
+    <div class="split" aria-hidden="true"></div>
+    <div class="row">
+      <div class="drop drop-long"><span class="pill">sign-in, keys, records</span></div>
+      <div class="drop drop-long"><span class="pill">encrypted chunks</span></div>
+    </div>
+
+    <div class="row">
+      <div class="node">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4"><path d={icons.vercel.path} fill={icons.vercel.color} /></svg></span>
+        <span class="text">
+          <span class="name">Gole Photos server</span>
+          <span class="note">Vercel or any Node 22 host. Google sign-in and the library key.</span>
+        </span>
+      </div>
+      <div class="node node-optional">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-5"><path d={icons.cloudflare.path} fill={icons.cloudflare.color} /></svg></span>
+        <span class="text">
+          <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="name">Upload Worker</span><Badge>Optional</Badge></span>
+          <span class="note">On Cloudflare. Skips your server's bandwidth cap.</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="row" aria-hidden="true">
+      <div class="drop"></div>
+      <div class="drop"></div>
+    </div>
+
+    <div class="row">
+      <div class="node">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-5"><path d={icons.supabase.path} fill={icons.supabase.color} /></svg></span>
+        <span class="text">
+          <span class="name">Supabase</span>
+          <span class="note">Sessions, the wrapped library key and the sealed item records.</span>
+        </span>
+      </div>
+      <div class="node">
+        <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-5"><path d={icons.sanity.path} fill={icons.sanity.color} /></svg></span>
+        <span class="text">
+          <span class="name">Sanity</span>
+          <span class="note">The encrypted files and thumbnails, as random-looking bytes.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <figcaption>Sans the Worker, the server receives the encrypted chunks and sends them to Sanity.</figcaption>
+</figure>
+
+<style>
+  .arch {
+    --gap: 0.75rem;
+    --line: var(--color-border-strong);
+    margin-block: 2rem;
+  }
+
+  .canvas {
+    border-radius: 1.25rem;
+    background-color: var(--color-subtle);
+    background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+    background-size: 14px 14px;
+    padding: 1.25rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    border-radius: 1rem;
+    background: var(--color-background);
+    padding: 0.875rem;
+  }
+
+  .node-top {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .node-optional {
+    background: color-mix(in oklab, var(--color-background) 50%, transparent);
+  }
+
+  .tile {
+    display: flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: #ffffff;
+  }
+
+  .text {
+    display: block;
+    min-width: 0;
+  }
+
+  .name {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+
+  .note {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--color-muted-foreground);
+  }
+
+  .split {
+    position: relative;
+    height: 1rem;
+  }
+
+  .split::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .split::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc((100% - var(--gap)) / 4);
+    right: calc((100% - var(--gap)) / 4);
+    border-top: 1px solid var(--line);
+  }
+
+  .drop {
+    position: relative;
+    display: grid;
+    height: 1.75rem;
+    place-items: center;
+  }
+
+  .drop-long {
+    height: 3rem;
+  }
+
+  .drop::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 5px;
+    border-left: 1px solid var(--line);
+  }
+
+  .drop::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 4px);
+    bottom: 0;
+    border-inline: 4px solid transparent;
+    border-top: 5px solid var(--line);
+  }
+
+  .pill {
+    position: relative;
+    border-radius: 9999px;
+    background: var(--color-background);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1.125rem;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+
+  @media (min-width: 40rem) {
+    .node {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+</style>

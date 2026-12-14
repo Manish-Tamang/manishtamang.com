@@ -5,7 +5,7 @@ import StoryLayout from "@/layouts/StoryLayout.astro"
 import Link from "@/components/ui/Link.astro"
 import Badge from "@/components/ui/Badge.astro"
 import { ai, aiSpend } from "@/data/slash-pages"
-import { formatDate, getPosts } from "@/lib/blog"
+import { formatDate, getPosts, postPath } from "@/lib/blog"
 
 const icons = import.meta.glob<{ default: ImageMetadata }>("/assets/uses/icons/*.png", { eager: true })
 const icon = (name: string) => icons[`/assets/uses/icons/${name}.png`]?.default
@@ -38,7 +38,7 @@ const th = "px-2 py-2 text-left font-subsection text-heading"
         <ul class="mt-3 space-y-1 text-sm">
           {aiPosts.map((post) => (
             <li class="flex flex-wrap items-baseline justify-between gap-x-4">
-              <Link href={`/blog/${post.id}`}>{post.data.title}</Link>
+              <Link href={postPath(post)}>{post.data.title}</Link>
               <span class="text-xs text-muted-foreground tabular-nums">{formatDate(post.data.date)}</span>
             </li>
           ))}

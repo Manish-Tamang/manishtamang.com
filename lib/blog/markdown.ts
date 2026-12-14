@@ -1,5 +1,5 @@
 import { site } from "@/lib/site"
-import type { Post } from "@/lib/blog"
+import { postPath, type Post } from "@/lib/blog"
 
 const FENCE = /^\s*(`{3,}|~{3,})/
 
@@ -25,7 +25,8 @@ export function plainBody(body: string) {
         : text
             .replace(/^(?:import|export)\s.+$/gm, "")
             .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
-            .replace(/^<([A-Z]\w*)[\s\S]*?(?:\/>|<\/\1>)[ \t]*$/gm, ""),
+            .replace(/^<([A-Z]\w*)[\s\S]*?(?:\/>|<\/\1>)[ \t]*$/gm, "")
+            .replace(/^<\/?div(?:\s[^>]*)?>[ \t]*$/gm, ""),
     )
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
@@ -36,7 +37,7 @@ export const markdownPath = (post: Post) => `/blog/${post.id}.md`
 
 export function postMarkdown(post: Post) {
   const { title, description, date } = post.data
-  const url = `${site.url}/blog/${post.id}`
+  const url = `${site.url}${postPath(post)}`
   const published = date.toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 
   return [

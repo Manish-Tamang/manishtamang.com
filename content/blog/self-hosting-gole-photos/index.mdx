@@ -1,0 +1,268 @@
+---
+title: "Self-hosting Gole Photos"
+description: "A step-by-step guide to running your own Gole Photos: an encrypted Google Photos alternative on free plans from Sanity, Supabase and Vercel, with an optional Cloudflare upload Worker and an Android app."
+metaDescription: "Run your own encrypted Google Photos alternative on free plans from Sanity, Supabase and Vercel, with an Android app."
+date: 2026-12-14
+cover: ./cover.webp
+coverAlt: "The Gole Photos logo above the words Gole Photos, self-hosting guide, with the logos of Sanity, Supabase, Vercel, Cloudflare and Android"
+kind: docs
+product:
+  name: "Gole Photos"
+  tagline: "An open-source, encrypted alternative to Google Photos. Web and Android."
+  logo: ./logo.svg
+  repo: "https://github.com/Manish-Tamang/gole-photos"
+---
+
+import GoleArchitecture from "@/components/blog/docs/GoleArchitecture.astro"
+
+My motivation for creating [Gole Photos](/projects/gole-photos) was to have a photo storage system I own and control, without a cloud-based price tag. Gole Photos functions similarly to Google Photos, except photos and videos are encrypted on your device before being uploaded. Photo and video files are stored on Sanity (whose free tier of 100 GB we utilize) and metadata for these files are stored in Supabase.
+
+I will walk you step-by-step through how to set up a Gole Photos instance from scratch. The entire stack comprises three parts: the web app (deployed on Vercel), an uploader Worker (optional, deployed on Cloudflare), and an Android app. It will likely take you about an hour, most of it devoted to interacting with UIs.
+
+<figure>
+
+![The Gole Photos web app: a memories row and a timeline of photos grouped by day, with the photos blurred](./app-preview.webp)
+
+<figcaption>The web app, with memories along the top and the timeline grouped by day. Photos are blurred here.</figcaption>
+
+</figure>
+
+## How it fits together
+
+<GoleArchitecture />
+
+Four services each do one job:
+
+- The encryption is performed on the **client side** – that is, by your browser or your phone – with a different AES-256-GCM key per file and in 3 MiB chunks.
+- A **TanStack Start app** performs Google sign-in, stores the library key and communicates with the databases, but does not keep copies of your photos.
+- In **Supabase** are the sign-in sessions, the library key (encrypted with a key only your server knows) and a sealed record per photo.
+- In **Sanity** are the encrypted chunks and thumbnails; having a link to a file provides only access to a random data blob.
+
+<div class="docs-callout">
+
+**Encrypted, but not E2E.** The server stores the library key so it can decrypt your library. Signing in through Google rather than entering a passphrase is where that compromise lies. Nothing is readable from Sanity itself, from a Sanity token that has leaked, or from a leaked database alone. [SECURITY.md](https://github.com/Manish-Tamang/gole-photos/blob/main/SECURITY.md) sets out the complete threat model.
+
+</div>
+
+## Before you start
+
+Before starting, the following are required:
+
+- A **GitHub** account, so the repo can be forked
+- **Sanity**, **Supabase** and **Vercel** accounts; the free tiers suffice
+- A **Google Cloud** project, for sign-in
+- Optionally, a **Cloudflare** account for the upload Worker
+- **Node 22.12 or newer**, plus **pnpm**, to run the project locally first
+
+The relevant free-plan limits are as follows:
+
+| Service | Free plan limit relevant here |
+| --- | --- |
+| Sanity | 100 GB of file storage and 100 GB of bandwidth per month |
+| Supabase | A 500 MB database, well above what the records require: one small row is all each photo takes |
+| Vercel Hobby | 10 GB of "Fast Origin Transfer" per month, against which uploads are counted |
+| Cloudflare Workers | 100,000 requests per day, which is ample for large uploads routed through the Worker |
+
+Because plan limits are subject to change, each pricing page should be checked before you depend on it. Vercel's 10 GB is the constraint reached first, since every byte uploaded through the server is counted. Should you intend to upload more than a few GB, configure the upload Worker.
+
+## Set up the services
+
+<div class="docs-steps">
+
+### Get the code
+
+After forking [Manish-Tamang/gole-photos](https://github.com/Manish-Tamang/gole-photos) on GitHub, clone your fork:
+
+```bash
+git clone https://github.com/<you>/gole-photos.git
+cd gole-photos
+pnpm install
+```
+
+The repo is a compact monorepo: the web app and server live in `apps/web`, the Android app in `apps/android`, the upload Worker in `workers/upload`, and the database schema in `supabase/`.
+
+### Create a Sanity project
+
+Create a project with a dataset named `production` at [sanity.io/manage](https://www.sanity.io/manage), then proceed as follows:
+
+- Under **API → Tokens**, add a token with **Editor** permissions; this becomes `SANITY_API_TOKEN`.
+- Under **API → CORS origins**, add `http://localhost:3000` now; the live URL is added after deploying.
+
+The **project ID** is then copied from the project.
+
+A Sanity Studio or schema is unnecessary for Gole Photos, which merely keeps files.
+
+### Create a Supabase project
+
+To begin, a project must be set up on [supabase.com](https://supabase.com); once its creation is complete, the next steps can follow.
+
+The **SQL editor** should be opened, with the contents of [`supabase/schema.sql`](https://github.com/Manish-Tamang/gole-photos/blob/main/supabase/schema.sql) pasted into it and that script executed. This action establishes the tables, enables row-level security and prevents public API keys from gaining access to them. Afterwards, select **Connect** and copy the **pooler** connection string, namely the entry that contains `pooler.supabase.com`; that string becomes `DATABASE_URL`. The `sslmode` setting should be left off the end of it. Even a machine running locally must use the pooler string, because the direct connection functions only over IPv6, a route unavailable to Vercel.
+
+### Create a Google sign-in client
+
+The next step is to set up a Google sign-in client. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), navigate to **APIs & Services → Credentials → Create credentials → OAuth client ID**:
+
+The application type should be **Web application**, and the Authorised redirect URI should be `http://localhost:3000/api/auth/callback/google`. The client ID and secret then need to be copied. Should Google require the consent screen to be configured beforehand, an **External** app in testing mode listing your own email as a test user will suffice.
+
+### Fill in the environment file
+
+The environment file now requires filling in. Begin with the command `cp apps/web/.env.example apps/web/.env`, then run the following twice in order to generate the two secrets.
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+Once it has been run, `apps/web/.env` should be completed.
+
+The file lists each variable alongside the value to be entered. `SANITY_PROJECT_ID` receives your Sanity project ID; `SANITY_DATASET` takes `production`; `SANITY_API_TOKEN` holds the Editor token; and `DATABASE_URL` requires Supabase's pooler connection string. `BETTER_AUTH_URL` is to be set as `http://localhost:3000`, while `BETTER_AUTH_SECRET` holds the first generated secret. For `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, the Google client supplies the values, and `ALLOWED_EMAILS` is the comma-separated list of Google accounts permitted to sign in. The second generated secret goes into `VAULT_KEY_SECRET`. Only the emails listed in `ALLOWED_EMAILS` can ever sign in, which is how the library is kept yours.
+
+### Run it
+
+Finally, the application can be started with `pnpm dev`. Opening [localhost:3000](http://localhost:3000) and signing in with an allowed Google account follows; the first sign-in generates your library key. A few photos should then be dropped onto the page to confirm that uploads function.
+
+</div>
+
+<div class="docs-callout" data-tone="warning">
+
+**`VAULT_KEY_SECRET` should be backed up at this point, since it unlocks the library key.** If it is lost, nobody will be able to open your library, yourself included. It is best kept in a password manager alongside `BETTER_AUTH_SECRET`.
+
+</div>
+
+## Deploy to Vercel
+
+<div class="docs-steps">
+
+### Import the repo
+
+In Vercel, select **Add New → Project** and import your fork. Before deploying, **Root Directory** must be set to `apps/web`. The framework preset that Vercel detects (Vite) can be left as it is, because the app writes Vercel's build output itself.
+
+Should the Root Directory be skipped, the build itself succeeds but the deploy fails, since Vercel cannot find the output at the root of the repo.
+
+### Add the environment variables
+
+Every variable from your `.env` is to be added, with two changes:
+
+- `BETTER_AUTH_URL` becomes your live URL, such as `https://photos.example.com`
+- `DATABASE_URL` must remain the pooler string
+
+### Point Google and Sanity at the live URL
+
+- In the Google client, `https://<your-domain>/api/auth/callback/google` should be added as another redirect URI.
+- In Sanity, `https://<your-domain>` should be added under **CORS origins**.
+
+### Deploy
+
+Once deployed, the live URL can be opened and signed in to. From then on, every push to `main` triggers a fresh deploy.
+
+</div>
+
+<figure>
+
+![The storage page, showing 29 GB of 100 GB used, split into photos, videos and the bin](./storage.webp)
+
+<figcaption>The storage page, showing how much of Sanity's 100 GB is in use, split into photos, videos and the bin.</figcaption>
+
+</figure>
+
+## Set up the upload Worker (optional)
+
+Every byte uploaded through a Vercel function is counted against the Hobby plan's 10 GB per month. The Worker receives the encrypted chunks directly from the browser or phone and forwards them to Sanity, so that only a small signed ticket request reaches your server. It is able to store files but has no means of decrypting anything.
+
+<div class="docs-steps">
+
+### Allow your site
+
+In `workers/upload/wrangler.toml`, `ALLOWED_ORIGINS` should be set to your live URL and `http://localhost:3000`, separated by a comma.
+
+### Deploy the Worker
+
+```bash
+cd workers/upload
+npx wrangler deploy
+npx wrangler secret put SANITY_PROJECT_ID
+npx wrangler secret put SANITY_DATASET
+npx wrangler secret put SANITY_TOKEN
+npx wrangler secret put TICKET_KEY
+```
+
+`SANITY_TOKEN` is the same Editor token used earlier. `TICKET_KEY` is derived from your vault secret, which allows the Worker to check tickets without the secret itself ever being exposed to it:
+
+```bash
+node -e "const c=require('crypto');console.log(c.createHmac('sha256',Buffer.from(process.argv[1],'base64url')).update('gole-photos/upload-ticket/v1').digest('base64url'))" "<your VAULT_KEY_SECRET>"
+```
+
+### Turn it on
+
+In Vercel, `UPLOAD_URL` should be set to the Worker's URL (printed by wrangler, ending in `workers.dev`), followed by a redeploy. Uploads are then routed through the Worker. Removing `UPLOAD_URL` returns uploads to the server.
+
+</div>
+
+## Install the Android app
+
+The Android app is written natively in Kotlin with Jetpack Compose and weighs about 1.8 MB. It signs in with Google, decrypts on the phone itself and backs up your camera folder in the background.
+
+<div class="docs-phones">
+
+<figure>
+
+![The Photos tab of the Android app, with the photos blurred](./phone-photos.jpg)
+
+<figcaption>The Photos tab, with photos blurred.</figcaption>
+
+</figure>
+
+<figure>
+
+![The Collections tab, with favourites, videos, archive, bin and storage use](./phone-collections.jpg)
+
+<figcaption>The Collections tab: favourites, videos, archive, bin and storage.</figcaption>
+
+</figure>
+
+</div>
+
+Because Google sign-in on Android is tied to your own Google client and signing key, the APK has to be built by you. An APK built by someone else will not be able to sign in to your server.
+
+<div class="docs-steps">
+
+### Add an Android sign-in client
+
+In the same Google Cloud project, another OAuth client of type **Android** is to be created, with the package name `com.manishtamang.golephotos` and the SHA-1 fingerprint of your signing key:
+
+```bash
+keytool -list -v -keystore your-release.jks
+```
+
+### Build the APK
+
+With JDK 17 and the Android SDK installed, your signing details go into `apps/android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). The build is then run with your **web** client ID passed in:
+
+```bash
+cd apps/android
+./gradlew assembleRelease -Pgolephotos.googleWebClientId=<your web client id>
+```
+
+The finished APK is placed in `apps/android/app/build/outputs/apk/release/`.
+
+### Sign in
+
+Once the APK is installed, your server's address (the live `https://` URL) should be entered, followed by signing in with an allowed Google account. With backup turned on in the app, new photos from your camera folder are uploaded automatically.
+
+</div>
+
+## Troubleshooting
+
+- **The Vercel deploy fails right after a successful build.** Root Directory has not been set to `apps/web`.
+- **Google reports `redirect_uri_mismatch`.** The exact URL shown in the error, including `https://` and without a trailing slash, must be listed among the web client's redirect URIs.
+- **Signing in works, but you are sent straight back out.** Either the account is missing from `ALLOWED_EMAILS`, or `BETTER_AUTH_URL` does not match the URL that was opened.
+- **The server cannot connect to the database.** The direct connection string has been used in place of the pooler one.
+- **Thumbnails or uploads fail in the browser.** The exact site origin needs adding to Sanity's CORS origins. With the Worker enabled, `ALLOWED_ORIGINS` in `wrangler.toml` should be checked as well.
+- **The Android app cannot sign in.** The Android client's SHA-1 must match the key that signed the APK, and the APK must have been built with your web client ID.
+
+## Keeping it up to date
+
+Your fork can be synced with the upstream repo on GitHub, after which Vercel redeploys on push. Because the encryption format is versioned, existing libraries continue to work across updates. Should an update change `supabase/schema.sql`, the whole file is to be run again in the SQL editor; every statement in it is safe to repeat.
+
+If you find yourself stuck, an [issue can be opened](https://github.com/Manish-Tamang/gole-photos/issues) on the repo.
+
+<small>The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Other logos are from Simple Icons.</small>

@@ -8,7 +8,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { navGroups, site } from "@/lib/site";
 import { staticPages } from "@/lib/routes";
-import { formatDate, getPosts, isoDate } from "@/lib/blog";
+import { formatDate, getPosts, isoDate, postPath } from "@/lib/blog";
 import { changelog, otherSlashPages, slashPages } from "@/data/slash-pages";
 import { education, work } from "@/data/about";
 
@@ -78,7 +78,7 @@ export const GET: APIRoute = async () => {
       "## Blog posts",
       "",
       ...posts.map(
-        ({ id, data }) => `- [${data.title}](${site.url}/blog/${id}) (${isoDate(data.date)}): ${data.description}`,
+        (post) => `- [${post.data.title}](${site.url}${postPath(post)}) (${isoDate(post.data.date)}): ${post.data.description}`,
       ),
       "",
       "## Optional",

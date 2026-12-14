@@ -8,9 +8,9 @@ import ScrollTop from "@/components/layout/ScrollTop.astro"
 import CarbonAds from "@/components/layout/CarbonAds.astro"
 import Lightbox from "@/components/photos/Lightbox.astro"
 
-export type Props = HeadProps
+export type Props = HeadProps & { bare?: boolean }
 
-const props = Astro.props
+const { bare = false, ...props } = Astro.props
 ---
 
 <!doctype html>
@@ -29,9 +29,9 @@ const props = Astro.props
       Skip to content
     </a>
     <!-- Sidebar + content, centred together as one unit -->
-    <div class="mx-auto w-full max-w-[62rem] md:grid md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6 md:px-6">
-      <MobileNav />
-      <Sidebar />
+    <div class:list={["mx-auto w-full", !bare && "max-w-[62rem] md:grid md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6 md:px-6"]}>
+      {!bare && <MobileNav />}
+      {!bare && <Sidebar />}
       <div class="flex min-h-dvh min-w-0 flex-col">
         <main id="content" class="flex-1">
           <slot />
