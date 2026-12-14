@@ -58,6 +58,7 @@ const projects = defineCollection({
       featured: z.number().int().positive().optional(),
       summary: z.string().optional(),
       shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      borderless: z.boolean().default(false),
     }),
 })
 

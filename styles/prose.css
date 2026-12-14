@@ -177,6 +177,10 @@
     border: 1px solid var(--color-border);
   }
 
+  .prose-borderless :is(img, video):not(button *) {
+    border: 0;
+  }
+
   .prose figure {
     margin-block: 2em;
   }
