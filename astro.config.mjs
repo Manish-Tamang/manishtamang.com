@@ -3,6 +3,7 @@ import { defineConfig, envField, fontProviders } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
 import vercel from "@astrojs/vercel"
 import mdx from "@astrojs/mdx"
+import { placeholders } from "./lib/shiki/placeholders.mjs"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 
 // Slugs and titles for server routes, so they don't bundle every post's content
@@ -31,6 +32,7 @@ export default defineConfig({
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
       defaultColor: false,
+      transformers: [placeholders],
     },
   },
 
