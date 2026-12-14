@@ -25,6 +25,7 @@ export function plainBody(body: string) {
         : text
             .replace(/^(?:import|export)\s.+$/gm, "")
             .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+            .replace(/^<\/?(?:Steps|Callout|Figure|Grid|Details)(?:\s[^>]*)?>[ \t]*$/gm, "")
             .replace(/^<([A-Z]\w*)[\s\S]*?(?:\/>|<\/\1>)[ \t]*$/gm, "")
             .replace(/^<\/?div(?:\s[^>]*)?>[ \t]*$/gm, ""),
     )
