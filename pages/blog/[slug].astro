@@ -1,4 +1,6 @@
 ---
+import ArrowLeft from "@/components/icons/ArrowLeft.astro"
+import ArrowRight from "@/components/icons/ArrowRight.astro"
 import BlurImage from "@/components/ui/BlurImage.astro"
 import { render } from "astro:content"
 import PageLayout from "@/layouts/PageLayout.astro"
@@ -109,7 +111,7 @@ const markdown = markdownPath(post)
     {
       newer && (
         <a href={postPath(newer)} class="group">
-          <span class="block text-xs text-muted-foreground">← Newer</span>
+          <span class="flex items-center gap-1 text-xs text-muted-foreground"><ArrowLeft class="size-3.5" />Newer</span>
           <span class="text-heading group-hover:text-link-hover">{newer.data.title}</span>
         </a>
       )
@@ -117,7 +119,7 @@ const markdown = markdownPath(post)
     {
       older && (
         <a href={postPath(older)} class="group sm:col-start-2 sm:text-right">
-          <span class="block text-xs text-muted-foreground">Older →</span>
+          <span class="flex items-center gap-1 text-xs text-muted-foreground sm:justify-end">Older<ArrowRight class="size-3.5" /></span>
           <span class="text-heading group-hover:text-link-hover">{older.data.title}</span>
         </a>
       )
