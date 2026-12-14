@@ -22,6 +22,16 @@ const blog = defineCollection({
       /** Written with AI help; shows an AI tag so readers know up front. */
       ai: z.boolean().default(false),
       draft: z.boolean().default(false),
+      kind: z.enum(["post", "docs"]).default("post"),
+      product: z
+        .object({
+          name: z.string(),
+          tagline: z.string(),
+          logo: image(),
+          repo: z.url(),
+          accent: z.string().default("#0b57d0"),
+        })
+        .optional(),
     }),
 })
 
