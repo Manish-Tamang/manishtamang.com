@@ -6,6 +6,7 @@ import StoryLayout from "@/layouts/StoryLayout.astro";
 import VideoPlayer from "@/components/ui/VideoPlayer.astro";
 import Firfirey from "@/components/about/Firfirey.astro";
 import Separator from "@/components/ui/Separator.astro";
+import FactPolaroid from "@/components/about/FactPolaroid.astro";
 import ArrowRight from "@/components/icons/ArrowRight.astro";
 import {
   education,
@@ -230,12 +231,14 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
     </header>
     <ul class="space-y-10 text-sm">
       {randomFacts.map(
-        ({ title, url, summary, date, points, image, youtubeId }) => (
-          <li class="fact relative pl-6">
+        ({ title, url, summary, date, points, image, youtubeId }, index) => (
+          <li>
             <div class={entryHead}>
               {url ? (
                 <a
                   href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="min-w-0 font-subsection text-heading transition-colors hover:text-link"
                 >
                   {title}
@@ -243,7 +246,7 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
               ) : (
                 <p class="min-w-0 font-subsection text-heading">{title}</p>
               )}
-              <span class={datePill}>{date}</span>
+              <span class="shrink-0 text-xs text-muted-foreground tabular-nums">{date}</span>
             </div>
             <p class="text-muted-foreground">{summary}</p>
             {points && (
@@ -254,23 +257,27 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
               </ul>
             )}
             {image && (
-              <BlurImage
-                src={aboutImage(image.file)}
-                alt={image.alt}
-                widths={[480, 768, 1152]}
-                sizes="(max-width: 768px) 100vw, 552px"
-                class="mt-4 w-full rounded-lg border border-border"
-                data-zoom
-              />
+              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} class="mt-8">
+                <BlurImage
+                  src={aboutImage(image.file)}
+                  alt={image.alt}
+                  widths={[480, 768, 1152]}
+                  sizes="(max-width: 768px) 88vw, 486px"
+                  class="w-full"
+                  data-zoom
+                />
+              </FactPolaroid>
             )}
             {youtubeId && (
-              <VideoPlayer
-                youtube
-                src={youtubeId}
-                title={title}
-                poster={aboutImage(`youtube-${youtubeId}.jpg`)}
-                class="mt-4 w-full"
-              />
+              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} class="mt-8">
+                <VideoPlayer
+                  youtube
+                  src={youtubeId}
+                  title={title}
+                  poster={aboutImage(`youtube-${youtubeId}.jpg`)}
+                  class="w-full"
+                />
+              </FactPolaroid>
             )}
           </li>
         ),
@@ -278,14 +285,3 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
     </ul>
   </section>
 </StoryLayout>
-
-<style>
-  .fact::before {
-    content: "⌘";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--color-muted-foreground);
-    line-height: var(--text-sm--line-height);
-  }
-</style>

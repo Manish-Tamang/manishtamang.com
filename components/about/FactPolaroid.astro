@@ -1,0 +1,87 @@
+---
+export interface Props {
+  caption: string
+  rotate?: number
+  class?: string
+}
+
+const { caption, rotate = -2, class: className } = Astro.props
+---
+
+<figure class:list={["fact-polaroid relative mx-auto w-[88%]", className]} style={`--rotate: ${rotate}deg`}>
+  <span class="fact-polaroid-tape" aria-hidden="true"></span>
+  <div class="fact-polaroid-print relative bg-white p-2.5 pb-0 dark:bg-muted">
+    <slot />
+    <figcaption class="py-2.5 text-center text-[13px] text-zinc-700 dark:text-foreground">{caption}</figcaption>
+  </div>
+</figure>
+
+<style>
+  .fact-polaroid {
+    transform: rotate(var(--rotate));
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .fact-polaroid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: rotate(calc(var(--rotate) * -1.6)) translate(6px, 4px);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .fact-polaroid::before,
+  .fact-polaroid-print {
+    box-shadow:
+      rgb(14 63 126 / 0.06) 0 0 0 1px,
+      rgb(42 51 70 / 0.03) 0 1px 1px -0.5px,
+      rgb(42 51 70 / 0.04) 0 2px 2px -1px,
+      rgb(42 51 70 / 0.04) 0 3px 3px -1.5px,
+      rgb(42 51 70 / 0.03) 0 5px 5px -2.5px,
+      rgb(42 51 70 / 0.03) 0 10px 10px -5px;
+  }
+
+  :global(.dark) .fact-polaroid::before {
+    background: var(--color-muted);
+    filter: brightness(0.85);
+  }
+
+  :global(.dark) .fact-polaroid::before,
+  :global(.dark) .fact-polaroid-print {
+    box-shadow:
+      rgb(0 0 0 / 0.5) 0 0 0 1px,
+      rgb(0 0 0 / 0.3) 0 2px 2px -1px,
+      rgb(0 0 0 / 0.25) 0 5px 5px -2.5px,
+      rgb(0 0 0 / 0.2) 0 10px 10px -5px;
+  }
+
+  .fact-polaroid-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 1;
+    width: 88px;
+    height: 24px;
+    background: color-mix(in oklab, var(--color-yellow) 55%, transparent);
+    transform: translateX(-50%) rotate(calc(var(--rotate) * -2));
+    clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 20% 8%, 100% 0, 96% 50%, 100% 100%, 90% 92%, 84% 100%, 78% 90%, 0 100%, 4% 50%);
+  }
+
+  .fact-polaroid:hover,
+  .fact-polaroid:focus-within {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  .fact-polaroid:hover::before,
+  .fact-polaroid:focus-within::before {
+    transform: rotate(calc(var(--rotate) * -2.4)) translate(9px, 6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fact-polaroid,
+    .fact-polaroid::before {
+      transition: none;
+    }
+  }
+</style>
