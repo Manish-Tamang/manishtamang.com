@@ -1,12 +1,12 @@
 ---
-import Cursor from "@/assets/icons/cursor.svg"
-import Claude from "@/assets/icons/claude.svg"
-import TypeScript from "@/assets/icons/typescript.svg"
-import Nextjs from "@/assets/icons/nextjs.svg"
-import Figma from "@/assets/icons/figma.svg"
+import VSCode from "@/assets/icons/tiles/vscode.svg"
+import Claude from "@/assets/icons/tiles/claude.svg"
+import TypeScript from "@/assets/icons/tiles/typescript.svg"
+import Nextjs from "@/assets/icons/tiles/nextjs.svg"
+import Figma from "@/assets/icons/tiles/figma.svg"
 
 const tools = [
-  { name: "Cursor", Icon: Cursor },
+  { name: "VS Code", Icon: VSCode },
   { name: "Claude", Icon: Claude },
   { name: "TypeScript", Icon: TypeScript },
   { name: "Next.js", Icon: Nextjs },
@@ -20,7 +20,7 @@ const tools = [
       <li class="dock-item">
         <span class="dock-label">{name}</span>
         <span class="dock-tile">
-          <Icon class="size-4 text-zinc-900" aria-label={name} role="img" />
+          <Icon class="size-full" aria-label={name} role="img" />
         </span>
       </li>
     ))}
@@ -31,65 +31,55 @@ const tools = [
   .dock {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --tile: 30px;
-    --tile-radius: 8px;
+    --tile-radius: var(--radius-md);
     --pad: 5px;
 
     display: inline-flex;
     align-items: flex-end;
-    gap: 4px;
+    gap: 6px;
     padding: var(--pad);
-    border-radius: calc(var(--tile-radius) + var(--pad));
-    background: rgb(255 255 255 / 0.94);
-    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: calc(var(--tile-radius) + var(--pad) + 1px);
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.9);
     box-shadow:
-      0 4px 18px rgb(0 0 0 / 0.18),
+      0 10px 30px -8px rgb(0 0 0 / 0.25),
+      0 2px 6px rgb(0 0 0 / 0.08),
       inset 0 1px 0 #fff;
+    backdrop-filter: blur(12px) saturate(1.6);
   }
 
   .dock-item {
     position: relative;
     width: var(--tile);
     height: var(--tile);
-    margin-inline: 0;
-    transition: margin 0.3s var(--ease);
     cursor: var(--cursor-hand);
   }
 
   .dock-tile {
-    display: flex;
+    display: block;
     width: 100%;
     height: 100%;
-    align-items: center;
-    justify-content: center;
+    overflow: hidden;
     border-radius: var(--tile-radius);
-    background: rgb(0 0 0 / 0.05);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.18),
+      0 0 0 0.5px rgb(0 0 0 / 0.08);
     transform-origin: bottom center;
     transition: transform 0.3s var(--ease);
   }
 
   .dock-item:hover {
-    margin-inline: 5px;
+    z-index: 1;
   }
   .dock-item:hover .dock-tile {
-    transform: translateY(-6px) scale(1.35);
+    transform: translateY(-6px) scale(1.3);
   }
 
-  .dock-item:hover + .dock-item,
-  .dock-item:has(+ .dock-item:hover) {
-    margin-inline: 2px;
-  }
-  .dock-item:hover + .dock-item .dock-tile,
   .dock-item:has(+ .dock-item:hover) .dock-tile {
-    transform: translateY(-3px) scale(1.15);
+    transform: translate(-3px, -2px) scale(1.1);
   }
-
-  .dock-item:hover + .dock-item + .dock-item,
-  .dock-item:has(+ .dock-item + .dock-item:hover) {
-    margin-inline: 1px;
-  }
-  .dock-item:hover + .dock-item + .dock-item .dock-tile,
-  .dock-item:has(+ .dock-item + .dock-item:hover) .dock-tile {
-    transform: translateY(-1px) scale(1.05);
+  .dock-item:hover + .dock-item .dock-tile {
+    transform: translate(3px, -2px) scale(1.1);
   }
 
   .dock-label {
@@ -98,7 +88,7 @@ const tools = [
     left: 50%;
     transform: translate(-50%, 4px);
     white-space: nowrap;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     background: rgb(0 0 0 / 0.85);
     padding: 3px 7px;
     font-size: 11px;
