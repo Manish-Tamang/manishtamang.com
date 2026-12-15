@@ -9,12 +9,12 @@ import { nope } from "@/data/slash-pages"
   <ul class="space-y-3">
     {nope.map(({ item, note }) => (
       <li class="flex items-start gap-3">
-        <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-danger/15 text-danger" aria-hidden="true">
+        <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-danger/15 text-danger" aria-hidden="true">
           <X class="size-3" />
         </span>
         <div class="min-w-0 flex-1">
-          <p class="text-heading">{item}</p>
-          {note && <p class="mt-0.5 text-sm text-muted-foreground">{note}</p>}
+          <p class="text-sm text-heading">{item}</p>
+          {note && <p class="mt-0.5 text-xs text-muted-foreground">{note}</p>}
         </div>
       </li>
     ))}
