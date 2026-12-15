@@ -41,6 +41,7 @@ const badgeRows = [
             data-track-to="github"
             class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">GitHub</a
           ><span data-last-visitor hidden>{" · "}Last visitor from <img data-last-visitor-flag src={BLANK_IMAGE} alt="" width="16" height="12" class="inline-block h-3 w-4 -translate-y-px object-contain align-middle" /> <span data-last-visitor-name></span></span>
+          <span data-weather hidden class="ml-1.5 inline-flex items-center gap-1 rounded-full border border-border px-1.5 py-px align-middle text-[11px] leading-4 text-muted-foreground tabular-nums"><span data-weather-icon aria-hidden="true"></span><span data-weather-text></span></span>
         </p>
         <!-- Desktop shows this under the sidebar instead -->
         <Webring class="mt-3 md:hidden" />
@@ -79,6 +80,32 @@ const badgeRows = [
 </footer>
 
 <script>
+  const weather = document.querySelector<HTMLElement>("[data-weather]")
+  const weatherIcons: Record<string, [day: string, night: string]> = {
+    "01": ["☀️", "🌙"],
+    "02": ["⛅", "☁️"],
+    "03": ["☁️", "☁️"],
+    "04": ["☁️", "☁️"],
+    "09": ["🌧️", "🌧️"],
+    "10": ["🌦️", "🌧️"],
+    "11": ["⛈️", "⛈️"],
+    "13": ["❄️", "❄️"],
+    "50": ["🌫️", "🌫️"],
+  }
+  if (weather) {
+    fetch("/api/weather")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { city: string; temp: number; description: string; icon: string } | null) => {
+        if (!data) return
+        const [day, night] = weatherIcons[data.icon.slice(0, 2)] ?? ["🌡️", "🌡️"]
+        weather.querySelector("[data-weather-icon]")!.textContent = data.icon.endsWith("n") ? night : day
+        weather.querySelector("[data-weather-text]")!.textContent = `${data.temp}°C ${data.city}`
+        weather.title = data.description ? `${data.description} in ${data.city} right now` : `Weather in ${data.city}`
+        weather.hidden = false
+      })
+      .catch(() => {})
+  }
+
   const el = document.querySelector<HTMLElement>("[data-last-visitor]")
   if (el) {
     fetch("/api/last-visitor")
