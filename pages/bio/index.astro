@@ -8,7 +8,6 @@ import StoryLayout from "@/layouts/StoryLayout.astro";
 import Prose from "@/components/typography/Prose.astro";
 import BlurImage from "@/components/ui/BlurImage.astro";
 import PolaroidGallery from "@/components/photos/PolaroidGallery.astro";
-import HandOfCards from "@/components/photos/HandOfCards.astro";
 import { aboutPolaroids } from "@/data/about";
 import hillRoad from "@/assets/bio/hill-road-dusk.jpg";
 import lingeyPing from "@/assets/bio/dashain-lingey-ping.jpg";
@@ -18,6 +17,8 @@ import marigolds from "@/assets/bio/marigolds.jpg";
 import swimmingPool from "@/assets/bio/swimming-pool.jpg";
 import birthdayCake from "@/assets/bio/first-birthday-cake.jpg";
 
+// Closing row: three photos of different shapes, cropped to one 3:4 frame
+// with each crop (and its blurred preview) placed to keep the face in view
 const closingPhotos = [
   {
     src: schoolUniform,
@@ -134,20 +135,28 @@ const closingPhotos = [
       </div>
       <figcaption>My first ever birthday cake celebration</figcaption>
     </figure>
-  </Prose>
 
-  <div class="my-8 grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_18rem]">
-    <Prose class="prose-story">
-      <p>
-        The journey is still going. I make minimal sites, freelance, and build
-        projects. I've earned a bit along the way, and I'm still learning and
-        working out what I'm for, and what's next.
-      </p>
-    </Prose>
-    <HandOfCards items={closingPhotos} />
-  </div>
+    <p>
+      The journey is still going. I make minimal sites, freelance, and build
+      projects. I've earned a bit along the way, and I'm still learning and
+      working out what I'm for, and what's next.
+    </p>
 
-  <Prose class="prose-story">
+    <div class="mt-8 grid grid-cols-3 gap-3">
+      {closingPhotos.map(({ src, alt, position }) => (
+        <BlurImage
+          src={src}
+          alt={alt}
+          widths={[190, 380, 570]}
+          sizes="(max-width: 640px) 31vw, 190px"
+          quality={78}
+          data-zoom
+          position={position}
+          class="aspect-3/4 w-full object-cover"
+        />
+      ))}
+    </div>
+
     <figure>
       <BlurImage
         src={lingeyPing}
