@@ -41,7 +41,7 @@ const wavy = "hover:decoration-wavy hover:underline-offset-[0.25em]"
               class="w-full max-w-md rounded-lg border border-border"
             />
             <div class="mt-3 text-sm">
-              <Link href={href} class:list={["font-subsection", wavy]}>{name}</Link>
+              <Link href={href} class:list={["font-subsection text-heading! hover:text-link-hover!", wavy]}>{name}</Link>
               <p class="mt-0.5 text-muted-foreground">{about}</p>
             </div>
           </li>
@@ -62,7 +62,7 @@ const wavy = "hover:decoration-wavy hover:underline-offset-[0.25em]"
         data-zoom
         class="w-full rounded-lg border border-border"
       />
-      <figcaption class="mt-2 text-sm text-muted-foreground">
+      <figcaption class="mt-1.5 text-xs text-muted-foreground">
         Illustration by <Link href="https://www.nayurai.com/" class={wavy}>Nayuma Rai</Link>, page 62,{" "}
         from <Link href="https://tama.gumroad.com/l/drbMI?layout=profile" class={wavy}>her Gumroad</Link>.
       </figcaption>

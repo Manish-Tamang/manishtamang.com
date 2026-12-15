@@ -14,7 +14,7 @@ export const pageUpdated: Record<string, string> = {
   "/guestbook": "2026-11-04",
   "/photos": "2026-12-09",
   "/uses": "2026-12-01",
-  "/favorites": "2026-12-01",
+  "/favorites": "2026-12-15",
   "/bookmarks": "2026-10-30",
   "/contact": "2026-11-04",
   "/dashboard": "2026-11-01",
