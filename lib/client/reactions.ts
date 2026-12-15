@@ -8,6 +8,49 @@ type State = { counts: Counts; mine: string | null }
 
 const root = document.querySelector<HTMLElement>("[data-reactions]")
 
+const confettiColors = ["var(--color-blue)", "var(--color-pink)", "var(--color-orange)", "var(--color-green)"]
+
+const confetti = (origin: HTMLElement) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  const { left, top, width, height } = origin.getBoundingClientRect()
+  const x = left + width / 2
+  const y = top + height / 2
+  const tone = getComputedStyle(origin).color
+
+  for (let i = 0; i < 18; i++) {
+    const piece = document.createElement("span")
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1
+    const distance = 40 + Math.random() * 50
+    const dx = Math.cos(angle) * distance
+    const dy = Math.sin(angle) * distance
+    const spin = (Math.random() - 0.5) * 720
+    const round = i % 3 === 0
+
+    Object.assign(piece.style, {
+      position: "fixed",
+      left: `${x}px`,
+      top: `${y}px`,
+      width: round ? "5px" : "6px",
+      height: round ? "5px" : "3px",
+      borderRadius: round ? "50%" : "1px",
+      background: i % 2 ? tone : confettiColors[i % confettiColors.length],
+      pointerEvents: "none",
+      zIndex: "50",
+    })
+    document.body.append(piece)
+
+    const animation = piece.animate(
+      [
+        { transform: "translate(-50%, -50%) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${dx * 1.2}px), calc(-50% + ${dy + 45}px)) rotate(${spin}deg)`, opacity: 0 },
+      ],
+      { duration: 750 + Math.random() * 300, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+    )
+    animation.onfinish = () => piece.remove()
+  }
+}
+
 if (root) {
   const endpoint = `/api/blog-reactions/${root.dataset.reactions}`
   const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-reaction]")]
@@ -58,6 +101,7 @@ if (root) {
       if (next) counts[next] += 1
       state = { counts, mine: next }
       render()
+      if (next) confetti(button)
 
       busy = true
       try {
