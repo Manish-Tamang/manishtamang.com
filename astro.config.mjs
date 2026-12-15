@@ -73,6 +73,8 @@ export default defineConfig({
       DAILY_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       SUPABASE_URL: envField.string({ context: "server", access: "secret", optional: true }),
       SUPABASE_SERVICE_ROLE_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      OPENWEATHER_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      OPENWEATHER_LOCATION: envField.string({ context: "server", access: "secret", default: "Kathmandu,NP" }),
       // Web3Forms access keys are designed to be public; the form posts straight to their API
       PUBLIC_WEB3FORMS_ACCESS_KEY: envField.string({ context: "client", access: "public", optional: true }),
       PUBLIC_CALENDLY_URL: envField.string({ context: "client", access: "public", optional: true }),

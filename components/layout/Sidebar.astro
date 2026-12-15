@@ -3,6 +3,7 @@
 import { navGroups } from "@/lib/site"
 import { isActivePath, normalizePath } from "@/lib/path"
 import Webring from "./Webring.astro"
+import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
 
 const current = normalizePath(Astro.url.pathname)
 ---
@@ -14,10 +15,14 @@ const current = normalizePath(Astro.url.pathname)
         {label && <p class="mb-1 text-xs text-muted-foreground">{label}</p>}
         <!-- 20px rows, 4px apart: compact enough that the links rarely need to scroll -->
         <ul class="flex flex-col gap-y-1">
-          {links.map(({ href, label: text }) => (
+          {links.map(({ href, label: text }) => {
+            const external = href.startsWith("http")
+            return (
             <li>
               <a
                 href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener" : undefined}
                 data-track="nav-click"
                 data-track-to={text}
                 data-track-from="sidebar"
@@ -32,9 +37,13 @@ const current = normalizePath(Astro.url.pathname)
                   aria-hidden="true"
                 ></span>
                 {text}
+                {external && (
+                  <ArrowUpRight class="-ml-1.5 size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+                )}
               </a>
             </li>
-          ))}
+            )
+          })}
         </ul>
       </div>
     ))}
