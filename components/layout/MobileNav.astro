@@ -61,6 +61,8 @@ const more = navGroups.flatMap(({ links }) => links as readonly { href: string; 
         <li>
           <a
             href={href}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel={href.startsWith("http") ? "noopener" : undefined}
             data-track="nav-click"
             data-track-to={label}
             data-track-from="mobile-menu-more"
