@@ -101,6 +101,12 @@ export const services: Tool[] = [
     url: "https://flagpedia.net/",
     iconDomain: "flagcdn.com",
   },
+  {
+    name: "OpenWeather API",
+    note: "The weather in the footer",
+    url: "https://openweathermap.org/api",
+    iconDomain: "openweathermap.org",
+  },
 ];
 
 export const fonts = [
