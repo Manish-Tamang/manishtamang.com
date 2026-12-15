@@ -1,11 +1,12 @@
 ---
-import { Image } from "astro:assets"
 import StoryLayout from "@/layouts/StoryLayout.astro"
 import Link from "@/components/ui/Link.astro"
-import Apple from "@/components/icons/Apple.astro"
+import BlurImage from "@/components/ui/BlurImage.astro"
+import nayumaSketchbook from "@/assets/favorites/nayuma-rai-sketchbook.jpg"
 import { admired, artists, games } from "@/data/favorites"
 
 const sectionTitle = "mb-3 text-sm font-subsection text-heading"
+const wavy = "hover:decoration-wavy hover:underline-offset-[0.25em]"
 ---
 
 <StoryLayout heading="Favorites" description="Games, music and other things Manish Tamang keeps coming back to.">
@@ -28,11 +29,19 @@ const sectionTitle = "mb-3 text-sm font-subsection text-heading"
     <h2 class={sectionTitle}>Artists lately</h2>
     <ul class="space-y-4">
       {
-        artists.map(({ name, href, photo, about }) => (
-          <li class="flex items-center gap-4">
-            <Image src={photo} alt={name} width={64} height={64} densities={[1, 2]} class="size-16 shrink-0 rounded-lg object-cover object-[center_35%]" />
-            <div class="text-sm">
-              <Link href={href} class="font-subsection">{name}</Link>
+        artists.map(({ name, href, photo, photoAlt, about }) => (
+          <li>
+            <BlurImage
+              src={photo}
+              alt={photoAlt}
+              widths={[448, 896, 1344]}
+              sizes="(max-width: 640px) 100vw, 448px"
+              quality={82}
+              data-zoom
+              class="w-full max-w-md rounded-lg border border-border"
+            />
+            <div class="mt-3 text-sm">
+              <Link href={href} class:list={["font-subsection", wavy]}>{name}</Link>
               <p class="mt-0.5 text-muted-foreground">{about}</p>
             </div>
           </li>
@@ -42,15 +51,47 @@ const sectionTitle = "mb-3 text-sm font-subsection text-heading"
   </section>
 
   <section class="mt-8">
+    <h2 class={sectionTitle}>Art</h2>
+    <figure>
+      <BlurImage
+        src={nayumaSketchbook}
+        alt="A full sketchbook page in black ink with red, blue and yellow: faces, a red oni mask, a figure wearing an animal skull, a wolf's head, a rose, and ribbons of colour winding between them"
+        widths={[592, 1184, 1776]}
+        sizes="(max-width: 640px) 100vw, 592px"
+        quality={85}
+        data-zoom
+        class="w-full rounded-lg border border-border"
+      />
+      <figcaption class="mt-2 text-sm text-muted-foreground">
+        Illustration by <Link href="https://www.nayurai.com/" class={wavy}>Nayuma Rai</Link>, page 62,{" "}
+        from <Link href="https://tama.gumroad.com/l/drbMI?layout=profile" class={wavy}>her Gumroad</Link>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="mt-8">
     <h2 class={sectionTitle}>Design I admire</h2>
     <ul class="space-y-4">
       {
-        admired.map(({ name, about }) => (
-          <li class="flex items-center gap-4">
-            <span class="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted text-heading">
-              <Apple class="size-6" />
-            </span>
-            <div class="text-sm">
+        admired.map(({ name, about, images }) => (
+          <li>
+            <div class="grid grid-cols-2 gap-3">
+              {images.map(({ src, label, alt }) => (
+                <figure>
+                  <BlurImage
+                    src={src}
+                    alt={alt}
+                    widths={[580, 870, 1160, 1450]}
+                    sizes="(max-width: 640px) 50vw, 290px"
+                    quality={90}
+                    data-zoom
+                    class="aspect-4/3 w-full rounded-lg border border-border object-cover"
+                  />
+                  <figcaption class="mt-1.5 text-xs text-muted-foreground">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div class="mt-3 text-sm">
               <p class="font-subsection text-heading">{name}</p>
               <p class="mt-0.5 text-muted-foreground">{about}</p>
             </div>
