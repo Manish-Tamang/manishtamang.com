@@ -18,6 +18,7 @@ const songs = [
 ---
 
 <PageLayout
+  column
   heading="Chris Cornell"
   intro="A small tribute to the voice I grew up with."
   description="A tribute to Chris Cornell, and the songs of his I keep coming back to."
@@ -26,8 +27,8 @@ const songs = [
     <BlurImage
       src={hero}
       alt="Chris Cornell on stage, one arm stretched out toward the crowd"
-      widths={[640, 1024, 1600, 2000]}
-      sizes="(min-width: 768px) 768px, 100vw"
+      widths={[640, 1184]}
+      sizes="(min-width: 640px) 592px, 100vw"
       quality={80}
       format="webp"
       loading="eager"
