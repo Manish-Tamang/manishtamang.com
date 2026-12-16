@@ -3,36 +3,17 @@
  * In StoryLayout, with the same rhythm as /about and /uses: the intro as a 24px
  * lead, the story in the shared 14/22 prose, and body-size section titles.
  */
-import { getCollection } from "astro:content"
 import StoryLayout from "@/layouts/StoryLayout.astro"
 import Prose from "@/components/typography/Prose.astro"
 import Link from "@/components/ui/Link.astro"
 import ToolItem from "@/components/uses/ToolItem.astro"
-import GitHub from "@/components/icons/GitHub.astro"
 import ColorStrip from "@/components/colophon/ColorStrip.astro"
 import { designCredits, fonts, inspirations, launchDate, palette, services, stack } from "@/data/colophon"
-import { slashPages } from "@/data/slash-pages"
-import { staticPages } from "@/lib/routes"
-import { getPosts } from "@/lib/blog"
-import WashFrame from "@/components/ui/WashFrame.astro"
 import { BLANK_IMAGE } from "@/lib/defer"
 
 const daysLive = (since: string, now = new Date()) =>
   Math.floor((now.getTime() - new Date(`${since}T00:00:00Z`).getTime()) / 86_400_000)
 const live = daysLive(launchDate)
-
-const postCount = (await getPosts()).length
-const projectCount = (await getCollection("projects")).length
-const pageCount = staticPages.length + postCount + projectCount + slashPages.length
-
-// Star count at build time; the line is left out if GitHub doesn't answer
-let stars: number | null = null
-try {
-  const response = await fetch("https://api.github.com/repos/Manish-Tamang/manishtamang.com", {
-    headers: { accept: "application/vnd.github+json" },
-  })
-  if (response.ok) stars = (await response.json()).stargazers_count ?? null
-} catch {}
 
 const section = "mt-8"
 const sectionTitle = "mb-3 text-sm font-subsection text-heading"
@@ -65,47 +46,15 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       </p>
     </Prose>
 
-    <WashFrame class="mt-6" inner="flex flex-wrap items-end gap-x-8 gap-y-6 p-5">
-      <dl class="flex items-end divide-x divide-border">
-        <div class="pr-8">
-          <dt class="text-xs text-muted-foreground">Live since Apr 12, 2023</dt>
-          <dd class="mt-1 flex items-baseline gap-1.5">
-            <span class="text-3xl font-semibold tracking-tight text-heading tabular-nums" data-site-age data-since={launchDate}>
-              {live.toLocaleString("en-GB")}
-            </span>
-            <span class="text-sm text-muted-foreground">days</span>
-          </dd>
-        </div>
-        <div class="pl-8">
-          <dt class="text-xs text-muted-foreground">{postCount} posts · {projectCount} projects</dt>
-          <dd class="mt-1 flex items-baseline gap-1.5">
-            <span class="text-3xl font-semibold tracking-tight text-heading tabular-nums">{pageCount}</span>
-            <span class="text-sm text-muted-foreground">pages</span>
-          </dd>
-        </div>
-      </dl>
-
-      <a
-        href="https://github.com/Manish-Tamang/manishtamang.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group inline-flex h-8 items-stretch overflow-hidden rounded-md border border-border text-xs font-medium text-heading shadow-[0_1px_0_rgb(31_35_40/0.04)] sm:ml-auto"
-        aria-label={stars !== null ? `Star manishtamang.com on GitHub, ${stars} stars` : "manishtamang.com on GitHub"}
-      >
-        <span class="inline-flex items-center gap-1.5 bg-subtle px-3 transition-colors group-hover:bg-muted">
-          <GitHub class="size-4" />
-          <svg viewBox="0 0 16 16" class="size-3.5 text-muted-foreground" fill="currentColor" aria-hidden="true">
-            <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path>
-          </svg>
-          {stars !== null ? "Star" : "Source"}
+    <div class="mt-8 text-center">
+      <p class="text-xs text-muted-foreground">Live since Apr 12, 2023</p>
+      <p class="mt-1 flex items-baseline justify-center gap-1.5">
+        <span class="text-3xl font-bold font-mono tracking-tight text-heading tabular-nums" data-site-age data-since={launchDate}>
+          {live.toLocaleString("en-GB")}
         </span>
-        {stars !== null && (
-          <span class="inline-flex items-center border-l border-border bg-background px-3 tabular-nums transition-colors group-hover:text-link">
-            {stars.toLocaleString("en-GB")}
-          </span>
-        )}
-      </a>
-    </WashFrame>
+        <span class="text-sm text-muted-foreground">days</span>
+      </p>
+    </div>
   </section>
 
   <section class={section}>
@@ -245,4 +194,3 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
   }
 
 </script>
-
