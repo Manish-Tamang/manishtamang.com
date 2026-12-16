@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets"
-import background from "@/assets/guestbook/guidelines.png"
+import background from "@/assets/guestbook/guidelines.webp"
 ---
 
 <div class="relative mt-10 flex min-h-28 items-center overflow-hidden rounded-lg sm:aspect-[686/147] sm:min-h-0">
-  <Image src={background} alt="" widths={[686]} sizes="(max-width: 640px) 100vw, 686px" format="webp" quality={85} class="absolute inset-0 size-full object-cover" />
+  <img src={background.src} alt="" width={background.width} height={background.height} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
   <div class="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" aria-hidden="true"></div>
   <div class="relative max-w-[22rem] px-5 py-4">
     <h2 class="text-sm font-subsection text-white">Community guidelines</h2>
