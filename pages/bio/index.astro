@@ -8,6 +8,7 @@ import StoryLayout from "@/layouts/StoryLayout.astro";
 import Prose from "@/components/typography/Prose.astro";
 import BlurImage from "@/components/ui/BlurImage.astro";
 import PolaroidGallery from "@/components/photos/PolaroidGallery.astro";
+import NepalMap from "@/components/bio/NepalMap.astro";
 import { highlighter } from "@/lib/highlight";
 import { aboutPolaroids } from "@/data/about";
 import hillRoad from "@/assets/bio/hill-road-dusk.jpg";
@@ -92,6 +93,13 @@ const closingPhotos = [
       >), saw some potential in me and asked, why not build a website for the
       school? I said, why not, I can do anything.
     </p>
+  </Prose>
+
+  <div class="mx-auto my-8 max-w-md">
+    <NepalMap />
+  </div>
+
+  <Prose class="prose-story">
     <p>
       I went home to my brother's Acer laptop. All I knew was that a website
       is a collection of web pages, and I only knew how to make one in

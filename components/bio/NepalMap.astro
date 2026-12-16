@@ -1,0 +1,216 @@
+---
+import { nepalPixels } from "@/data/nepal-pixels"
+
+const { west, north, cell, squash, cols, rows } = nepalPixels
+const height = rows.length
+
+const land = rows
+  .flatMap((line, row) => [...line.matchAll(/#+/g)].map((run) => `M${run.index} ${row}h${run[0].length}v1h-${run[0].length}z`))
+  .join("")
+
+const toCell = (lat: number, lon: number) => ({
+  col: Math.floor(((lon - west) * squash) / cell),
+  row: Math.floor((north - lat) / cell),
+})
+
+const places = [
+  { name: "Bhojpur", note: "Born here, 2008", colour: "var(--green)", tip: "end", ...toCell(27.17, 87.05) },
+  { name: "Itahari", note: "Lower secondary school, then +2 college", colour: "var(--orange)", tip: "end", ...toCell(26.663, 87.274) },
+  { name: "Kathmandu", note: "Living here now", colour: "var(--blue)", tip: "center", now: true, ...toCell(27.7172, 85.324) },
+]
+
+const percent = (value: number, total: number) => `${(value / total) * 100}%`
+---
+
+<figure
+  class="nepal-map"
+  data-nepal-map
+  data-rows={rows.join("|")}
+  data-cols={cols}
+  data-west={west}
+  data-north={north}
+  data-cell={cell}
+  data-squash={squash}
+>
+  <div class="relative">
+    <svg
+      viewBox={`0 0 ${cols} ${height}`}
+      class="block h-auto w-full text-[color-mix(in_oklab,var(--color-border-strong),var(--color-muted-foreground))] dark:text-[color-mix(in_oklab,var(--color-border-strong)_75%,var(--color-muted-foreground))]"
+      role="img"
+      aria-label="Pixel map of Nepal marking Bhojpur, Itahari and Kathmandu"
+    >
+      <defs>
+        <pattern id="nepal-map-pixel" width="1" height="1" patternUnits="userSpaceOnUse">
+          <rect x="0.12" y="0.12" width="0.76" height="0.76" rx="0.14" fill="currentColor" />
+        </pattern>
+      </defs>
+      <path d={land} fill="url(#nepal-map-pixel)" />
+      <g data-trail></g>
+      {places.map(({ col, row, colour, now }) => (
+        <g style={`color: ${colour}`}>
+          {now && <circle cx={col + 0.5} cy={row + 0.5} r="1" fill="currentColor" class="nepal-map__pulse" />}
+          <rect x={col + 0.06} y={row + 0.06} width="0.88" height="0.88" rx="0.16" fill="currentColor" />
+        </g>
+      ))}
+    </svg>
+
+    {places.map(({ name, note, colour, tip, col, row }) => (
+      <button
+        type="button"
+        class="group absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-default rounded-sm hover:z-20 focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--place)"
+        style={`left: ${percent(col + 0.5, cols)}; top: ${percent(row + 0.5, height)}; --place: ${colour}`}
+      >
+        <span role="tooltip" class="nepal-map__tip" data-align={tip}>
+          <span class="flex items-center gap-1.5 font-medium">
+            <span class="size-2 shrink-0 rounded-[2px] bg-(--place)"></span>
+            {name}
+          </span>
+          <span class="mt-0.5 block opacity-75">{note}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <figcaption class="mt-3 text-center text-xs text-muted-foreground">
+    <span data-readout class="font-mono tabular-nums">Map of Nepal</span>
+  </figcaption>
+</figure>
+
+<style>
+  .nepal-map__tip {
+    --tip-x: 0;
+
+    position: absolute;
+    bottom: calc(100% - 0.25rem);
+    z-index: 10;
+    width: max-content;
+    max-width: 13rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--color-heading);
+    color: var(--color-background);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    translate: var(--tip-x) 4px;
+    transition:
+      opacity 0.15s ease,
+      translate 0.15s ease;
+  }
+
+  .nepal-map__tip::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    border: 6px solid transparent;
+    border-top-color: var(--color-heading);
+  }
+
+  .nepal-map__tip[data-align="center"] {
+    --tip-x: -50%;
+
+    left: 50%;
+  }
+
+  .nepal-map__tip[data-align="center"]::after {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .nepal-map__tip[data-align="end"] {
+    right: -0.25rem;
+  }
+
+  .nepal-map__tip[data-align="end"]::after {
+    right: calc(1.125rem - 6px);
+  }
+
+  .group:hover .nepal-map__tip,
+  .group:focus-visible .nepal-map__tip {
+    opacity: 1;
+    translate: var(--tip-x) 0;
+  }
+
+  :global(.nepal-map__spark) {
+    fill: var(--blue);
+    animation: nepal-map-spark 0.8s ease-out forwards;
+  }
+
+  @keyframes nepal-map-spark {
+    from {
+      opacity: 0.95;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .nepal-map__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nepal-map-pulse 2s ease-out infinite;
+  }
+
+  @keyframes nepal-map-pulse {
+    from {
+      opacity: 0.45;
+      scale: 0.6;
+    }
+    to {
+      opacity: 0;
+      scale: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nepal-map__pulse {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const ns = "http://www.w3.org/2000/svg"
+
+  for (const map of document.querySelectorAll<HTMLElement>("[data-nepal-map]")) {
+    const svg = map.querySelector("svg")!
+    const trail = map.querySelector("[data-trail]")!
+    const readout = map.querySelector("[data-readout]")!
+    const idle = readout.textContent
+    const rows = map.dataset.rows!.split("|")
+    const [cols, west, north, cell, squash] = ["cols", "west", "north", "cell", "squash"].map((key) => Number(map.dataset[key]))
+    let last = -1
+
+    svg.addEventListener("pointermove", (event) => {
+      const box = svg.getBoundingClientRect()
+      const col = Math.floor(((event.clientX - box.left) / box.width) * cols)
+      const row = Math.floor(((event.clientY - box.top) / box.height) * rows.length)
+      const index = row * cols + col
+      if (index === last) return
+      last = index
+
+      if (rows[row]?.[col] !== "#") {
+        readout.textContent = idle
+        return
+      }
+
+      const spark = document.createElementNS(ns, "rect")
+      const attributes = { x: col + 0.12, y: row + 0.12, width: 0.76, height: 0.76, rx: 0.14 }
+      for (const [name, value] of Object.entries(attributes)) spark.setAttribute(name, String(value))
+      spark.setAttribute("class", "nepal-map__spark")
+      spark.addEventListener("animationend", () => spark.remove())
+      trail.append(spark)
+
+      const lat = north - (row + 0.5) * cell
+      const lon = west + ((col + 0.5) * cell) / squash
+      readout.textContent = `${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`
+    })
+
+    svg.addEventListener("pointerleave", () => {
+      last = -1
+      readout.textContent = idle
+    })
+  }
+</script>
