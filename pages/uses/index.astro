@@ -19,6 +19,7 @@ import WashFrame from "@/components/ui/WashFrame.astro"
 const gearImages = import.meta.glob<{ default: ImageMetadata }>("/assets/uses/{keyboard,mouse,mic}.png", { eager: true })
 
 const toc = [{ id: "hardware", title: "Hardware" }, ...sections.map(({ id, title }) => ({ id, title }))]
+const chipColours = ["purple", "blue", "orange", "pink"]
 
 const section = "mt-8 scroll-mt-8"
 const sectionTitle = "mb-3 text-sm font-subsection text-heading"
@@ -34,11 +35,12 @@ const sectionTitle = "mb-3 text-sm font-subsection text-heading"
 
   <nav aria-label="Sections" class="mt-4">
     <ul class="flex flex-wrap gap-1.5">
-      {toc.map(({ id, title }) => (
+      {toc.map(({ id, title }, index) => (
         <li>
           <a
             href={`#${id}`}
-            class="block rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-heading"
+            class="uses-chip block rounded-full px-2.5 py-0.5 text-xs transition-colors"
+            style={`--chip: var(--color-${chipColours[index % chipColours.length]})`}
           >
             {title}
           </a>
@@ -123,3 +125,23 @@ const sectionTitle = "mb-3 text-sm font-subsection text-heading"
     around the web.
   </Fragment>
 </StoryLayout>
+
+<style>
+  .uses-chip {
+    background: color-mix(in oklab, var(--chip) 14%, transparent);
+    color: color-mix(in oklab, var(--chip) 70%, #000000);
+  }
+
+  .uses-chip:hover {
+    background: color-mix(in oklab, var(--chip) 26%, transparent);
+  }
+
+  :global(.dark) .uses-chip {
+    background: color-mix(in oklab, var(--chip) 20%, transparent);
+    color: color-mix(in oklab, var(--chip) 70%, #ffffff);
+  }
+
+  :global(.dark) .uses-chip:hover {
+    background: color-mix(in oklab, var(--chip) 32%, transparent);
+  }
+</style>
