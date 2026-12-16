@@ -1,5 +1,4 @@
 ---
-import Badge from "@/components/ui/Badge.astro"
 import Input from "@/components/ui/Input.astro"
 import Heart from "@/components/icons/Heart.astro"
 import Link2 from "@/components/icons/Link2.astro"
@@ -7,6 +6,7 @@ import Reply from "@/components/icons/Reply.astro"
 import Send from "@/components/icons/Send.astro"
 import Smile from "@/components/icons/Smile.astro"
 import Trash2 from "@/components/icons/Trash2.astro"
+import Verified from "@/components/icons/Verified.astro"
 import X from "@/components/icons/X.astro"
 import GuestbookMessage from "./GuestbookMessage.astro"
 import { MAX_MESSAGE } from "@/lib/guestbook/rich-text"
@@ -87,7 +87,7 @@ const badge = "flex items-center justify-center rounded-full border border-backg
     <div class="flex items-center justify-between gap-3">
       <div class="flex min-w-0 flex-wrap items-center gap-x-2">
         <p class="text-sm font-subsection text-heading">{entry.name}</p>
-        {entry.isAdminAuthor && <Badge variant="accent">Admin</Badge>}
+        {entry.isAdminAuthor && <span title="Verified" class="-ml-1 inline-flex"><Verified class="size-4 text-blue" /><span class="sr-only">Verified</span></span>}
         <time datetime={entry.timestamp} title={new Date(entry.timestamp).toUTCString()} class="text-xs text-muted-foreground tabular-nums">{timeAgo(entry.timestamp)}</time>
       </div>
       <div class:list={["-my-1 flex shrink-0 items-center", reveal]}>
@@ -195,7 +195,7 @@ const badge = "flex items-center justify-center rounded-full border border-backg
               <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 flex-wrap items-center gap-x-2">
                   <p class="text-sm font-subsection text-heading">{reply.name}</p>
-                  {reply.isAdminAuthor && <Badge variant="accent">Admin</Badge>}
+                  {reply.isAdminAuthor && <span title="Verified" class="-ml-1 inline-flex"><Verified class="size-4 text-blue" /><span class="sr-only">Verified</span></span>}
                   <time datetime={reply.timestamp} title={new Date(reply.timestamp).toUTCString()} class="text-xs text-muted-foreground tabular-nums">{timeAgo(reply.timestamp)}</time>
                 </div>
                 {(isAdmin || reply.isMine) && (
