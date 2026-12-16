@@ -1,23 +1,35 @@
 ---
 import { Image } from "astro:assets"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import Container from "@/components/layout/Container.astro"
 import figure from "@/assets/blank/figure.webp"
 ---
 
 <BaseLayout title="Blank" description="A page left intentionally blank.">
   <h1 class="sr-only">Blank</h1>
-  <div class="flex min-h-[60dvh] flex-col items-center justify-center gap-8 py-12">
-    <figure class="flex flex-col items-center gap-2">
-      <Image
-        src={figure}
-        alt="Ink drawing of a horned, shadow-faced figure holding a severed bearded head in one hand and a sickle in the other, art by Nayuma Rai"
-        widths={[288, 576]}
-        sizes="18rem"
-        class="h-auto w-72 max-w-full select-none dark:hue-rotate-180 dark:invert"
-        draggable="false"
-      />
-      <figcaption class="text-xs text-muted-foreground">Art by Nayuma Rai</figcaption>
-    </figure>
-    <p class="text-xs font-mono tracking-widest text-muted-foreground uppercase">This page is intentionally left blank</p>
-  </div>
+  <Container size="page" class="-mb-9 flex flex-1 flex-col" data-blank>
+    <div class="relative flex min-h-[60dvh] flex-1 flex-col items-center justify-center gap-8 pt-12 pb-16">
+      <figure>
+        <Image
+          src={figure}
+          alt="Ink drawing of a horned, shadow-faced figure holding a severed bearded head in one hand and a sickle in the other, art by Nayuma Rai"
+          widths={[288, 576]}
+          sizes="18rem"
+          class="h-auto w-72 max-w-full select-none dark:hue-rotate-180 dark:invert"
+          draggable="false"
+        />
+        <figcaption class="absolute bottom-0 left-0 text-xs text-muted-foreground">
+          Art by <a href="https://www.nayurai.com/" target="_blank" rel="noopener noreferrer" class="text-foreground decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">Nayuma Rai</a>
+        </figcaption>
+      </figure>
+      <p class="text-xs font-mono tracking-widest text-muted-foreground uppercase">This page is intentionally left blank</p>
+    </div>
+  </Container>
 </BaseLayout>
+
+<style is:global>
+  main:has([data-blank]) {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
