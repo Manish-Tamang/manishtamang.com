@@ -9,11 +9,13 @@ import LatestPosts from "@/components/home/latest-posts/LatestPosts.astro"
 import Quote from "@/components/home/quote/Quote.astro"
 import TrustedBy from "@/components/home/trusted-by/TrustedBy.astro"
 import { toJsonLd, websiteJsonLd } from "@/lib/seo"
+import { site } from "@/lib/site"
 import { mobileArt, mobileMedia, mobileSizes } from "@/components/home/about/mini-gole"
 ---
 
 <BaseLayout>
   <script slot="head" type="application/ld+json" set:html={toJsonLd(websiteJsonLd)} />
+  <link slot="head" rel="me" href={site.social.github} />
   <!-- Phones: start the LCP photo with the page instead of when the parser reaches it -->
   <link
     slot="head"
