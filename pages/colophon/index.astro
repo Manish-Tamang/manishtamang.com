@@ -156,15 +156,14 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       ))}
     </p>
 
-    <p class="mt-4 text-sm">
-      And the people whose sites inspired the design and development of this one:{" "}
-      {inspirations.map(({ name, url }, i) => (
-        <>
+    <p class="mt-4 text-sm">And the people whose sites inspired the design and development of this one:</p>
+    <ul class="mt-2 grid list-disc grid-cols-2 gap-x-6 gap-y-1 pl-5 text-sm marker:text-muted-foreground">
+      {inspirations.map(({ name, url }) => (
+        <li>
           <Link href={url}>{name}</Link>
-          {i < inspirations.length - 2 ? ", " : i === inspirations.length - 2 ? ", and " : "."}
-        </>
+        </li>
       ))}
-    </p>
+    </ul>
     <p class="mt-4 text-sm text-muted-foreground">
       And to many more talented developers and designers whose work has unknowingly shaped my approach. Thank you all.
     </p>
