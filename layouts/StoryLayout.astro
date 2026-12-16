@@ -13,7 +13,8 @@ import BaseLayout, { type Props as BaseProps } from "./BaseLayout.astro"
 import Container from "@/components/layout/Container.astro"
 import Breadcrumbs from "@/components/layout/Breadcrumbs.astro"
 import BlurImage from "@/components/ui/BlurImage.astro"
-import { pageUpdated } from "@/data/page-dates"
+import PageHistory from "@/components/layout/PageHistory.astro"
+import { getPageHistory, repoUrl } from "@/lib/page-history"
 import { normalizePath } from "@/lib/path"
 
 export interface Props extends BaseProps {
@@ -24,9 +25,10 @@ export interface Props extends BaseProps {
   bannerCaption?: string
   /** Where the 240px crop sits, e.g. "center 28%". */
   bannerPosition?: string
-  /** Last-changed date (YYYY-MM-DD). Defaults to this page's entry in data/page-dates.ts. */
   updated?: string
 }
+
+const history = getPageHistory(normalizePath(Astro.url.pathname))
 
 const {
   heading,
@@ -35,7 +37,7 @@ const {
   bannerCaption,
   bannerPosition = "center",
   title = heading,
-  updated = pageUpdated[normalizePath(Astro.url.pathname)],
+  updated = history.updated,
   ...rest
 } = Astro.props
 
@@ -83,8 +85,18 @@ const updatedLabel = updated
           {updatedLabel && (
             <p class="text-xs tabular-nums">
               Last updated <time datetime={updated}>{updatedLabel}</time>
+              {history.latest && updated === history.latest.date && (
+                <>
+                  {" · "}
+                  <a
+                    href={`${repoUrl}/commit/${history.latest.hash}`}
+                    class="font-mono text-[0.9em] decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline"
+                  >{history.latest.short}</a>
+                </>
+              )}
             </p>
           )}
+          <PageHistory history={history} class="pt-1" />
         </div>
       )}
     </article>

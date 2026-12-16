@@ -1,10 +1,3 @@
-/*
- * Last-changed date shown under each page title (like banjomagpi.com).
- * Dates come from the old Next.js site, not the migration: pages from its
- * git history, posts and projects from Sanity's _updatedAt. Update a
- * page's date here when you change its content.
- */
-
 export const pageUpdated: Record<string, string> = {
   // Pages (last commit touching the page on manishtamang.com)
   "/about": "2026-11-20",
