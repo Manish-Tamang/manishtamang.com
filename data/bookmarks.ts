@@ -23,11 +23,6 @@ export const bookmarks: { category: string; items: Bookmark[] }[] = [
           "Ready-made components, app flows, wireframes and palettes.",
       },
       {
-        title: "Gradienty",
-        url: "https://gradienty.codes",
-        description: "Create and export CSS gradients.",
-      },
-      {
         title: "Best Free Fonts",
         url: "https://bestfreefonts.com",
         description: "A curated selection of free typefaces.",
@@ -82,11 +77,6 @@ export const bookmarks: { category: string; items: Bookmark[] }[] = [
         title: "Giscus",
         url: "https://giscus.app",
         description: "A comment system powered by GitHub Discussions.",
-      },
-      {
-        title: "Crotus",
-        url: "https://crotus.io",
-        description: "Collect reviews and embed them on your own site.",
       },
     ],
   },
