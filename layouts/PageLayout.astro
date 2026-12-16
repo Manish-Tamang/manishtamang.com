@@ -44,10 +44,10 @@ const updatedLabel = updated
     <div class:list={[column && "max-w-[37rem]"]}>
       <header class="mb-10">
         <Breadcrumbs current={heading} />
-        <Heading level={1} size={headingSize}>{heading}</Heading>
+        <Heading level={1} size={headingSize} class="leading-tight">{heading}</Heading>
         <slot name="meta" />
         {updatedLabel && (
-          <p class="mt-2 text-sm text-muted-foreground tabular-nums">
+          <p class="mt-1 text-sm text-muted-foreground tabular-nums">
             <time datetime={updated}>{updatedLabel}</time>
             {history.latest && updated === history.latest.date && (
               <>
@@ -61,11 +61,11 @@ const updatedLabel = updated
           </p>
         )}
         {Astro.slots.has("intro") ? (
-          <Text class="mt-3">
+          <Text class="mt-2">
             <slot name="intro" />
           </Text>
         ) : (
-          intro && <Text class="mt-3">{intro}</Text>
+          intro && <Text class="mt-2">{intro}</Text>
         )}
       </header>
       <slot />
