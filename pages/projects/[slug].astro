@@ -9,7 +9,9 @@ import { formatDate, readingTime } from "@/lib/blog"
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects")
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }))
+  return projects
+    .filter((project) => project.id !== "gole-notch")
+    .map((project) => ({ params: { slug: project.id }, props: { project } }))
 }
 
 interface Props {

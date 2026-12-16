@@ -1,0 +1,185 @@
+---
+import { getEntry } from "astro:content"
+import PageLayout from "@/layouts/PageLayout.astro"
+import Button from "@/components/ui/Button.astro"
+import Badge from "@/components/ui/Badge.astro"
+import Link from "@/components/ui/Link.astro"
+import Text from "@/components/typography/Text.astro"
+import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+import GitHub from "@/components/icons/GitHub.astro"
+import { formatDate } from "@/lib/blog"
+
+const project = await getEntry("projects", "gole-notch")
+if (!project) throw new Error("Missing project: gole-notch")
+const { data } = project
+const releases = `${data.githubUrl}/releases/latest`
+
+const features = [
+  { title: "Spring motion", text: "It moves on a real spring, and the clock, cover and timer fly between the pill and the open page.", colour: "var(--purple)", clip: "spring" },
+  { title: "Sleep", text: "Left alone, it tucks into a thin strip against the top edge. Point at it to wake it.", colour: "var(--green)", clip: "sleep" },
+  { title: "Now playing", text: "Cover, title, artist, seek and controls for Spotify, browsers and most players.", colour: "var(--pink)", clip: "now-playing" },
+  { title: "Synced lyrics", text: "The notch widens to show lyrics beside the player, and the line being sung stays in the closed pill.", colour: "var(--orange)", clip: "lyrics" },
+  { title: "Album colour", text: "A soft glow in the colour of the album cover.", colour: "#e0565b", clip: "album" },
+  { title: "File shelf", text: "Drop files on the notch to keep them close, then drag them out into a chat, an email or a folder.", colour: "var(--blue)", clip: "shelf" },
+  { title: "Notifications", text: "Windows notifications pop up in the notch. Click one to read it all, open the app or dismiss it.", colour: "var(--purple)", clip: "notifications" },
+  { title: "Focus timer", text: "15, 25, 45 and 60 minute presets, with the time left in the closed notch.", colour: "var(--green)", clip: "timer" },
+  { title: "Volume and brightness", text: "Level popups you can drag or scroll, for laptop screens and DDC/CI monitors.", colour: "var(--pink)", clip: "levels" },
+  { title: "Wi-Fi and Bluetooth", text: "Switch either from the notch, connect headphones and pair new devices.", colour: "var(--orange)", clip: "wifi" },
+  { title: "Page icons", text: "Hover the page dots and they turn into a row of page icons with a settings button.", colour: "#e0565b", clip: "icons" },
+  { title: "Floating or classic", text: "A rounded pill just below the top edge, or joined to it with shoulders that curve out.", colour: "var(--blue)" },
+  { title: "Devices and tray", text: "Popups for drives and phones, plus a tray page for desktops without a taskbar.", colour: "var(--purple)" },
+]
+const first = features[0]
+---
+
+<PageLayout
+  column
+  heading={data.title}
+  intro={data.tagline}
+  description={data.metaDescription ?? data.description}
+  image={data.cover.src}
+>
+  <figure class="gole-notch-stage relative overflow-hidden rounded-2xl">
+    <video
+      src="/projects/gole-notch/preview.mp4"
+      poster="/projects/gole-notch/preview.webp"
+      width="830"
+      height="216"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      aria-label="Gole Notch on a Windows desktop: the pill sleeps into a strip, springs open into the music player, widens for synced lyrics, then closes with the current lyric line in the pill"
+      class="block h-auto w-full"
+    ></video>
+  </figure>
+  <p class="mt-3 text-center text-xs text-muted-foreground">Recorded on my laptop, played back at the full 60 fps.</p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <Button href={releases} target="_blank" rel="noopener noreferrer" class="h-10 text-sm">
+      Download for Windows <ArrowUpRight class="size-4" />
+    </Button>
+    <Button href={data.githubUrl} target="_blank" rel="noopener noreferrer" variant="secondary" class="h-10 text-sm">
+      <GitHub class="size-4" /> Source code
+    </Button>
+  </div>
+  <p class="mt-3 text-xs text-muted-foreground">
+    Free and MIT licensed. Windows 10 (2004 or later) and Windows 11. Built {formatDate(data.date)}.
+  </p>
+
+  <div class="mt-10 space-y-4">
+    <Text>
+      Closed, it's a pill at the top of the screen with the time and battery. Hover it and it springs open into music
+      with synced lyrics, a shelf for your files, notifications and a focus timer. Leave it alone and it tucks itself
+      into a thin strip against the top edge.
+    </Text>
+    <Text>
+      I built it because the notch app I was using kept the floating style behind a paywall, so I wrote my own from
+      scratch. It's native C# and WPF, with no web view and no dependencies beyond .NET.
+    </Text>
+  </div>
+
+  <section class="mt-12" data-gn-features>
+    <h2 class="text-sm font-subsection text-heading">What it does</h2>
+    <p class="mt-1 text-sm text-muted-foreground">Click a feature to watch it.</p>
+    <figure class="gole-notch-stage sticky top-4 z-10 mt-4 aspect-[830/400] overflow-hidden rounded-2xl">
+      <img
+        data-gn-stage
+        src={`/projects/gole-notch/${first.clip}.gif`}
+        alt={`${first.title} in Gole Notch`}
+        width="664"
+        loading="lazy"
+        decoding="async"
+        class="block h-auto w-full max-w-none"
+      />
+      <figcaption data-gn-caption class="absolute right-3 bottom-2.5 font-mono text-[11px] text-[#1f2328]/60">{first.title}</figcaption>
+    </figure>
+    <ul class="mt-4 grid gap-1 sm:grid-cols-2">
+      {features.map(({ title, text, colour, clip }) => (
+        <li>
+          {clip ? (
+            <button
+              type="button"
+              data-gn-clip={clip}
+              aria-pressed={clip === first.clip ? "true" : "false"}
+              class="gn-feature flex w-full gap-3 rounded-lg px-2.5 py-2 text-left transition-colors"
+              style={`--dot: ${colour}`}
+            >
+              <span class="gn-dot mt-1.5 size-2 shrink-0 rounded-[2px]" aria-hidden="true"></span>
+              <span>
+                <span class="flex items-center gap-1.5 text-sm text-heading">
+                  {title}
+                  <svg viewBox="0 0 12 12" class="size-2.5 text-muted-foreground" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" /></svg>
+                </span>
+                <span class="block text-sm text-muted-foreground">{text}</span>
+              </span>
+            </button>
+          ) : (
+            <div class="flex gap-3 px-2.5 py-2" style={`--dot: ${colour}`}>
+              <span class="gn-dot mt-1.5 size-2 shrink-0 rounded-[2px]" aria-hidden="true"></span>
+              <span>
+                <span class="block text-sm text-heading">{title}</span>
+                <span class="block text-sm text-muted-foreground">{text}</span>
+              </span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-sm font-subsection text-heading">Install</h2>
+    <Text class="mt-2">
+      Get the portable <code>Notch.exe</code> from <Link href={releases}>Releases</Link>. It isn't code-signed yet, so
+      SmartScreen may ask once: click <strong>More info</strong>, then <strong>Run anyway</strong>.
+    </Text>
+  </section>
+
+  <ul class="mt-12 flex flex-wrap gap-2" aria-label="Tech stack">
+    {data.tech.map((tech) => <li><Badge variant="outline">{tech}</Badge></li>)}
+  </ul>
+</PageLayout>
+
+<style>
+  .gole-notch-stage {
+    background: #fff;
+  }
+
+  .gn-dot {
+    background: var(--dot);
+  }
+
+  .gn-feature {
+    cursor: pointer;
+  }
+
+  .gn-feature:hover,
+  .gn-feature[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--dot) 12%, transparent);
+  }
+</style>
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>("[data-gn-features]")) {
+    const stage = section.querySelector<HTMLImageElement>("[data-gn-stage]")!
+    const caption = section.querySelector<HTMLElement>("[data-gn-caption]")!
+    const buttons = section.querySelectorAll<HTMLButtonElement>("[data-gn-clip]")
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const title = button.querySelector(".text-heading")?.textContent?.trim() ?? ""
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button))
+        stage.src = ""
+        requestAnimationFrame(() => {
+          stage.src = `/projects/gole-notch/${button.dataset.gnClip}.gif`
+          stage.alt = `${title} in Gole Notch`
+        })
+        caption.textContent = title
+        const box = stage.getBoundingClientRect()
+        if (box.top < 0 || box.bottom > innerHeight) stage.scrollIntoView({ behavior: "smooth", block: "nearest" })
+      })
+    }
+  }
+</script>
