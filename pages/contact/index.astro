@@ -11,6 +11,7 @@ import Link from "@/components/ui/Link.astro"
 import Textarea from "@/components/ui/Textarea.astro"
 import ArrowRight from "@/components/icons/ArrowRight.astro"
 import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+import callBackground from "@/assets/contact/call.webp"
 
 const email = "hi@manishtamang.com"
 
@@ -117,9 +118,19 @@ const choice =
 
   {
     PUBLIC_CALENDLY_URL && (
-      <section class="mt-8 rounded-lg border border-border bg-subtle p-5 text-center">
-        <h2 class="text-sm font-subsection text-heading">Schedule a call</h2>
-        <p class="mx-auto max-w-sm text-sm text-muted-foreground">
+      <section class="relative isolate mt-8 overflow-hidden rounded-lg p-6 text-center">
+        <img
+          src={callBackground.src}
+          width={callBackground.width}
+          height={callBackground.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 -z-10 size-full max-w-none object-cover"
+        />
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_75%_at_center,rgb(255_255_255/0.88),rgb(255_255_255/0.5))]"></div>
+        <h2 class="text-base font-semibold text-[#1f2328]">Schedule a call</h2>
+        <p class="mx-auto mt-1 max-w-sm text-sm font-medium text-[#1f2328]/90">
           The quickest way to start a conversation is a free 30-minute consultation.
         </p>
         <Button href={PUBLIC_CALENDLY_URL} target="_blank" rel="noopener noreferrer" variant="secondary" data-track="contact-book-call" class="mt-4 h-10 text-sm">
