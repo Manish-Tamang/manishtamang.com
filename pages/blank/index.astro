@@ -1,10 +1,23 @@
 ---
+import { Image } from "astro:assets"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import figure from "@/assets/blank/figure.webp"
 ---
 
 <BaseLayout title="Blank" description="A page left intentionally blank.">
   <h1 class="sr-only">Blank</h1>
-  <div class="flex min-h-[60dvh] items-center justify-center">
-    <p class="text-xs tracking-widest text-muted-foreground uppercase">This page intentionally left blank</p>
+  <div class="flex min-h-[60dvh] flex-col items-center justify-center gap-8 py-12">
+    <figure class="flex flex-col items-center gap-2">
+      <Image
+        src={figure}
+        alt="Ink drawing of a horned, shadow-faced figure holding a severed bearded head in one hand and a sickle in the other, art by Nayuma Rai"
+        widths={[288, 576]}
+        sizes="18rem"
+        class="h-auto w-72 max-w-full select-none dark:hue-rotate-180 dark:invert"
+        draggable="false"
+      />
+      <figcaption class="text-xs text-muted-foreground">Art by Nayuma Rai</figcaption>
+    </figure>
+    <p class="text-xs font-mono tracking-widest text-muted-foreground uppercase">This page is intentionally left blank</p>
   </div>
 </BaseLayout>
