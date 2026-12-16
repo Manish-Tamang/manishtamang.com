@@ -45,6 +45,25 @@ const choice =
     Feel free to send me a message, I'll get back to you as soon as I can.
   </p>
 
+  <div class="mt-6 rounded-xl bg-green/10 px-4 py-3 dark:bg-green/15">
+    <p class="flex items-center gap-2 text-sm font-subsection text-heading">
+      <span class="relative flex size-2" aria-hidden="true">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-60 motion-reduce:animate-none"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-green"></span>
+      </span>
+      Open to work
+    </p>
+    <p class="mt-1 text-sm text-muted-foreground">
+      I'm taking on freelance and contract projects, and I'm open to full-time roles if you're hiring. Tell me a
+      bit about what you need below.
+    </p>
+    <ul class="mt-2.5 flex flex-wrap gap-1.5 text-xs" aria-label="Kinds of work">
+      {["Freelance", "Contract", "Full-time"].map((kind) => (
+        <li class="rounded-full bg-background/70 px-2.5 py-0.5 text-heading">{kind}</li>
+      ))}
+    </ul>
+  </div>
+
   <!-- Posts straight to Web3Forms; the script below sends it without leaving the page -->
   <form action="https://api.web3forms.com/submit" method="POST" class="mt-8 space-y-5" data-contact-form>
     <input type="hidden" name="access_key" value={PUBLIC_WEB3FORMS_ACCESS_KEY} />
