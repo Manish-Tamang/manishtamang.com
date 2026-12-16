@@ -1,0 +1,181 @@
+---
+import type { ImageMetadata } from "astro"
+import { Image } from "astro:assets"
+
+export interface Props {
+  date: string
+  approximate?: true
+  artist: string
+  logo?: string | { light: string; dark: string }
+  venue?: string
+  city?: string
+  caption?: string
+  number: number
+}
+
+const { date, approximate, artist, logo: artistLogo, venue, city, caption, number } = Astro.props
+
+const logos = import.meta.glob<{ default: ImageMetadata }>("/assets/concerts/logos/*.png", { eager: true })
+const logo = (file: string) => logos[`/assets/concerts/logos/${file}`]!.default
+
+const when = new Date(`${date}T00:00:00`)
+const day = when.getDate()
+const month = when.toLocaleDateString("en-GB", { month: "short" })
+const year = when.getFullYear()
+
+const bars = (() => {
+  let seed = [...`${date}${artist}`].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7)
+  const shadows: string[] = []
+  for (let x = 0; x <= 48; ) {
+    shadows.push(`${x}px 0 0 1px currentColor`)
+    seed = (seed * 1103515245 + 12345) >>> 0
+    x += 2 + ((seed >>> 16) % 4)
+  }
+  return shadows.join(", ")
+})()
+
+const place = [venue, city].filter(Boolean)
+---
+
+<article class="concert-ticket">
+  <div class="concert-ticket__card grid grid-cols-[var(--stub)_minmax(0,1fr)]">
+    <div class="concert-ticket__outline" aria-hidden="true">
+      <div class="concert-ticket__paper" style={`filter: url(#concert-ticket-grain-${number})`}></div>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center px-1.5 py-4 text-center">
+      <time datetime={date} class="contents">
+        <span class="font-mono text-[1.375rem] text-[#4D9BD8] leading-none font-semibold tabular-nums">
+          {approximate ? month : day}
+        </span>
+        <span class="mt-1.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+          {approximate ? year : `${month} ${year}`}
+        </span>
+      </time>
+      <span class="concert-ticket__notes" aria-hidden="true">♪♪♪</span>
+    </div>
+
+    <div class="relative flex min-w-0 flex-col py-3 pr-4 pl-4">
+      {typeof artistLogo === "string" ? (
+        <Image src={logo(artistLogo)} alt={artist} height={32} densities={[1, 2]} class="h-5 w-auto self-start" />
+      ) : artistLogo ? (
+        <>
+          <Image src={logo(artistLogo.light)} alt={artist} height={32} densities={[1, 2]} class="h-5 w-auto self-start dark:hidden" />
+          <Image src={logo(artistLogo.dark)} alt={artist} height={32} densities={[1, 2]} class="hidden h-5 w-auto self-start dark:block" />
+        </>
+      ) : (
+        <h2 class="text-sm leading-5 font-semibold tracking-[-0.025em] text-heading">{artist}</h2>
+      )}
+
+      {place.length > 0 && (
+        <p class="mt-1 text-[11px] leading-4 text-muted-foreground">
+          {place.join(", ")}
+        </p>
+      )}
+
+      {caption && <p class="mt-1.5 text-xs leading-[1.125rem] text-heading italic">“{caption}”</p>}
+
+      <div class="mt-auto flex items-end justify-between gap-3 pt-2.5">
+        <span class="text-[10px] text-muted-foreground">Admit one</span>
+        <span class="flex flex-col items-end gap-1 text-heading">
+          <span class="concert-ticket__barcode" aria-hidden="true"><span style={`box-shadow: ${bars}`}></span></span>
+          <span class="font-mono text-[9px] text-muted-foreground">No. {String(number).padStart(3, "0")}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <svg class="absolute size-0" aria-hidden="true" focusable="false">
+    <filter id={`concert-ticket-grain-${number}`} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" result="noise" />
+      <feSpecularLighting in="noise" result="specular" lighting-color="#fffffc" specularExponent="25" specularConstant="0.8" surfaceScale="0.15">
+        <fePointLight x="100" y="100" z="210" />
+      </feSpecularLighting>
+      <feComposite in="specular" in2="SourceGraphic" operator="in" result="sheen" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.22 0 0 0 -0.07" result="grain" />
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="grain-in" />
+      <feBlend in="SourceGraphic" in2="sheen" mode="screen" result="lit" />
+      <feMerge>
+        <feMergeNode in="lit" />
+        <feMergeNode in="grain-in" />
+      </feMerge>
+    </filter>
+  </svg>
+</article>
+
+<style>
+  .concert-ticket {
+    --stub: 4.75rem;
+    --notch: 7px;
+    --scallop: 3.5px;
+    --hole: 1.5px;
+    --paper: #ffffff;
+    --stub-paper: color-mix(in oklab, var(--color-primary) 9%, #ffffff);
+    --edge: var(--color-border-strong);
+
+    position: relative;
+  }
+
+  :global(.dark) .concert-ticket {
+    --paper: var(--color-muted);
+    --stub-paper: color-mix(in oklab, var(--color-primary) 22%, var(--color-muted));
+  }
+
+  .concert-ticket__card {
+    position: relative;
+    min-height: 6.75rem;
+  }
+
+  .concert-ticket__outline {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge))
+      drop-shadow(0 -1px 0 var(--edge));
+  }
+
+  .concert-ticket__paper {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--stub-paper) var(--stub), var(--paper) var(--stub));
+    mask:
+      radial-gradient(circle at 0 50%, #0000 var(--scallop), #000 calc(var(--scallop) + 0.5px)) left center / 100% calc(var(--scallop) * 3) repeat-y,
+      radial-gradient(circle at 100% 50%, #0000 var(--scallop), #000 calc(var(--scallop) + 0.5px)) right center / 100% calc(var(--scallop) * 3) repeat-y,
+      radial-gradient(circle at var(--stub) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at var(--stub) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at var(--stub) 50%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) left center / 100% 7px repeat-y;
+    mask-composite: intersect;
+  }
+
+  .concert-ticket__notes {
+    position: absolute;
+    inset: auto 0 0.4rem;
+    overflow: hidden;
+    font-size: 1.125rem;
+    line-height: 1;
+    letter-spacing: -0.1em;
+    color: var(--color-primary);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .concert-ticket__barcode {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 16px;
+  }
+
+  .concert-ticket__barcode > span {
+    position: absolute;
+    top: 0;
+    left: 1px;
+    width: 0;
+    height: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .concert-ticket {
+      --stub: 4.25rem;
+    }
+  }
+</style>
