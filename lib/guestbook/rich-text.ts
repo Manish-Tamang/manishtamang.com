@@ -11,7 +11,7 @@ export const MAX_MESSAGE = 2000
 
 /** Tailwind classes for rendered messages, shared by the list and the form's preview. */
 export const richTextClass =
-  "[&_a]:text-link [&_a]:underline [&_a]:decoration-current/35 [&_a]:underline-offset-[0.2em] [&_a:hover]:decoration-current [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.875em] [&_strong]:font-subsection [&_strong]:text-heading"
+  "[&_a]:text-blue [&_a]:decoration-wavy [&_a]:underline-offset-[0.2em] [&_a:hover]:underline [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.875em] [&_strong]:font-subsection [&_strong]:text-heading"
 
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => ESCAPES[char])

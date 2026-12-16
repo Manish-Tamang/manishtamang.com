@@ -17,9 +17,10 @@ export interface Props {
   wide?: boolean
   /** 3:4, for portrait phone videos. */
   tall?: boolean
+  small?: boolean
 }
 
-const { src, poster, label, caption, wide = false, tall = false } = Astro.props
+const { src, poster, label, caption, wide = false, tall = false, small = false } = Astro.props
 
 // Handed to the modal's player: its poster, and its shape until the video's own size loads
 const posterUrl = poster ? (await getImage({ src: poster, width: 1280, format: "webp", quality: 80 })).src : undefined
@@ -42,8 +43,8 @@ const ratio = wide ? 16 / 9 : tall ? 3 / 4 : 1
     <video src={`${src}#t=0.5`} muted playsinline preload="metadata" tabindex="-1" class="pointer-events-none size-full object-cover opacity-80 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"></video>
   )}
   <span class="absolute inset-0 flex items-center justify-center">
-    <span class="flex size-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-transform duration-200 group-hover:scale-110">
-      <svg viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 size-5" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"></path></svg>
+    <span class:list={["flex items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-transform duration-200 group-hover:scale-110", small ? "size-8" : "size-11"]}>
+      <svg viewBox="0 0 24 24" fill="currentColor" class:list={[small ? "size-3.5" : "ml-0.5 size-5"]} aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"></path></svg>
     </span>
   </span>
 </button>

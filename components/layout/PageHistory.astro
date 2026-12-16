@@ -1,0 +1,35 @@
+---
+import { repoUrl, type PageHistory } from "@/lib/page-history"
+
+export interface Props {
+  history: PageHistory
+  class?: string
+}
+
+const { history, class: className } = Astro.props
+
+const link = "decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline"
+const format = (date: string) =>
+  new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+---
+
+{history.total > 0 && (
+  <details class:list={["group text-xs text-muted-foreground", className]}>
+    <summary class="inline-flex cursor-pointer list-none items-center gap-1 select-none transition-colors hover:text-heading [&::-webkit-details-marker]:hidden">
+      <span aria-hidden="true" class="inline-block transition-transform group-open:rotate-90">›</span>
+      History · {history.total} {history.total === 1 ? "version" : "versions"}
+    </summary>
+    <ol class="mt-2 space-y-1.5">
+      {history.revisions.map((revision) => (
+        <li class="grid grid-cols-[5.5rem_4rem_minmax(0,1fr)] gap-x-3 tabular-nums">
+          <time datetime={revision.date}>{format(revision.date)}</time>
+          <a href={`${repoUrl}/commit/${revision.hash}`} class:list={["font-mono", link]}>{revision.short}</a>
+          <span class="truncate" title={revision.subject}>{revision.subject}</span>
+        </li>
+      ))}
+    </ol>
+    {history.total > history.revisions.length && (
+      <a href={history.moreUrl} class:list={["mt-2 inline-block", link]}>Full history on GitHub</a>
+    )}
+  </details>
+)}

@@ -2,17 +2,25 @@
 export interface Props {
   caption: string
   rotate?: number
+  mono?: boolean
+  accent?: boolean
+  tape?: "yellow" | "green"
   class?: string
 }
 
-const { caption, rotate = -2, class: className } = Astro.props
+const { caption, rotate = -2, mono = false, accent = false, tape = "yellow", class: className } = Astro.props
+
+const tapes = {
+  yellow: "color-mix(in oklab, var(--color-yellow) 55%, transparent)",
+  green: "color-mix(in oklab, var(--color-green) 38%, transparent)",
+}
 ---
 
-<figure class:list={["fact-polaroid relative mx-auto w-[88%]", className]} style={`--rotate: ${rotate}deg`}>
+<figure class:list={["fact-polaroid relative mx-auto w-[88%]", className]} style={`--rotate: ${rotate}deg; --tape: ${tapes[tape]}`}>
   <span class="fact-polaroid-tape" aria-hidden="true"></span>
   <div class="fact-polaroid-print relative bg-white p-2.5 pb-0 dark:bg-muted">
     <slot />
-    <figcaption class="py-2.5 text-center text-[13px] text-zinc-700 dark:text-foreground">{caption}</figcaption>
+    <figcaption class:list={["py-2.5 text-center font-mono text-[1.375rem] leading-none font-semibold", accent ? "text-purple" : "text-[#D95A88]", mono ? "font-mono text-[11px]" : "text-[13px]"]}>{caption}</figcaption>
   </div>
 </figure>
 
@@ -63,7 +71,7 @@ const { caption, rotate = -2, class: className } = Astro.props
     z-index: 1;
     width: 88px;
     height: 24px;
-    background: color-mix(in oklab, var(--color-yellow) 55%, transparent);
+    background: var(--tape);
     transform: translateX(-50%) rotate(calc(var(--rotate) * -2));
     clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 20% 8%, 100% 0, 96% 50%, 100% 100%, 90% 92%, 84% 100%, 78% 90%, 0 100%, 4% 50%);
   }

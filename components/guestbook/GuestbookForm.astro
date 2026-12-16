@@ -32,7 +32,7 @@ const toolButton = "flex size-7 cursor-pointer items-center justify-center round
   <form data-guestbook-form data-user={user.id} class="rounded-lg border border-border bg-subtle p-4">
     <div class="flex gap-3">
       {user.image ? (
-        <img src={user.image} alt="" width="40" height="40" referrerpolicy="no-referrer" class="size-8 shrink-0 rounded-md border border-border object-cover" />
+        <img src={user.image} alt="" width="40" height="40" referrerpolicy="no-referrer" class="size-8 shrink-0 rounded-md object-cover" />
       ) : (
         <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-xs font-subsection text-heading">{user.name?.charAt(0)}</span>
       )}
