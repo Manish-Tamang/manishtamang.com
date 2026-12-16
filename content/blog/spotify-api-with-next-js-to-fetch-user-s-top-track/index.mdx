@@ -7,6 +7,8 @@ cover: ./cover.webp
 coverAlt: "Spotify API with Next.js to fetch User's Top track"
 ---
 
+import Callout from "@/components/blog/mdx/Callout.astro"
+
 I wanted to display what song I'm currently listening to on my site, as well as my top tracks.\
 To accomplish this, I'd need to integrate [Spotify's API](https://developer.spotify.com/documentation/web-api/) with Next.js [API routes](https://nextjs.org/docs/api-routes/introduction).\
 This post will be a quick tutorial to get up and running with Spotify.
@@ -67,7 +69,11 @@ SPOTIFY_CLIENT_SECRET=
 SPOTIFY_REFRESH_TOKEN=
 ```
 
-**Note:** If you haven't worked with environment variables in Next before, [give this a read first](https://nextjs.org/docs/basic-features/environment-variables).
+<Callout>
+
+If you haven't worked with environment variables in Next before, [give this a read first](https://nextjs.org/docs/basic-features/environment-variables).
+
+</Callout>
 
 We can now request an access token using our client ID, client secret, and `refresh_token`.
 

@@ -8,6 +8,8 @@ cover: ./cover.webp
 coverAlt: "How to Send Dynamic Emails with Next.js, TypeScript, and Nodemailer"
 ---
 
+import Callout from "@/components/blog/mdx/Callout.astro"
+
 In this tutorial, I'll walk you through the steps to create a simple email-sending feature using Next.js, TypeScript, and Nodemailer. We'll be creating a form that captures user input and then sends a dynamic email to the provided address. Let's dive in!
 
 ### Setting Up the Project
@@ -37,11 +39,17 @@ GMAIL_USER="your-email@gmail.com"
 GMAIL_PASS="your-app-password"
 ```
 
-> **Note**\
-> It's recommended to use an App Password instead of your regular password for security reasons. You can generate one from your Google Account settings.
+<Callout tone="warning">
 
-> **Note**\
-> This tutorial uses Gmail for simplicity. If you later switch to a sender on your own domain, check your SPF, DKIM, DMARC and MX records with a tool like the [MailSenpai DNS checker](https://en.mailsenpai.com/email-dns-checker/) to check sender authentication and identify DNS issues.
+It's recommended to use an App Password instead of your regular password for security reasons. You can generate one from your Google Account settings.
+
+</Callout>
+
+<Callout>
+
+This tutorial uses Gmail for simplicity. If you later switch to a sender on your own domain, check your SPF, DKIM, DMARC and MX records with a tool like the [MailSenpai DNS checker](https://en.mailsenpai.com/email-dns-checker/) to check sender authentication and identify DNS issues.
+
+</Callout>
 
 ### Creating the Email Form Component
 
