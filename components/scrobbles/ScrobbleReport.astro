@@ -1,12 +1,12 @@
 ---
 import Link from "@/components/ui/Link.astro"
 import DashboardSection from "@/components/dashboard/DashboardSection.astro"
-import Change from "@/components/scrobbles/Change.astro"
 import DailyChart from "@/components/scrobbles/DailyChart.astro"
 import Decades from "@/components/scrobbles/Decades.astro"
 import Fingerprint from "@/components/scrobbles/Fingerprint.astro"
 import ListeningClock from "@/components/scrobbles/ListeningClock.astro"
 import MusicRatio from "@/components/scrobbles/MusicRatio.astro"
+import ScrobbleReceipt from "@/components/scrobbles/ScrobbleReceipt.astro"
 import TagChart from "@/components/scrobbles/TagChart.astro"
 import TopList from "@/components/scrobbles/TopList.astro"
 import { fmtDate } from "@/components/scrobbles/format"
@@ -27,43 +27,16 @@ const range = report
   : ""
 const profileLink = report?.profileUrl ?? "https://stats.fm/golecodes"
 
-const facts = report && [
-  {
-    label: "Listening time",
-    value: report.listeningMinutes ? `${Math.round(report.listeningMinutes.value / 60)}` : "—",
-    unit: "hours",
-    compare: report.listeningMinutes,
-    note: report.listeningMinutes ? `vs. ${Math.round(report.listeningMinutes.previous / 60)} hours (last week)` : "No plays yet",
-  },
-  {
-    label: "Average plays",
-    value: `${Math.round(report.scrobbles.value / 7)}`,
-    unit: "/day",
-    compare: { value: Math.round(report.scrobbles.value / 7), previous: Math.round(report.scrobbles.previous / 7) },
-    note: `vs. ${Math.round(report.scrobbles.previous / 7)} (last week)`,
-  },
-  {
-    label: "Plays in most active day",
-    value: `${report.busiestDay.plays}`,
-    unit: fmtDate(report.busiestDay.date, { day: "numeric", month: "short" }),
-    compare: { value: report.busiestDay.plays, previous: report.busiestDay.previous },
-    note: `vs. ${report.busiestDay.previous} (last week)`,
-  },
-]
 ---
 
 {report ? (
   <div class="scrobbles space-y-12" data-scrobbles>
-    <section class="space-y-4">
-      <div>
-        <p class="text-sm text-muted-foreground">{range}</p>
-        <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span class="text-4xl font-semibold tracking-tight text-heading tabular-nums">{report.scrobbles.value}</span>
-          <span class="text-lg text-heading">plays</span>
-          <Change value={report.scrobbles.value} previous={report.scrobbles.previous} />
-        </div>
-      </div>
-      <DailyChart days={report.days} />
+    <section class="grid gap-10 sm:grid-cols-[19rem_minmax(0,1fr)] sm:items-start sm:gap-8">
+      <ScrobbleReceipt report={report} range={range} />
+      <DashboardSection title="Plays per day">
+        <Fragment slot="description">This week beside the same day last week.</Fragment>
+        <DailyChart days={report.days} />
+      </DashboardSection>
     </section>
 
     <TopList noun="artist" count={report.artists} items={report.topArtists} fresh={report.newArtists} />
@@ -99,22 +72,6 @@ const facts = report && [
     <DashboardSection title="Listening clock">
       <Fragment slot="description">When in the day I listened, Nepal time.</Fragment>
       <ListeningClock hours={report.hours} />
-    </DashboardSection>
-
-    <DashboardSection title="Quick facts">
-      <div class="grid gap-4 sm:grid-cols-3">
-        {facts!.map((fact) => (
-          <div class="rounded-xl bg-subtle p-4">
-            <p class="text-xs text-muted-foreground">{fact.label}</p>
-            <p class="mt-2 text-heading">
-              <span class="text-3xl font-semibold tracking-tight tabular-nums">{fact.value}</span>
-              <span class="ml-1 text-sm">{fact.unit}</span>
-            </p>
-            {fact.compare && <div class="mt-1"><Change value={fact.compare.value} previous={fact.compare.previous} suffix="" /></div>}
-            <p class="mt-1 text-xs text-muted-foreground">{fact.note}</p>
-          </div>
-        ))}
-      </div>
     </DashboardSection>
 
     <p class="text-xs text-muted-foreground">

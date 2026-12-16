@@ -12,9 +12,9 @@ const skeleton = "animate-pulse rounded-lg bg-muted"
 >
   <ScrobbleReport server:defer>
     <div slot="fallback" class="space-y-14" aria-busy="true">
-      <div class="space-y-5">
-        <div class:list={[skeleton, "h-14 w-64"]} />
-        <div class:list={[skeleton, "h-40"]} />
+      <div class="grid gap-10 sm:grid-cols-[19rem_minmax(0,1fr)] sm:gap-8">
+        <div class:list={[skeleton, "h-[30rem]"]} />
+        <div class:list={[skeleton, "h-56"]} />
       </div>
       <div class:list={[skeleton, "h-72"]} />
       <div class:list={[skeleton, "h-72"]} />

@@ -1,0 +1,152 @@
+---
+import Change from "./Change.astro"
+import { fmtDate } from "./format"
+import { barcode } from "@/lib/barcode"
+import type { ScrobbleReport } from "@/lib/services/scrobbles"
+
+export interface Props {
+  report: ScrobbleReport
+  range: string
+}
+
+const { report, range } = Astro.props
+
+const hours = report.listeningMinutes ? Math.round(report.listeningMinutes.value / 60) : null
+const perDay = Math.round(report.scrobbles.value / 7)
+const busiest = fmtDate(report.busiestDay.date, { weekday: "short", day: "numeric", month: "short" })
+const bars = barcode(`${report.start}${report.scrobbles.value}`, 150)
+
+const counts = [
+  { label: "Artists", value: report.artists.value },
+  { label: "Albums", value: report.albums.value },
+  { label: "Tracks", value: report.tracks.value },
+  { label: "New tracks", value: `${report.newTracks.share.value}%` },
+  { label: "Listening time", value: hours === null ? "—" : `${hours} hrs` },
+  { label: "Plays a day", value: perDay },
+  { label: `Busiest, ${busiest}`, value: report.busiestDay.plays },
+]
+---
+
+<article class="receipt w-full font-mono text-xs text-heading sm:w-[19rem]" aria-label="This week's listening, as a receipt">
+  <div class="receipt__outline" aria-hidden="true"><div class="receipt__paper"></div></div>
+
+  <div class="relative px-5 pt-7 pb-8">
+    <header class="text-center">
+      <p class="text-sm font-semibold">{report.username}</p>
+      <p class="mt-0.5 text-muted-foreground">Weekly listening</p>
+      <p class="mt-0.5 text-muted-foreground tabular-nums">{range}</p>
+    </header>
+
+    <hr class="receipt__rule" />
+
+    <div class="flex justify-between text-[10px] text-muted-foreground">
+      <span>Top tracks</span>
+      <span>Plays</span>
+    </div>
+    <ol class="mt-2 space-y-2">
+      {report.topTracks.slice(0, 5).map((track) => (
+        <li>
+          <a href={track.url} target="_blank" rel="noopener noreferrer" class="group flex items-baseline gap-2">
+            <span class="min-w-0 flex-1">
+              <span class="block truncate group-hover:underline">{track.name}</span>
+              {track.artist && <span class="block truncate text-[10px] text-muted-foreground">{track.artist}</span>}
+            </span>
+            <span class="tabular-nums">{track.plays}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <hr class="receipt__rule" />
+
+    <dl class="space-y-1">
+      {counts.map(({ label, value }) => (
+        <div class="flex items-baseline gap-2">
+          <dt class="shrink-0 text-muted-foreground">{label}</dt>
+          <span class="receipt__leader" aria-hidden="true"></span>
+          <dd class="shrink-0 tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <hr class="receipt__rule receipt__rule--double" />
+
+    <div class="flex items-baseline justify-between text-sm font-semibold">
+      <span>Total plays</span>
+      <span class="tabular-nums">{report.scrobbles.value.toLocaleString("en-US")}</span>
+    </div>
+    <div class="mt-1.5 flex justify-end">
+      <Change value={report.scrobbles.value} previous={report.scrobbles.previous} />
+    </div>
+
+    <hr class="receipt__rule" />
+
+    <footer class="flex flex-col items-center gap-2 text-center">
+      <span class="receipt__barcode" aria-hidden="true"><span style={`box-shadow: ${bars}`}></span></span>
+      <p class="text-muted-foreground">Thanks for listening</p>
+    </footer>
+  </div>
+</article>
+
+<style>
+  .receipt {
+    --tooth: 6px;
+    --paper: #ffffff;
+    --edge: var(--color-border-strong);
+
+    position: relative;
+  }
+
+  :global(.dark) .receipt {
+    --paper: var(--color-muted);
+  }
+
+  .receipt__outline {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge))
+      drop-shadow(0 -1px 0 var(--edge));
+  }
+
+  .receipt__paper {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x;
+  }
+
+  .receipt__rule {
+    margin-block: 0.875rem;
+    border: 0;
+    border-top: 1px dashed var(--color-border-strong);
+  }
+
+  .receipt__rule--double {
+    height: 4px;
+    border-bottom: 1px dashed var(--color-border-strong);
+  }
+
+  .receipt__leader {
+    flex: 1;
+    min-width: 0.75rem;
+    border-bottom: 1px dotted var(--color-border-strong);
+    translate: 0 -0.2em;
+  }
+
+  .receipt__barcode {
+    position: relative;
+    display: block;
+    width: 152px;
+    height: 30px;
+  }
+
+  .receipt__barcode > span {
+    position: absolute;
+    top: 0;
+    left: 1px;
+    width: 0;
+    height: 100%;
+  }
+</style>
