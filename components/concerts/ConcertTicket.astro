@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro"
 import { Image } from "astro:assets"
+import { barcode } from "@/lib/barcode"
 
 export interface Props {
   date: string
@@ -23,16 +24,7 @@ const day = when.getDate()
 const month = when.toLocaleDateString("en-GB", { month: "short" })
 const year = when.getFullYear()
 
-const bars = (() => {
-  let seed = [...`${date}${artist}`].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7)
-  const shadows: string[] = []
-  for (let x = 0; x <= 48; ) {
-    shadows.push(`${x}px 0 0 1px currentColor`)
-    seed = (seed * 1103515245 + 12345) >>> 0
-    x += 2 + ((seed >>> 16) % 4)
-  }
-  return shadows.join(", ")
-})()
+const bars = barcode(`${date}${artist}`, 48)
 
 const place = [venue, city].filter(Boolean)
 ---
