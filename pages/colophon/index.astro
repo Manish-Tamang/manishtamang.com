@@ -10,10 +10,13 @@ import ToolItem from "@/components/uses/ToolItem.astro"
 import ColorStrip from "@/components/colophon/ColorStrip.astro"
 import { designCredits, fonts, inspirations, launchDate, palette, services, stack } from "@/data/colophon"
 import { BLANK_IMAGE } from "@/lib/defer"
+import { highlighter } from "@/lib/highlight"
 
 const daysLive = (since: string, now = new Date()) =>
   Math.floor((now.getTime() - new Date(`${since}T00:00:00Z`).getTime()) / 86_400_000)
 const live = daysLive(launchDate)
+
+const highlight = highlighter()
 
 const section = "mt-8"
 const sectionTitle = "mb-3 text-sm font-subsection text-heading"
@@ -35,9 +38,9 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       </p>
       <p>
         My journey began in 2023 when I deployed my first portfolio, which I had copied from a{" "}
-        <a href="https://www.youtube.com/watch?v=ldwlOzRvYOU" target="_blank" rel="noopener noreferrer">YouTube</a> tutorial.
+        <a class="hl-link" style={highlight()} href="https://www.youtube.com/watch?v=ldwlOzRvYOU" target="_blank" rel="noopener noreferrer">YouTube</a> tutorial.
         After passing my SEE examination, I built the second version, heavily inspired by{" "}
-        <a href="https://leerob.com/" target="_blank" rel="noopener noreferrer">Leerob's</a> portfolio. In March 2025 I
+        <a class="hl-link" style={highlight()} href="https://leerob.com/" target="_blank" rel="noopener noreferrer">Leerob's</a> portfolio. In March 2025 I
         launched the third version, and the fourth was crafted from the ground up with a strong focus on minimalism.
       </p>
       <p>
@@ -63,7 +66,7 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       {stack.map((tool) => <li><ToolItem {...tool} /></li>)}
     </ul>
     <p class="mt-3 text-sm text-muted-foreground">
-      The code is open source on <Link href="https://github.com/Manish-Tamang/manishtamang.com">GitHub</Link>.
+      The code is open source on <Link class="hl-link" style={highlight()} href="https://github.com/Manish-Tamang/manishtamang.com">GitHub</Link>.
     </p>
   </section>
 
@@ -81,7 +84,7 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
             {name}
           </div>
           <p class="mt-2 text-sm">
-            {url ? <Link href={url}>{name}</Link> : <span class="text-heading">{name}</span>}
+            {url ? <Link class="hl-link" style={highlight()} href={url}>{name}</Link> : <span class="text-heading">{name}</span>}
             <span class="block text-xs text-muted-foreground">{role}</span>
           </p>
         </li>
@@ -129,7 +132,7 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
     <h2 class={sectionTitle}>Carbon footprint</h2>
     <p class="text-sm">
       This website gets an A+ carbon rating from{" "}
-      <Link href="https://www.websitecarbon.com/website/manishtamang-com/">Website Carbon</Link>, and appears to run on
+      <Link class="hl-link" style={highlight()} href="https://www.websitecarbon.com/website/manishtamang-com/">Website Carbon</Link>, and appears to run on
       sustainable energy.
     </p>
     <a
@@ -150,7 +153,7 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
       Thanks to{" "}
       {designCredits.map(({ name, url, thanks }, i) => (
         <>
-          <Link href={url}>{name}</Link> for {thanks}
+          <Link class="hl-link" style={highlight()} href={url}>{name}</Link> for {thanks}
           {i < designCredits.length - 2 ? ", " : i === designCredits.length - 2 ? ", and " : "."}
         </>
       ))}
@@ -160,7 +163,7 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
     <ul class="mt-2 grid list-disc grid-cols-2 gap-x-6 gap-y-1 pl-5 text-sm marker:text-muted-foreground">
       {inspirations.map(({ name, url }) => (
         <li>
-          <Link href={url}>{name}</Link>
+          <Link class="hl-link" style={highlight()} href={url}>{name}</Link>
         </li>
       ))}
     </ul>

@@ -8,6 +8,7 @@ import StoryLayout from "@/layouts/StoryLayout.astro";
 import Prose from "@/components/typography/Prose.astro";
 import BlurImage from "@/components/ui/BlurImage.astro";
 import PolaroidGallery from "@/components/photos/PolaroidGallery.astro";
+import { highlighter } from "@/lib/highlight";
 import { aboutPolaroids } from "@/data/about";
 import hillRoad from "@/assets/bio/hill-road-dusk.jpg";
 import lingeyPing from "@/assets/bio/dashain-lingey-ping.jpg";
@@ -16,6 +17,8 @@ import schoolUniform from "@/assets/bio/school-uniform.jpg";
 import marigolds from "@/assets/bio/marigolds.jpg";
 import swimmingPool from "@/assets/bio/swimming-pool.jpg";
 import birthdayCake from "@/assets/bio/first-birthday-cake.jpg";
+
+const highlight = highlighter();
 
 // Closing row: three photos of different shapes, cropped to one 3:4 frame
 // with each crop (and its blurred preview) placed to keep the face in view
@@ -83,6 +86,8 @@ const closingPhotos = [
     <p>
       My web journey started in 9th grade, around 2021–2022. My new computer
       teacher at Prashanti Academy, Millan Sunuwar Rawacha sir (<a
+        class="hl-link"
+        style={highlight()}
         href="https://www.youtube.com/@millan.977">his YouTube channel</a
       >), saw some potential in me and asked, why not build a website for the
       school? I said, why not, I can do anything.
@@ -97,8 +102,12 @@ const closingPhotos = [
     <p>
       I had no idea what that meant, so I did some research, found Netlify,
       and put my first site online under my own name at <a
+        class="hl-link"
+        style={highlight()}
         href="https://manishtamang.netlify.app/">manishtamang.netlify.app</a
       >. More of that time is in <a
+        class="hl-link"
+        style={highlight()}
         href="/blog/my-personal-journey-with-prashanti-academy-a-tale-of-growth-and-gratitude"
         >my Prashanti Academy post</a
       >.

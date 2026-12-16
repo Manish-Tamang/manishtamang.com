@@ -168,3 +168,25 @@
 @utility mask-fade-top {
   mask-image: linear-gradient(to bottom, transparent, black 65%);
 }
+
+a.hl-link.hl-link {
+  --hl-band: color-mix(in oklab, var(--hl) 40%, transparent);
+
+  color: var(--color-heading);
+  text-decoration: none;
+  background-image: linear-gradient(var(--hl-band), var(--hl-band));
+  background-position: 0 90%;
+  background-repeat: no-repeat;
+  background-size: 100% 0.45em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.2s ease;
+}
+
+a.hl-link.hl-link:hover {
+  background-size: 100% 100%;
+}
+
+.dark a.hl-link.hl-link {
+  --hl-band: color-mix(in oklab, var(--hl) 32%, transparent);
+}
