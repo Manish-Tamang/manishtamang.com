@@ -257,7 +257,7 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
               </ul>
             )}
             {image && (
-              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} class="mt-8">
+              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} tape={index % 2 ? "green" : "yellow"} accent={index % 2 === 1} class="mt-8">
                 <BlurImage
                   src={aboutImage(image.file)}
                   alt={image.alt}
@@ -269,7 +269,7 @@ const bullets = "mt-3 list-disc space-y-1.5 pl-4 marker:text-muted-foreground";
               </FactPolaroid>
             )}
             {youtubeId && (
-              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} class="mt-8">
+              <FactPolaroid caption={`${title}, ${date}`} rotate={index % 2 ? 2 : -2} tape={index % 2 ? "green" : "yellow"} accent={index % 2 === 1} class="mt-8">
                 <VideoPlayer
                   youtube
                   src={youtubeId}
