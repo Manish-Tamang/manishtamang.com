@@ -1,0 +1,96 @@
+---
+/*
+ * My village home as a small low-poly model, built in code (lib/client/house).
+ * The still shows first; the model loads when the figure comes near the screen
+ * and replaces it. Without WebGL 2, the still just stays.
+ */
+import { Image } from "astro:assets"
+import still from "@/assets/bio/village-home.webp"
+---
+
+<figure>
+  <div
+    class="group relative aspect-3/2 w-full cursor-grab touch-pan-y rounded-lg select-none focus-visible:outline-2 focus-visible:outline-ring active:cursor-grabbing"
+    data-house
+    tabindex="0"
+    role="img"
+    aria-label="Low-poly 3D model of a thatched red mud house in the hills of Bhojpur, with a cream tin-roofed house, a cow shed, a corn rack and a dog asleep in the yard. Turn it with the arrow keys."
+  >
+    <Image
+      src={still}
+      alt=""
+      widths={[592, 1184]}
+      sizes="(max-width: 640px) 100vw, 592px"
+      loading="lazy"
+      draggable="false"
+      class="absolute inset-0 size-full transition-opacity duration-300 group-data-ready:opacity-0"
+    />
+    <canvas class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-data-ready:opacity-100"></canvas>
+  </div>
+  <figcaption class="mt-2 text-center text-xs text-muted-foreground">
+    My village home in Bhojpur, Nepal. Drag to look around.
+  </figcaption>
+</figure>
+
+<script>
+  const START = { turn: -0.62, tilt: 0.48 }
+
+  async function start(stage: HTMLElement) {
+    const { mountHouse } = await import("@/lib/client/house/render")
+    const house = mountHouse(stage.querySelector("canvas")!)
+    if (!house) return
+
+    let { turn, tilt } = START
+    let frame = 0
+    const redraw = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0
+        house.draw(turn, tilt)
+      })
+    }
+
+    house.draw(turn, tilt)
+    stage.dataset.ready = ""
+    new ResizeObserver(redraw).observe(stage)
+    stage.querySelector("canvas")!.addEventListener("webglcontextlost", () => delete stage.dataset.ready)
+
+    const rotate = (by: number, lift = 0) => {
+      turn += by
+      tilt = Math.min(1.1, Math.max(0.12, tilt + lift))
+      redraw()
+    }
+
+    // Touch turns sideways only, so swiping up and down still scrolls the page
+    let last = [0, 0]
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return
+      stage.setPointerCapture(event.pointerId)
+      last = [event.clientX, event.clientY]
+    })
+    stage.addEventListener("pointermove", (event) => {
+      if (!stage.hasPointerCapture(event.pointerId)) return
+      const [x, y] = last
+      last = [event.clientX, event.clientY]
+      rotate((x - event.clientX) * 0.008, event.pointerType === "mouse" ? (event.clientY - y) * 0.005 : 0)
+    })
+    stage.addEventListener("keydown", (event) => {
+      const step = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[event.key]
+      if (!step) return
+      event.preventDefault()
+      rotate(step[0], step[1])
+    })
+  }
+
+  const stage = document.querySelector<HTMLElement>("[data-house]")
+  if (stage) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        start(stage)
+      },
+      { rootMargin: "300px" },
+    )
+    observer.observe(stage)
+  }
+</script>

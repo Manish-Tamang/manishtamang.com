@@ -9,6 +9,7 @@ import Prose from "@/components/typography/Prose.astro";
 import BlurImage from "@/components/ui/BlurImage.astro";
 import PolaroidGallery from "@/components/photos/PolaroidGallery.astro";
 import NepalMap from "@/components/bio/NepalMap.astro";
+import VillageHome from "@/components/bio/VillageHome.astro";
 import { highlighter } from "@/lib/highlight";
 import { aboutPolaroids } from "@/data/about";
 import hillRoad from "@/assets/bio/hill-road-dusk.jpg";
@@ -72,6 +73,10 @@ const closingPhotos = [
       freelancing, and trying to figure out the next few years.
     </p>
   </Prose>
+
+  <div class="my-8">
+    <VillageHome />
+  </div>
 
   <div class="my-10">
     <PolaroidGallery items={aboutPolaroids} />
