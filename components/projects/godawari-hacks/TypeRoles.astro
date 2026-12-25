@@ -1,0 +1,65 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const roles = [
+  { name: "Satoshi", use: "headings", sample: "Godawari <Hacks/>", class: "satoshi" },
+  { name: "Inter", use: "body text", sample: "Join high school teams for a 24-hour hackathon in Itahari.", class: "inter" },
+  { name: "Geist Mono", use: "dates, counts and captions", sample: "26–27 Dec 2026 · 24:00:00", class: "geist-mono" },
+]
+---
+
+<Demo caption="The three fonts, set the way the site uses them.">
+  <div class="space-y-6">
+    {
+      roles.map((role) => (
+        <div>
+          <p class="text-xs text-muted-foreground">
+            {role.name} · {role.use}
+          </p>
+          <p class:list={["mt-1 text-heading", role.class]}>{role.sample}</p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  @font-face {
+    font-family: "Satoshi";
+    src: url("../../../assets/fonts/Satoshi-Variable.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../../../assets/fonts/GeistMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  .satoshi {
+    font-family: "Satoshi", var(--font-sans);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #084750;
+  }
+
+  :global(.dark) .satoshi {
+    color: #8fc3c9;
+  }
+
+  .inter {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: -0.014em;
+  }
+
+  .geist-mono {
+    font-family: "Geist Mono", var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+</style>

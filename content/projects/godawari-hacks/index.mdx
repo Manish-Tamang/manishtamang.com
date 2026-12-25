@@ -1,0 +1,119 @@
+---
+title: "Godawari Hacks"
+tagline: "Landing and registration page"
+description: "The website and registration portal for a 24-hour high school hackathon in Itahari, Nepal, and how it was designed and built."
+date: "2025-11-24T16:26:00.000Z"
+updated: "2026-12-26T00:00:00.000Z"
+projectUrl: "https://hack.godawari.edu.np"
+githubUrl: "https://github.com/Manish-Tamang/godawarihacks"
+tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Sanity", "Framer Motion", "Nodemailer", "Cloudflare Turnstile", "Vercel"]
+cover: ./cover.webp
+coverAlt: "Godawari Hacks"
+featured: 4
+summary: "A minimal landing and registration portal for a high school hackathon."
+borderless: true
+shots:
+  - src: ./shot-1.webp
+    alt: "Homepage"
+  - src: ./shot-2.webp
+    alt: "About"
+  - src: ./shot-3.webp
+    alt: "Team registration"
+  - src: ./shot-4.webp
+    alt: "Rules"
+---
+
+import Demo from "@/components/blog/demo/Demo.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import ColorStrip from "@/components/colophon/ColorStrip.astro"
+import Notch from "@/components/projects/godawari-hacks/Notch.astro"
+import PageGrid from "@/components/projects/godawari-hacks/PageGrid.astro"
+import TypeRoles from "@/components/projects/godawari-hacks/TypeRoles.astro"
+
+export const tree = `
+app/
+  page.tsx           # homepage, built from Sanity sections
+  register/          # team registration
+  archive/           # event photos
+  blog/
+  api/               # registration, contact, status emails
+  components/
+    ui/              # buttons, grid, notch, headings
+  fonts/             # Satoshi
+  studio/            # Sanity Studio
+sanity/
+  schemaTypes/       # what can be edited
+  lib/               # queries and seasons
+  migrations/        # one-time imports
+scripts/             # photo sorting for the archive
+tailwind.config.ts   # colours and type scale
+`
+
+Godawari Hacks is a 24-hour hackathon run by students of Sushma Godawari College. The site tells people what it is, signs teams up, and gives the organisers one place to run it all.
+
+## Typography
+
+Three fonts, one job each. Satoshi is for headings, Inter is for reading, and Geist Mono is for small details like dates and counts. Headings stay at medium weight, so size does the work instead of boldness.
+
+<TypeRoles />
+
+Letter spacing tightens as text grows, from 0 at 12px to -0.025em at 48px and up.
+
+## Colour
+
+One teal, taken in three shades, on white and neutral greys. Teal is kept for the title, buttons, links and the dark closing band.
+
+<Demo caption="Hover a swatch for its hex, click to copy it.">
+  <ColorStrip
+    label="Godawari Hacks colours"
+    swatches={[
+      { name: "Brand", hex: "#084750", use: "Title, buttons and links" },
+      { name: "Brand light", hex: "#0a5a63", use: "Button hover" },
+      { name: "Brand dark", hex: "#063a40", use: "Closing band" },
+      { name: "Neutral 900", hex: "#171717", use: "Headings" },
+      { name: "Neutral 600", hex: "#525252", use: "Body text" },
+      { name: "Neutral 200", hex: "#e5e5e5", use: "Grid lines" },
+      { name: "Neutral 50", hex: "#fafafa", use: "Quiet panels" },
+    ]}
+  />
+</Demo>
+
+## Layout
+
+The page is drawn on a visible grid of thin grey lines. There are almost no cards or shadows, because the lines already separate things.
+
+<PageGrid />
+
+Where the hero and the closing band meet their neighbours, a rounded notch drops from one into the other.
+
+<Notch />
+
+## Pages
+
+<Grid>
+  <Figure caption="About">
+    ![The About page, with a heading and three event photos](./shot-2.webp)
+  </Figure>
+  <Figure caption="Rules">
+    ![The Rules page, with a sidebar of links](./shot-4.webp)
+  </Figure>
+</Grid>
+
+## File structure
+
+It's a Next.js app with the Sanity Studio built in at `/studio`, so the site and its editor deploy together.
+
+<FileTree tree={tree} />
+
+## Registration
+
+1. A team fills in the form. Large photos are shrunk in the browser before upload.
+2. The server checks the captcha, then uploads the payment screenshot and documents.
+3. Only when every upload works is the team saved, so there are no half-finished entries.
+4. An organiser approves or rejects the team in the Studio, and every member gets an email.
+
+## Photo archive
+
+The [archive](https://hack.godawari.edu.np/archive) started as 294 photos. A script grouped near-duplicates and kept the sharpest of each, which left 165. Going through those by eye brought it down to 156.

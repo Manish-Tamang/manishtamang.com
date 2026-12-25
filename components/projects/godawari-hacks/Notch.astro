@@ -1,0 +1,76 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+import Tabs from "@/components/blog/demo/Tabs.astro"
+
+const curve = "M50 45C57.3095 56.6952 71.2084 63.9997 85 64V0H0C13.7915 0 26.6905 7.30481 34 19L50 45Z"
+---
+
+<Demo
+  plain
+  state="joined"
+  caption="The notch is one 85×64 curve, a plain block, and the same curve flipped."
+>
+  <Tabs
+    slot="controls"
+    label="Notch"
+    selected="joined"
+    options={[
+      { label: "Joined", value: "joined" },
+      { label: "Pieces", value: "pieces" },
+    ]}
+  />
+  <div class="stage" role="img" aria-label="A white tab dropping from the top edge into a dark teal band">
+    <svg class="left" viewBox="0 0 85 64" fill="currentColor" aria-hidden="true"><path d={curve}></path></svg>
+    <span></span>
+    <svg class="right" viewBox="0 0 85 64" fill="currentColor" aria-hidden="true"><path d={curve}></path></svg>
+  </div>
+</Demo>
+
+<style>
+  .stage {
+    display: flex;
+    justify-content: center;
+    height: 9rem;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: #063a40;
+    color: #ffffff;
+  }
+
+  .stage svg {
+    flex: none;
+    width: 85px;
+    height: 64px;
+  }
+
+  .stage span {
+    width: 34%;
+    height: 64px;
+    margin-inline: -1px;
+    background: currentColor;
+  }
+
+  .right {
+    scale: -1 1;
+  }
+
+  .left,
+  .right {
+    transition: translate 350ms var(--ease-out-soft);
+  }
+
+  :global([data-state="pieces"]) .left {
+    translate: -0.875rem 0;
+  }
+
+  :global([data-state="pieces"]) .right {
+    translate: 0.875rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .left,
+    .right {
+      transition: none;
+    }
+  }
+</style>

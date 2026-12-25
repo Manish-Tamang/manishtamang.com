@@ -1,0 +1,138 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+import Tabs from "@/components/blog/demo/Tabs.astro"
+---
+
+<Demo
+  state="page"
+  caption="Every section is a full-width band with a 1080px column inside. Two vertical lines frame the column, and neighbouring bands share one horizontal line."
+>
+  <Tabs
+    slot="controls"
+    label="Layout view"
+    selected="page"
+    options={[
+      { label: "Page", value: "page" },
+      { label: "Grid only", value: "grid" },
+    ]}
+  />
+  <div class="page" role="img" aria-label="A small sketch of the homepage: three bands, framed by one centred column">
+    <div class="band">
+      <div class="column hero">
+        <i style="width: 46%; height: 0.875rem"></i>
+        <i style="width: 62%"></i>
+        <i class="button"></i>
+      </div>
+    </div>
+    <div class="band">
+      <div class="column stats">
+        {[1, 2, 3, 4].map(() => <span><i style="width: 50%; height: 0.75rem" /><i style="width: 70%" /></span>)}
+      </div>
+    </div>
+    <div class="band">
+      <div class="column split">
+        <span><i style="width: 80%; height: 0.75rem"></i></span>
+        <span><i style="width: 90%"></i><i style="width: 75%"></i><i style="width: 82%"></i></span>
+      </div>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .page {
+    --line: var(--color-border);
+    margin: -1rem;
+  }
+
+  .band {
+    padding-inline: 11%;
+  }
+
+  .band + .band {
+    border-top: 1px solid var(--line);
+  }
+
+  .column {
+    border-inline: 1px solid var(--line);
+    padding: 1.75rem 1.25rem;
+  }
+
+  .band,
+  .column,
+  .stats span {
+    transition: border-color 250ms;
+  }
+
+  .hero {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    padding-block: 2.5rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+  }
+
+  .stats span {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .stats span + span {
+    border-left: 1px solid var(--line);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .split span {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  i {
+    display: block;
+    height: 0.4375rem;
+    border-radius: 2px;
+    background: var(--color-border-strong);
+    opacity: 0.6;
+    transition: opacity 250ms;
+  }
+
+  .button {
+    width: 4.5rem;
+    height: 1.25rem;
+    margin-top: 0.375rem;
+    border-radius: 4px;
+    background: #084750;
+    opacity: 1;
+  }
+
+  :global([data-state="grid"]) .page {
+    --line: #2b8a96;
+  }
+
+  :global([data-state="grid"]) i {
+    opacity: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .page {
+      margin: -1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page * {
+      transition: none;
+    }
+  }
+</style>

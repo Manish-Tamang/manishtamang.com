@@ -2,6 +2,7 @@
 import BlurImage from "@/components/ui/BlurImage.astro"
 import { getCollection, render, type CollectionEntry } from "astro:content"
 import PageLayout from "@/layouts/PageLayout.astro"
+import MdxImage from "@/components/blog/MdxImage.astro"
 import Badge from "@/components/ui/Badge.astro"
 import Link from "@/components/ui/Link.astro"
 import Prose from "@/components/typography/Prose.astro"
@@ -58,7 +59,7 @@ const { Content } = await render(project)
   />
 
   <Prose class:list={["max-w-none", data.borderless && "prose-borderless"]}>
-    <Content />
+    <Content components={{ img: MdxImage }} />
   </Prose>
 
   {data.tech.length > 0 && (

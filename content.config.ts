@@ -35,10 +35,10 @@ const blog = defineCollection({
     }),
 })
 
-// Projects live in content/projects/<slug>/index.md, next to their images
+// Projects live in content/projects/<slug>/index.md (or .mdx, to use components), next to their images
 const projects = defineCollection({
   loader: glob({
-    pattern: "*/index.md",
+    pattern: "*/index.{md,mdx}",
     base: "./content/projects",
     generateId: ({ entry }) => entry.split("/")[0],
   }),
