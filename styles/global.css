@@ -51,6 +51,61 @@
   }
 }
 
+.modal,
+.modal::backdrop {
+  opacity: 0;
+  transition:
+    opacity 110ms ease-in,
+    scale 110ms ease-in,
+    display 110ms allow-discrete,
+    overlay 110ms allow-discrete;
+}
+
+.modal[open],
+.modal[open]::backdrop {
+  opacity: 1;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-soft);
+}
+
+.modal-pop {
+  scale: 0.97;
+}
+
+.modal-pop[open] {
+  scale: 1;
+}
+
+.pop-menu {
+  transform-origin: top right;
+  transition:
+    opacity 200ms var(--ease-out-soft),
+    scale 200ms var(--ease-out-soft),
+    display 200ms allow-discrete;
+}
+
+.pop-menu[hidden] {
+  opacity: 0;
+  scale: 0.97;
+  transition-duration: 90ms;
+}
+
+@starting-style {
+  .modal[open],
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+
+  .modal-pop[open] {
+    scale: 0.94;
+  }
+
+  .pop-menu:not([hidden]) {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
