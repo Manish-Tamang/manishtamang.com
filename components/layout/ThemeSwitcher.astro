@@ -143,6 +143,8 @@
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   const media = matchMedia("(prefers-color-scheme: dark)")
   const toggle = document.querySelector<HTMLInputElement>("[data-theme-toggle]")
 
@@ -165,6 +167,7 @@
       localStorage.setItem("theme", toggle.checked ? "dark" : "light")
     } catch {}
     apply(toggle.checked)
+    play(toggle.checked ? "off" : "on")
     window.umami?.track("theme-toggle", { to: toggle.checked ? "dark" : "light" })
   })
 

@@ -91,6 +91,8 @@ const hint = "block text-xs text-muted-foreground"
 </div>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   for (const root of document.querySelectorAll<HTMLElement>("[data-page-actions]")) {
     const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!
     const menu = root.querySelector<HTMLElement>("[data-menu]")!
@@ -127,6 +129,7 @@ const hint = "block text-xs text-muted-foreground"
           await navigator.clipboard.writeText(await markdown)
         }
         showResult("Copied", true)
+        play("success")
       } catch {
         showResult("Couldn't copy", false)
       }
@@ -134,7 +137,10 @@ const hint = "block text-xs text-muted-foreground"
 
     root.addEventListener("click", (event) => {
       const target = event.target as Element
-      if (target.closest("[data-toggle]")) return setOpen(menu.hidden)
+      if (target.closest("[data-toggle]")) {
+        play(menu.hidden ? "open" : "close")
+        return setOpen(menu.hidden)
+      }
       if (target.closest("[data-copy]")) {
         setOpen(false)
         copy()

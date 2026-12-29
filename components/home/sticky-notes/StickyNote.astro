@@ -41,6 +41,8 @@ const { id, rotation = 0, background, label, class: className } = Astro.props
 </script>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   for (const note of document.querySelectorAll<HTMLElement>("[data-sticky-note]")) {
     const key = `sticky-note-${note.dataset.stickyNote}`
     let offset = { x: 0, y: 0 }
@@ -71,6 +73,7 @@ const { id, rotation = 0, background, label, class: className } = Astro.props
       event.preventDefault()
       note.setPointerCapture(event.pointerId)
       start = { x: event.clientX - offset.x, y: event.clientY - offset.y }
+      play("lift")
     })
     note.addEventListener("pointermove", (event) => {
       if (!start) return
@@ -78,6 +81,7 @@ const { id, rotation = 0, background, label, class: className } = Astro.props
       place()
     })
     note.addEventListener("pointerup", () => {
+      if (start) play("drop")
       start = null
       try {
         localStorage.setItem(key, JSON.stringify(offset))

@@ -2,6 +2,7 @@
 import { site } from "@/lib/site"
 import Container from "./Container.astro"
 import ThemeSwitcher from "./ThemeSwitcher.astro"
+import SoundToggle from "./SoundToggle.astro"
 import Webring from "./Webring.astro"
 import Separator from "@/components/ui/Separator.astro"
 import { BLANK_IMAGE } from "@/lib/defer"
@@ -58,7 +59,10 @@ const badgeRows = [
       </div>
       <div class="ml-auto flex flex-col items-end justify-end gap-4 self-stretch">
         <p data-weather hidden class="mb-auto flex items-center gap-1 text-xs text-foreground tabular-nums"><span data-weather-icon aria-hidden="true"></span><span data-weather-text></span></p>
-        <ThemeSwitcher />
+        <div class="flex items-center gap-3">
+          <SoundToggle />
+          <ThemeSwitcher />
+        </div>
       </div>
     </div>
 

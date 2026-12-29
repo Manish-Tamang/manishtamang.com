@@ -13,6 +13,7 @@
  * player (neutral skin), with the tile's full image as its poster. Video.js
  * is only downloaded the first time a clip opens.
  */
+import { play } from "@/lib/client/sound"
 import { loadVideoJs } from "@/lib/client/video-player"
 
 type Slide = {
@@ -112,6 +113,7 @@ if (dialog) {
   }
 
   const show = (i: number) => {
+    play(dialog.open ? "tap" : "open")
     index = (i + slides.length) % slides.length
     const slide = slides[index]
 
@@ -221,6 +223,7 @@ if (dialog) {
   }
 
   dialog.addEventListener("close", () => {
+    play("close")
     stopVideo()
     document.documentElement.style.overflow = ""
     opener?.focus({ preventScroll: true })

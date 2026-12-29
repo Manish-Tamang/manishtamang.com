@@ -3,6 +3,8 @@
  * counts and the visitor's pick, then sets, switches or clears it. The click shows
  * straight away and is undone if the server refuses it (limits or an outage).
  */
+import { play } from "@/lib/client/sound"
+
 type Counts = Record<string, number>
 type State = { counts: Counts; mine: string | null }
 
@@ -102,6 +104,7 @@ if (root) {
       state = { counts, mine: next }
       render()
       if (next) confetti(button)
+      play(next ? "pop" : "off")
 
       busy = true
       try {

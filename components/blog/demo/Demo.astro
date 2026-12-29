@@ -33,6 +33,8 @@ const style = Object.entries(vars)
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   for (const demo of document.querySelectorAll<HTMLElement>("[data-type-demo]")) {
     const sync = (name: string, value: string) => {
       demo.style.setProperty(name, value)
@@ -54,6 +56,7 @@ const style = Object.entries(vars)
 
     demo.addEventListener("input", (event) => {
       const input = event.target as HTMLInputElement
+      if (input.type === "radio") play("tap")
       if (input.type === "radio" && input.dataset.state) {
         demo.dataset.state = input.dataset.state
       } else if (input.type === "radio" && input.dataset.var) {
