@@ -1,0 +1,13 @@
+<ul data-reorder="design-system" class="w-full max-w-sm divide-y divide-border">
+  {["Learn Rust", "Ship the photo page", "Sleep early"].map((task) => (
+    <li data-reorder-item={task} class="flex h-11 items-center justify-between text-sm">
+      {task}
+      <button type="button" data-reorder-handle aria-label={`Reorder ${task}. Use the up and down arrow keys`} class="cursor-grab touch-none px-1 text-muted-foreground">⠿</button>
+    </li>
+  ))}
+</ul>
+<p data-reorder-status role="status" class="sr-only"></p>
+
+<script>
+  import "@/lib/client/reorder"
+</script>

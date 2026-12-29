@@ -1,0 +1,25 @@
+---
+import type { Prop } from "@/data/design-system"
+
+interface Props {
+  props: Prop[]
+}
+
+const { props } = Astro.props
+---
+
+<section>
+  <h2 id="props" class="scroll-mt-20 text-lg font-subsection text-heading">Props</h2>
+  <dl class="mt-5 space-y-5">
+    {props.map((prop) => (
+      <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <dt class="font-mono text-sm break-words text-heading">{prop.name}</dt>
+        <dd>
+          <p class="text-sm text-foreground">{prop.text}</p>
+          <p class="mt-1 font-mono text-xs break-words text-muted-foreground">{prop.type}</p>
+          {prop.default && <p class="mt-0.5 text-xs text-muted-foreground">Default: <span class="font-mono">{prop.default}</span></p>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

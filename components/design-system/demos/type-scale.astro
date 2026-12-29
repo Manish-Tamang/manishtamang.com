@@ -1,0 +1,21 @@
+---
+const scale = [
+  ["4xl", "text-4xl"],
+  ["3xl", "text-3xl"],
+  ["2xl", "text-2xl"],
+  ["xl", "text-xl"],
+  ["lg", "text-lg"],
+  ["base", "text-base"],
+  ["sm", "text-sm"],
+  ["xs", "text-xs"],
+]
+---
+
+<div class="w-full space-y-4 overflow-hidden">
+  {scale.map(([name, size]) => (
+    <div class="flex items-baseline gap-4">
+      <span class="w-10 shrink-0 font-mono text-xs text-muted-foreground">{name}</span>
+      <span class:list={[size, "truncate text-heading"]}>Namaste, world</span>
+    </div>
+  ))}
+</div>

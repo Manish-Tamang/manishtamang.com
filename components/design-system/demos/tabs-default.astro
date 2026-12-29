@@ -1,0 +1,21 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+import Tabs from "@/components/blog/demo/Tabs.astro"
+---
+
+<div class="w-full">
+  <Demo vars={{ "--weight": "400" }}>
+    <Tabs
+      slot="controls"
+      label="Weight"
+      var="--weight"
+      selected="400"
+      options={[
+        { label: "Regular", value: "400" },
+        { label: "Medium", value: "560" },
+        { label: "Bold", value: "700" },
+      ]}
+    />
+    <p class="text-xl" style="font-weight: var(--weight)">Namaste from Kathmandu</p>
+  </Demo>
+</div>

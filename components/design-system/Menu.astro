@@ -1,0 +1,63 @@
+---
+import { groups } from "@/data/design-system"
+
+interface Props {
+  current?: string
+}
+
+const { current } = Astro.props
+const link =
+  "block rounded-[0.625rem] px-3 py-1 text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-heading aria-[current=page]:bg-foreground/5 aria-[current=page]:font-medium aria-[current=page]:text-heading"
+---
+
+<div data-ds-menu>
+  <input
+    type="search"
+    placeholder="Search…"
+    aria-label="Search components"
+    data-ds-search
+    class="mb-6 h-9 w-full rounded-[0.625rem] bg-foreground/5 px-3 text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+  />
+  <nav aria-label="Design system" class="space-y-6">
+    <a href="/design-system" aria-current={current ? undefined : "page"} class={link} data-ds-link>Introduction</a>
+    {groups.map(({ label, entries }) => (
+      <div data-ds-group>
+        <p class="mb-1.5 px-3 text-sm font-medium text-heading">{label}</p>
+        <ul class="space-y-0.5">
+          {entries.map(({ slug, name }) => (
+            <li>
+              <a href={`/design-system/${slug}`} aria-current={slug === current ? "page" : undefined} class={link} data-ds-link>{name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  <p data-ds-empty hidden class="px-3 text-sm text-muted-foreground">Nothing found.</p>
+</div>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLElement>("[data-ds-menu]")) {
+    const search = menu.querySelector<HTMLInputElement>("[data-ds-search]")!
+    const links = [...menu.querySelectorAll<HTMLElement>("[data-ds-link]")]
+    const groups = [...menu.querySelectorAll<HTMLElement>("[data-ds-group]")]
+    const empty = menu.querySelector<HTMLElement>("[data-ds-empty]")!
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase()
+      for (const link of links) (link.closest("li") ?? link).hidden = !link.textContent!.toLowerCase().includes(query)
+      for (const group of groups) group.hidden = !group.querySelector("li:not([hidden])")
+      empty.hidden = links.some((link) => !(link.closest("li") ?? link).hidden)
+    })
+    search.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") links.find((link) => !(link.closest("li") ?? link).hidden)?.click()
+    })
+
+    const rail = menu.closest<HTMLElement>("[data-ds-rail]")
+    const current = menu.querySelector<HTMLElement>('[aria-current="page"]')
+    if (rail && current) {
+      const offset = current.getBoundingClientRect().top - rail.getBoundingClientRect().top
+      if (offset > rail.clientHeight - 80) rail.scrollTop = offset - rail.clientHeight / 2
+    }
+  }
+</script>

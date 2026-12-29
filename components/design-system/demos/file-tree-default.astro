@@ -1,0 +1,16 @@
+---
+import Prose from "@/components/typography/Prose.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+
+const tree = `
+src/
+  pages/      # routes
+  styles/
+    tokens.css
+package.json
+`
+---
+
+<Prose class="prose-borderless w-full max-w-none">
+  <FileTree tree={tree} />
+</Prose>

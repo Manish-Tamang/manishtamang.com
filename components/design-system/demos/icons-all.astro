@@ -1,0 +1,16 @@
+---
+const files = import.meta.glob<{ default: any }>("/components/icons/*.astro", { eager: true })
+const icons = Object.entries(files).map(([path, file]) => ({
+  name: path.split("/").pop()!.replace(".astro", ""),
+  Icon: file.default,
+}))
+---
+
+<ul class="grid w-full grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+  {icons.map(({ name, Icon }) => (
+    <li class="flex min-w-0 items-center gap-3 text-sm">
+      <Icon class="size-5 shrink-0 text-heading" />
+      <span class="truncate text-muted-foreground">{name}</span>
+    </li>
+  ))}
+</ul>

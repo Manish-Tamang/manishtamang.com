@@ -1,0 +1,12 @@
+---
+import Button from "@/components/ui/Button.astro"
+import Copy from "@/components/icons/Copy.astro"
+import Send from "@/components/icons/Send.astro"
+import Trash2 from "@/components/icons/Trash2.astro"
+---
+
+<div data-tips class="flex gap-2">
+  <Button variant="outline" size="icon" title="Copy link" aria-label="Copy link"><Copy class="size-4" /></Button>
+  <Button variant="outline" size="icon" title="Share with a friend" aria-label="Share with a friend"><Send class="size-4" /></Button>
+  <Button variant="outline" size="icon" title="Delete" aria-label="Delete"><Trash2 class="size-4" /></Button>
+</div>

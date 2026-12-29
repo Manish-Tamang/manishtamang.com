@@ -1,0 +1,26 @@
+---
+import Button from "@/components/ui/Button.astro"
+---
+
+<div class="w-full space-y-4" data-motion-demo>
+  {["var(--ease-out-soft)", "cubic-bezier(0.34, 1.56, 0.64, 1)", "linear"].map((ease) => (
+    <div>
+      <p class="mb-2 font-mono text-xs text-foreground">{ease}</p>
+      <div class="rounded-full bg-muted p-1"><div class="size-6 rounded-full bg-accent" data-motion-dot style={`transition: translate 700ms ${ease}`}></div></div>
+    </div>
+  ))}
+  <Button variant="secondary" size="sm" data-motion-play>Play</Button>
+</div>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-motion-demo]")) {
+    let far = false
+    demo.querySelector("[data-motion-play]")?.addEventListener("click", () => {
+      far = !far
+      for (const dot of demo.querySelectorAll<HTMLElement>("[data-motion-dot]")) {
+        const room = dot.parentElement!.clientWidth - dot.offsetWidth - 8
+        dot.style.translate = far ? `${room}px 0` : "0 0"
+      }
+    })
+  }
+</script>

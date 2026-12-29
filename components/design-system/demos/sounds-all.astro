@@ -1,0 +1,17 @@
+---
+import Button from "@/components/ui/Button.astro"
+---
+
+<div class="flex flex-wrap gap-2">
+  {["tick", "tap", "on", "off", "open", "close", "success", "pop", "lift", "drop", "whoosh"].map((name) => (
+    <Button variant="outline" size="sm" data-play-sound={name}>{name}</Button>
+  ))}
+</div>
+
+<script>
+  import { play, type Sound } from "@/lib/client/sound"
+
+  for (const button of document.querySelectorAll<HTMLElement>("[data-play-sound]")) {
+    button.addEventListener("click", () => play(button.dataset.playSound as Sound))
+  }
+</script>
