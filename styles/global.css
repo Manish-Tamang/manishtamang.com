@@ -313,3 +313,30 @@ a.hl-link.hl-link:hover {
 .dark a.hl-link.hl-link {
   --hl-band: color-mix(in oklab, var(--hl) 32%, transparent);
 }
+
+[data-reorder][data-sorting] {
+  user-select: none;
+}
+
+[data-reorder][data-sorting] > [data-reorder-item] {
+  transition: translate 220ms var(--ease-out-soft);
+}
+
+[data-reorder] > [data-reorder-item][data-dragging],
+[data-reorder] > [data-reorder-item][data-landing] {
+  position: relative;
+  z-index: 10;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+[data-reorder] > [data-reorder-item][data-dragging] {
+  transition: none;
+  rotate: 0.8deg;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 8px 20px rgb(0 0 0 / 0.12);
+}
