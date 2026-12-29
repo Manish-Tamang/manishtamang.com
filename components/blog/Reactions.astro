@@ -54,7 +54,7 @@ const meta: Record<Reaction, { label: string; tone: string; duotone: [string, st
 }
 ---
 
-<div data-reactions={slug} class="mt-12 flex flex-wrap items-center gap-2" role="group" aria-label="Reactions">
+<div data-reactions={slug} data-tips class="mt-12 flex flex-wrap items-center gap-2" role="group" aria-label="Reactions">
   {reactions.map((reaction) => (
     <button
       type="button"

@@ -15,10 +15,9 @@ const tools = [
 ---
 
 <div class="mt-6 flex justify-center">
-  <ul class="dock" aria-label="My primary tools">
+  <ul class="dock" data-tips="22" aria-label="My primary tools">
     {tools.map(({ name, Icon }, i) => (
-      <li class="dock-item" data-sound-note={i}>
-        <span class="dock-label">{name}</span>
+      <li class="dock-item" data-sound-note={i} data-tip={name}>
         <span class="dock-tile">
           <Icon class="size-full" aria-label={name} role="img" />
         </span>
@@ -76,34 +75,9 @@ const tools = [
     transform: translate(3px, -2px) scale(1.1);
   }
 
-  .dock-label {
-    position: absolute;
-    bottom: calc(100% + 22px);
-    left: 50%;
-    transform: translate(-50%, 4px);
-    white-space: nowrap;
-    border-radius: var(--radius-md);
-    background: rgb(0 0 0 / 0.85);
-    padding: 3px 7px;
-    font-size: 11px;
-    line-height: 1.2;
-    color: #fff;
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      opacity 0.2s ease,
-      transform 0.3s var(--ease);
-  }
-
-  .dock-item:hover .dock-label {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .dock-item,
-    .dock-tile,
-    .dock-label {
+    .dock-tile {
       transition: opacity 0.2s ease;
     }
   }
