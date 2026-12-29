@@ -15,7 +15,7 @@ const rows = [
   vars={{ "--size": "13px" }}
   caption="Small text, the way it often lands on a phone. Shrink it further: sturdy sans-serifs stay readable long after scripts and hairline weights fall apart."
 >
-  <Slider slot="controls" label="Text size" var="--size" min={9} max={18} step={1} value={13} unit="px" suffix="px" digits={0} />
+  <Slider slot="controls" label="Text size" var="--size" min={9} max={18} step={1} stops={[9, 11, 13, 15, 18]} value={13} unit="px" suffix="px" digits={0} />
   <div class="space-y-3">
     {
       rows.map((row) => (

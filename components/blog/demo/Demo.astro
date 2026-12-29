@@ -33,6 +33,7 @@ const style = Object.entries(vars)
 </style>
 
 <script>
+  import { setFill } from "@/lib/client/range"
   import { play } from "@/lib/client/sound"
 
   for (const demo of document.querySelectorAll<HTMLElement>("[data-type-demo]")) {
@@ -43,6 +44,7 @@ const style = Object.entries(vars)
       }
       for (const range of demo.querySelectorAll<HTMLInputElement>(`input[type="range"][data-var="${name}"]`)) {
         range.value = String(parseFloat(value))
+        setFill(range)
       }
       for (const output of demo.querySelectorAll<HTMLOutputElement>(`output[data-var="${name}"]`)) {
         if (output.dataset.raw !== undefined) {
