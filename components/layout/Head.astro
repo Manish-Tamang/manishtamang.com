@@ -50,6 +50,13 @@ const ogImage = new URL(image, site.url).href
 <Font cssVariable="--font-inter" preload={[{ style: "normal", subset: "latin" }]} />
 <Font cssVariable="--font-myfont" preload />
 <ThemeScript />
+<script is:inline>
+  addEventListener("pagereveal", (event) => {
+    const { activation, currentEntry } = window.navigation ?? {}
+    if (!event.viewTransition?.types || activation?.navigationType !== "traverse") return
+    if (activation.from && currentEntry.index < activation.from.index) event.viewTransition.types.add("back")
+  })
+</script>
 
 <!-- Umami: self-hosted (feeds /dashboard) and Umami Cloud, same as the old site -->
 <link rel="preconnect" href="https://analytics.manishtamang.com" />

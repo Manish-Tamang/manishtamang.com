@@ -12,8 +12,42 @@
     navigation: auto;
   }
 
+  ::view-transition {
+    background: var(--color-background);
+  }
+
   ::view-transition-group(root) {
-    animation-duration: 180ms;
+    animation-duration: 260ms;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 140ms ease-in both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 260ms var(--ease-out-soft) both;
+    mix-blend-mode: normal;
+  }
+
+  html:active-view-transition-type(back) {
+    --page-shift: -1;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(calc(-28px * var(--page-shift, 1)));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(calc(28px * var(--page-shift, 1)));
   }
 }
 
