@@ -1,0 +1,28 @@
+---
+import { smallAvatar } from "@/lib/guestbook/avatar"
+
+interface Props {
+  name: string
+  image: string | null
+  class?: string
+}
+
+const { name, image, class: className } = Astro.props
+---
+
+<span class:list={["relative flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-xs font-subsection text-heading", className]}>
+  <span aria-hidden="true">{name.charAt(0)}</span>
+  {image && (
+    <img
+      src={smallAvatar(image)}
+      alt=""
+      width="32"
+      height="32"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      data-avatar
+      class="absolute inset-0 size-full object-cover"
+    />
+  )}
+</span>
