@@ -143,8 +143,10 @@
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   const media = matchMedia("(prefers-color-scheme: dark)")
-  const toggle = document.querySelector<HTMLInputElement>("[data-theme-toggle]")
+  const toggles = document.querySelectorAll<HTMLInputElement>("[data-theme-toggle]")
 
   function stored() {
     try {
@@ -157,16 +159,19 @@
 
   function apply(dark: boolean) {
     document.documentElement.classList.toggle("dark", dark)
-    if (toggle) toggle.checked = dark
+    for (const toggle of toggles) toggle.checked = dark
   }
 
-  toggle?.addEventListener("change", () => {
-    try {
-      localStorage.setItem("theme", toggle.checked ? "dark" : "light")
-    } catch {}
-    apply(toggle.checked)
-    window.umami?.track("theme-toggle", { to: toggle.checked ? "dark" : "light" })
-  })
+  for (const toggle of toggles) {
+    toggle.addEventListener("change", () => {
+      try {
+        localStorage.setItem("theme", toggle.checked ? "dark" : "light")
+      } catch {}
+      apply(toggle.checked)
+      play(toggle.checked ? "off" : "on")
+      window.umami?.track("theme-toggle", { to: toggle.checked ? "dark" : "light" })
+    })
+  }
 
   // Follow the OS until a choice has been made
   media.addEventListener("change", () => {

@@ -55,14 +55,15 @@ import stick from "@/assets/about/firfirey-stick.png";
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound";
+
   for (const button of document.querySelectorAll<HTMLElement>(
     "[data-firfirey]",
   )) {
     button.addEventListener("click", () => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.getAttribute("aria-pressed") !== "true"),
-      );
+      const spinning = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(spinning));
+      play(spinning ? "whoosh" : "off");
     });
   }
 </script>

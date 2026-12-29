@@ -1,0 +1,11 @@
+---
+import Prose from "@/components/typography/Prose.astro"
+import Callout from "@/components/blog/mdx/Callout.astro"
+---
+
+<Prose class="prose-borderless w-full max-w-none">
+  <Callout><p><strong>Note.</strong> Side information that can be skipped.</p></Callout>
+  <Callout tone="tip" title="Tip"><p>Green, with a lightbulb.</p></Callout>
+  <Callout tone="warning"><p><strong>Warning.</strong> Something to double-check.</p></Callout>
+  <Callout tone="danger"><p><strong>Danger.</strong> Something that loses data.</p></Callout>
+</Prose>

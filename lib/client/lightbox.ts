@@ -13,6 +13,8 @@
  * player (neutral skin), with the tile's full image as its poster. Video.js
  * is only downloaded the first time a clip opens.
  */
+import { bendZoom } from "@/lib/client/bend-zoom"
+import { play } from "@/lib/client/sound"
 import { loadVideoJs } from "@/lib/client/video-player"
 
 type Slide = {
@@ -25,6 +27,7 @@ type Slide = {
   date: string
   thumb: string
   video: string
+  source: HTMLImageElement | null
 }
 
 const ZOOMABLE = ".prose img, img[data-zoom]"
@@ -46,6 +49,7 @@ const fromTile = (tile: HTMLElement): Slide => {
     date: dataset.date ?? "",
     thumb: tile.querySelector("img")?.currentSrc || dataset.src || "",
     video: dataset.video ?? "",
+    source: tile.querySelector("img"),
   }
 }
 
@@ -60,6 +64,7 @@ const fromImage = (image: HTMLImageElement): Slide => ({
   date: "",
   thumb: image.currentSrc || image.src,
   video: "",
+  source: image,
 })
 
 
@@ -77,9 +82,43 @@ if (dialog) {
   let thumbs: HTMLButtonElement[] = []
   let index = 0
   let opener: HTMLElement | null = null
+  let stopFlight: (() => void) | null = null
+
+  const release = () => {
+    img.style.width = ""
+    img.style.height = ""
+  }
+
+  const holdSize = ({ width, height, srcset }: Slide) => {
+    if (!width || !height || (img.complete && img.naturalWidth)) return
+    const small = innerWidth <= 640
+    const box = stage.getBoundingClientRect()
+    const ratio = width / height
+    const maxWidth = Math.min(box.width * (small ? 1 : 0.88), innerWidth * 0.92, srcset ? 920 : Math.min(920, width))
+    const maxHeight = small ? innerHeight * 0.6 : slides.length < 2 ? Math.min(innerHeight * 0.84, innerHeight - 120) : box.height
+    const fitted = Math.min(maxWidth, maxHeight * ratio)
+    img.style.width = `${fitted}px`
+    img.style.height = `${fitted / ratio}px`
+  }
+
+  const cornerOf = (element: Element) => parseFloat(getComputedStyle(element).borderTopLeftRadius) || 4
+
+  const land = () => {
+    stopFlight?.()
+    stopFlight = null
+  }
 
   img.style.backgroundSize = "cover"
-  img.addEventListener("load", () => (img.style.backgroundImage = ""))
+  img.addEventListener("load", async () => {
+    release()
+    const loaded = img.currentSrc
+    await img.decode().catch(() => {})
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (img.complete && img.currentSrc === loaded) img.style.backgroundImage = ""
+      }),
+    )
+  })
 
   // Stop playback and drop the stream, so a clip doesn't keep playing or downloading
   const stopVideo = () => {
@@ -112,6 +151,9 @@ if (dialog) {
   }
 
   const show = (i: number) => {
+    play(dialog.open ? "tap" : "open")
+    land()
+    release()
     index = (i + slides.length) % slides.length
     const slide = slides[index]
 
@@ -185,8 +227,22 @@ if (dialog) {
     dialog.toggleAttribute("data-single", slides.length < 2)
     img.toggleAttribute("data-pageable", slides.length > 1)
     show(start)
+    const slide = slides[index]
+    const origin = slide.source?.getBoundingClientRect()
+    if (innerWidth > document.documentElement.clientWidth) document.documentElement.style.scrollbarGutter = "stable"
     document.documentElement.style.overflow = "hidden"
     dialog.showModal()
+    if (slide.video || !slide.source || !origin) return
+    holdSize(slide)
+    stopFlight = bendZoom({
+      texture: slide.source,
+      from: origin,
+      to: () => img.getBoundingClientRect(),
+      radius: [cornerOf(slide.source), cornerOf(img)],
+      hide: [slide.source, img],
+      reveal: img,
+      duration: 460,
+    })
   }
 
   const openFrom = (target: Element) => {
@@ -221,8 +277,26 @@ if (dialog) {
   }
 
   dialog.addEventListener("close", () => {
+    play("close")
+    land()
     stopVideo()
+    const slide = slides[index]
+    const shown = img.getBoundingClientRect()
     document.documentElement.style.overflow = ""
+    document.documentElement.style.scrollbarGutter = ""
+    const { source } = slide
+    if (source && !slide.video) {
+      stopFlight = bendZoom({
+        texture: img.complete && img.naturalWidth ? img : source,
+        from: shown,
+        to: () => source.getBoundingClientRect(),
+        radius: [cornerOf(img), cornerOf(source)],
+        hide: [source, img],
+        reveal: source,
+        duration: 420,
+        returning: true,
+      })
+    }
     opener?.focus({ preventScroll: true })
     opener = null
   })

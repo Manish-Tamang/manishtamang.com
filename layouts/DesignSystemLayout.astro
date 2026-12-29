@@ -1,0 +1,50 @@
+---
+import BaseLayout from "./BaseLayout.astro"
+import ArrowLeft from "@/components/icons/ArrowLeft.astro"
+import Heading from "@/components/typography/Heading.astro"
+import Text from "@/components/typography/Text.astro"
+import Menu from "@/components/design-system/Menu.astro"
+
+interface Props {
+  heading: string
+  intro: string
+  current?: string
+}
+
+const { heading, intro, current } = Astro.props
+const back = "inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-heading"
+---
+
+<BaseLayout bare noindex title={current ? `${heading} - Design system` : heading} description={intro}>
+  <div class="ds-page mx-auto w-full px-5 md:grid md:grid-cols-[13rem_minmax(0,38rem)] md:justify-center md:gap-10 lg:gap-18">
+    <aside data-ds-rail class="sticky top-0 hidden h-dvh overflow-y-auto py-16 [scrollbar-width:none] [view-transition-name:design-menu] md:block">
+      <a href="/" class:list={[back, "mb-6 px-3"]}><ArrowLeft class="size-3.5" />Back to site</a>
+      <Menu current={current} />
+    </aside>
+
+    <div class="min-w-0 pt-10 pb-8 md:pt-16">
+      <div class="mb-10 md:hidden">
+        <a href="/" class={back}><ArrowLeft class="size-3.5" />Back to site</a>
+        <details class="mt-6 rounded-[1rem] bg-subtle">
+          <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-heading">Menu: {heading}</summary>
+          <div class="max-h-[60dvh] overflow-y-auto px-3 pb-4">
+            <Menu current={current} />
+          </div>
+        </details>
+      </div>
+
+      <header class="mb-12">
+        <Heading level={1} size="title">{heading}</Heading>
+        <Text class="mt-3">{intro}</Text>
+        <slot name="meta" />
+      </header>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body:has(.ds-page) footer hr {
+    border-color: transparent;
+  }
+</style>

@@ -68,6 +68,8 @@ const { inline = false } = Astro.props
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   const icons = document.querySelector<HTMLTemplateElement>("#code-copy")
   const timers = new WeakMap<HTMLElement, number>()
 
@@ -84,6 +86,7 @@ const { inline = false } = Astro.props
     try {
       await navigator.clipboard.writeText(text)
       flash(element)
+      play("success")
     } catch {}
   }
 

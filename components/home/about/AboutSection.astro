@@ -43,7 +43,7 @@ const cardLink = "mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium 
     <div class="contents md:flex md:flex-col">
       <!-- The sticky note lives inside the card at the old -9° tilt, layered over the
            "About me" pill. Smaller on phones, where the card is half as wide. -->
-      <BentoCard tone="blue" class="order-1 min-h-32 justify-between md:order-none">
+      <BentoCard tone="blue" clip={false} class="order-1 min-h-32 justify-between md:order-none">
         <div class="h-1 w-12 rounded-full bg-white/50"></div>
         <StickyNote
           id="about-me-note"

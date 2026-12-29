@@ -1,0 +1,43 @@
+---
+import DesignSystemLayout from "@/layouts/DesignSystemLayout.astro"
+import CodeCopy from "@/components/blog/mdx/CodeCopy.astro"
+import Preview from "@/components/design-system/Preview.astro"
+import PropsTable from "@/components/design-system/PropsTable.astro"
+import ArrowLeft from "@/components/icons/ArrowLeft.astro"
+import ArrowRight from "@/components/icons/ArrowRight.astro"
+import { entries, type Entry } from "@/data/design-system"
+
+export const prerender = true
+
+export function getStaticPaths() {
+  return entries.map((entry, index) => ({
+    params: { slug: entry.slug },
+    props: { entry, previous: entries[index - 1], next: entries[index + 1] },
+  }))
+}
+
+interface Props {
+  entry: Entry
+  previous?: Entry
+  next?: Entry
+}
+
+const { entry, previous, next } = Astro.props
+const step = "inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-heading"
+---
+
+<DesignSystemLayout heading={entry.name} intro={entry.text} current={entry.slug}>
+  {entry.source && <p slot="meta" class="mt-3 font-mono text-xs text-muted-foreground">{entry.source}</p>}
+
+  <div class="space-y-14">
+    {entry.examples.map((example) => <Preview {...example} />)}
+    {entry.props && <PropsTable props={entry.props} />}
+  </div>
+
+  <nav aria-label="Previous and next" class="mt-16 flex justify-between gap-4">
+    {previous ? <a href={`/design-system/${previous.slug}`} class={step}><ArrowLeft class="size-3.5" /> {previous.name}</a> : <span></span>}
+    {next && <a href={`/design-system/${next.slug}`} class={step}>{next.name} <ArrowRight class="size-3.5" /></a>}
+  </nav>
+
+  <CodeCopy />
+</DesignSystemLayout>

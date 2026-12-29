@@ -1,0 +1,12 @@
+---
+import Button from "@/components/ui/Button.astro"
+import Heart from "@/components/icons/Heart.astro"
+---
+
+<div class="flex flex-wrap items-center gap-2">
+  <Button size="sm">Small</Button>
+  <Button>Medium</Button>
+  <Button size="icon" variant="outline" aria-label="Like">
+    <Heart class="size-4" />
+  </Button>
+</div>

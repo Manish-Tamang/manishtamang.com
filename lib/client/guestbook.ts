@@ -1,4 +1,6 @@
 /* Everything interactive on /guestbook. The list is server-rendered; see refresh(). */
+import { play } from "@/lib/client/sound";
+
 const MAX_IMAGE = 4 * 1024 * 1024;
 
 const list = document.querySelector<HTMLElement>("[data-guestbook-list]")!;
@@ -122,6 +124,7 @@ form?.addEventListener("submit", async (event) => {
     form.dispatchEvent(new Event("guestbook:reset"));
     setImage(null);
     toast("Message posted!");
+    play("success");
     await refresh();
   } catch (error) {
     toast((error as Error).message || "Failed to post message");
@@ -158,6 +161,7 @@ const actions: Record<
   like: (id, target, entry) => {
     if (!target.dataset.liked)
       entry.querySelector("[data-heart-pop]")?.classList.remove("hidden");
+    play(target.dataset.liked ? "off" : "pop");
     return update(id, { type: "like" });
   },
   react: (id, target) =>

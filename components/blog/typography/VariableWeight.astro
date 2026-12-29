@@ -18,7 +18,7 @@ import Tabs from "../demo/Tabs.astro"
         { label: "Animate", value: "animate" },
       ]}
     />
-    <Slider label="Weight" var="--wght" min={100} max={900} step={1} value={400} digits={0} />
+    <Slider label="Weight" var="--wght" min={100} max={900} step={1} stops={[100, 200, 300, 400, 500, 600, 700, 800, 900]} value={400} digits={0} />
   </Fragment>
   <p class="weighted text-4xl text-heading">Variable</p>
   <p class="weighted mt-1 text-lg text-heading">One file, every weight in between.</p>

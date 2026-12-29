@@ -95,6 +95,8 @@ const more = navGroups
 </header>
 
 <script>
+  import { play } from "@/lib/client/sound";
+
   const root = document.querySelector<HTMLElement>("[data-mobile-nav]");
   const toggle = root?.querySelector<HTMLElement>("[data-nav-toggle]");
   const panel = root?.querySelector<HTMLElement>("[data-nav-panel]");
@@ -111,9 +113,11 @@ const more = navGroups
       closeIcon.classList.toggle("hidden", !open);
     };
 
-    toggle.addEventListener("click", () =>
-      setOpen(!panel.hasAttribute("data-open")),
-    );
+    toggle.addEventListener("click", () => {
+      const open = !panel.hasAttribute("data-open");
+      setOpen(open);
+      play(open ? "open" : "close");
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") setOpen(false);
     });

@@ -51,9 +51,9 @@ const icons = {
           <div class="h-full rounded-full bg-accent" style={`width: ${(doneCount / bucketList.length) * 100}%`}></div>
         </div>
 
-        <ul class="mt-3 -mb-2 divide-y divide-border">
+        <ul data-reorder="bucket-list" class="mt-3 -mb-2 divide-y divide-border">
         {items.map(({ title, done, date, photo, large }) => (
-          <li class="flex min-h-14 items-center gap-3 py-2">
+          <li data-reorder-item={title} class="flex min-h-14 items-center gap-3 py-2">
             <button
               type="button"
               role="checkbox"
@@ -80,9 +80,20 @@ const icons = {
                 <BlurImage src={photo} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-[4px] object-cover transition-transform duration-300 hover:scale-110" />
               </span>
             )}
+            <button
+              type="button"
+              data-reorder-handle
+              aria-label={`Reorder ${title}. Use the up and down arrow keys`}
+              class="-mr-1.5 flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm text-muted-foreground/60 transition-colors hover:text-heading active:cursor-grabbing"
+            >
+              <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                {[3.5, 8, 12.5].map((y) => [5.5, 10.5].map((x) => <circle cx={x} cy={y} r="1.1" />))}
+              </svg>
+            </button>
           </li>
         ))}
       </ul>
+      <p data-reorder-status role="status" aria-live="polite" class="sr-only"></p>
       </WashFrame>
       <img data-bucket-preview alt="" width="200" height="200" hidden class="pointer-events-none fixed z-50 w-50 rounded-[4px] bg-background object-cover shadow-lg" />
       <p data-bucket-message role="status" aria-live="polite" class="mt-2 min-h-5.5 text-sm text-danger"></p>
@@ -129,6 +140,8 @@ const icons = {
 </style>
 
 <script>
+  import "@/lib/client/reorder"
+
   const preview = document.querySelector<HTMLImageElement>("[data-bucket-preview]")
   if (preview && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const place = (x: number, top: number) => {

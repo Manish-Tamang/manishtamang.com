@@ -1,0 +1,12 @@
+---
+import Prose from "@/components/typography/Prose.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import BlurImage from "@/components/ui/BlurImage.astro"
+import photo from "@/assets/photos/20-shailung-dolakha.jpg"
+---
+
+<Prose class="prose-borderless w-full max-w-none">
+  <Figure caption="Shailung, Dolakha">
+    <BlurImage src={photo} alt="Hills at Shailung, Dolakha" width={560} class="mx-auto h-72 w-auto" />
+  </Figure>
+</Prose>

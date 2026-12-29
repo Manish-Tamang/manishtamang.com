@@ -1,0 +1,51 @@
+---
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+import { Code } from "astro:components"
+import type { Example } from "@/data/design-system"
+
+type Props = Example
+
+const { demo, title, text, code } = Astro.props
+
+const demos = import.meta.glob<{ default: any }>("/components/design-system/demos/*.astro", { eager: true })
+const Demo = demos[`/components/design-system/demos/${demo}.astro`]?.default
+if (!Demo) throw new Error(`Missing demo: ${demo}`)
+
+const source = code === false ? "" : readFileSync(join(process.cwd(), "components/design-system/demos", `${demo}.astro`), "utf8").trim()
+---
+
+<section>
+  <h2 id={demo} class="scroll-mt-20 text-lg font-subsection text-heading">{title}</h2>
+  {text && <p class="mt-1 text-base text-muted-foreground">{text}</p>}
+  <div class="ds-preview mt-5 flex flex-wrap items-center">
+    <Demo />
+  </div>
+  {source && (
+    <div class="ds-code prose prose-borderless mt-6 max-w-none">
+      <Code code={source} lang="astro" wrap themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+    </div>
+  )}
+</section>
+
+<style is:global>
+  .ds-preview .prose > :first-child,
+  .ds-preview figure.type-demo {
+    margin-top: 0;
+  }
+
+  .ds-preview .prose > :last-child,
+  .ds-preview figure.type-demo {
+    margin-bottom: 0;
+  }
+
+  .ds-code .code-block,
+  .ds-code pre {
+    margin: 0;
+  }
+
+  .ds-code pre.astro-code {
+    overflow: visible;
+    border-radius: 1rem;
+  }
+</style>

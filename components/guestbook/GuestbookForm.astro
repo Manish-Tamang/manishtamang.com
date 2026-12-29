@@ -66,7 +66,7 @@ const toolButton = "flex size-7 cursor-pointer items-center justify-center round
           ></div>
           <input type="hidden" name="message" maxlength={MAX_MESSAGE} />
           <!-- Formatting for the editor above (lib/client/rich-editor.ts) -->
-          <div class="absolute bottom-1.5 left-1.5 flex items-center gap-0.5" role="toolbar" aria-label="Formatting">
+          <div class="absolute bottom-1.5 left-1.5 flex items-center gap-0.5" role="toolbar" aria-label="Formatting" data-tips>
             {formats.map(({ format, label, shortcut, glyph, class: glyphClass }) => (
               <button type="button" data-format={format} title={`${label} (Ctrl+${shortcut})`} aria-label={label} class={toolButton}>
                 <span class:list={["text-sm leading-none", glyphClass]} aria-hidden="true">{glyph}</span>

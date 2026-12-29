@@ -1,0 +1,12 @@
+---
+import Prose from "@/components/typography/Prose.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import LinkCard from "@/components/blog/mdx/LinkCard.astro"
+---
+
+<Prose class="prose-borderless w-full max-w-none">
+  <Grid>
+    <LinkCard href="/blog" title="Internal link" description="An arrow that nudges right" />
+    <LinkCard href="https://github.com/Manish-Tamang" title="External link" description="Opens in a new tab" />
+  </Grid>
+</Prose>

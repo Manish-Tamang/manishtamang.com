@@ -1,0 +1,15 @@
+---
+import FactPolaroid from "@/components/about/FactPolaroid.astro"
+import BlurImage from "@/components/ui/BlurImage.astro"
+import hills from "@/assets/photos/20-shailung-dolakha.jpg"
+import dam from "@/assets/photos/16-dhap-dhap-dam-kathmandu.jpg"
+---
+
+<div class="grid w-full max-w-md grid-cols-2 gap-6 py-4">
+  <FactPolaroid caption="Aug 2026">
+    <BlurImage src={hills} alt="Hills at Shailung" width={320} class="aspect-square w-full object-cover" />
+  </FactPolaroid>
+  <FactPolaroid caption="Jun 2026" rotate={2} tape="green" accent>
+    <BlurImage src={dam} alt="Dhap dam" width={320} class="aspect-square w-full object-cover" />
+  </FactPolaroid>
+</div>

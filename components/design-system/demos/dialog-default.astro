@@ -1,0 +1,20 @@
+---
+import Button from "@/components/ui/Button.astro"
+import Text from "@/components/typography/Text.astro"
+---
+
+<Button variant="secondary" data-dialog-open>Open dialog</Button>
+
+<dialog data-dialog-demo aria-labelledby="dialog-title" class="modal modal-pop m-auto w-[calc(100%-2rem)] max-w-100 rounded-2xl border border-border bg-background p-6 text-foreground backdrop:bg-black/50">
+  <p id="dialog-title" class="text-lg font-semibold text-heading">Delete message</p>
+  <Text size="sm" tone="muted" class="mt-1">It opens smoothly and closes twice as fast.</Text>
+  <form method="dialog" class="mt-4 flex justify-end gap-2">
+    <Button type="submit" size="sm" variant="outline">Cancel</Button>
+    <Button type="submit" size="sm">Got it</Button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-dialog-demo]")
+  document.querySelector("[data-dialog-open]")?.addEventListener("click", () => dialog?.showModal())
+</script>

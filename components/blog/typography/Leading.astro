@@ -19,7 +19,7 @@ import Tabs from "../demo/Tabs.astro"
         { label: "Loose", value: "2.2" },
       ]}
     />
-    <Slider label="Line height" var="--leading" min={0.9} max={2.6} step={0.05} value={1.5} suffix="×" />
+    <Slider label="Line height" var="--leading" min={0.9} max={2.6} step={0.05} stops={[0.9, 1.2, 1.5, 1.8, 2.2, 2.6]} value={1.5} suffix="×" />
   </Fragment>
   <p class="sample text-heading">
     Line spacing is the vertical room between lines of text. When lines sit too close, the eye slips onto the wrong

@@ -1,0 +1,19 @@
+---
+import YearGroup from "@/components/shared/YearGroup.astro"
+import ListRow from "@/components/shared/ListRow.astro"
+import cover from "@/assets/photos/20-shailung-dolakha.jpg"
+---
+
+<div class="w-full">
+  <YearGroup year={2026}>
+    <ListRow
+      href="/photos"
+      title="A trip to Shailung"
+      description="A row with a thumbnail that turns from grey to colour on hover."
+      date={new Date("2026-08-08")}
+      image={cover}
+    >
+      <span>8 Aug 2026</span>
+    </ListRow>
+  </YearGroup>
+</div>

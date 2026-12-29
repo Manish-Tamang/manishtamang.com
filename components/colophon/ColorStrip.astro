@@ -12,12 +12,13 @@ const { label, swatches } = Astro.props
 ---
 
 <div class="swatch-row" role="group" aria-label={label}>
-  {swatches.map(({ name, hex, use }) => (
+  {swatches.map(({ name, hex, use }, i) => (
     <button
       type="button"
       class="swatch-item"
       style={`--color: ${hex}`}
       data-hex={hex}
+      data-sound-note={i}
       aria-label={`${name}, ${hex}: ${use}. Copy`}
       title={`${name} · ${use}`}
     ></button>
@@ -130,12 +131,15 @@ const { label, swatches } = Astro.props
 </style>
 
 <script>
+  import { play } from "@/lib/client/sound"
+
   document.addEventListener("click", async (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLElement>(".swatch-item")
     if (!tile) return
     try {
       await navigator.clipboard.writeText(tile.dataset.hex!)
       tile.dataset.copied = ""
+      play("success")
       setTimeout(() => delete tile.dataset.copied, 1200)
     } catch {}
   })

@@ -9,9 +9,10 @@ type Tone = "blue" | "pink" | "green" | "yellow" | "brown" | "white" | "image"
 
 export interface Props extends HTMLAttributes<"div"> {
   tone: Tone
+  clip?: boolean
 }
 
-const { tone, class: className, ...rest } = Astro.props
+const { tone, clip = true, class: className, ...rest } = Astro.props
 
 const tones: Record<Tone, string> = {
   blue: "bg-[#A0C4FF] text-[#12213b] p-5",
@@ -24,6 +25,6 @@ const tones: Record<Tone, string> = {
 }
 ---
 
-<div class:list={["relative flex md:mb-3 break-inside-avoid flex-col overflow-hidden rounded-2xl", tones[tone], className]} {...rest}>
+<div class:list={["relative flex md:mb-3 break-inside-avoid flex-col rounded-2xl", clip && "overflow-hidden", tones[tone], className]} {...rest}>
   <slot />
 </div>

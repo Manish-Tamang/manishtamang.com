@@ -1,0 +1,11 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+import Slider from "@/components/blog/demo/Slider.astro"
+---
+
+<div class="w-full">
+  <Demo vars={{ "--size": "24px" }}>
+    <Slider slot="controls" label="Size" var="--size" min={16} max={48} step={1} stops={[16, 24, 32, 40, 48]} value={24} unit="px" suffix="px" digits={0} />
+    <p style="font-size: var(--size); line-height: 1.3">Drag, then let go</p>
+  </Demo>
+</div>

@@ -12,9 +12,132 @@
     navigation: auto;
   }
 
-  ::view-transition-group(root) {
-    animation-duration: 180ms;
+  ::view-transition {
+    background: var(--color-background);
   }
+
+  ::view-transition-group(root) {
+    animation-duration: 260ms;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 140ms ease-in both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 260ms var(--ease-out-soft) both;
+    mix-blend-mode: normal;
+  }
+
+  html:active-view-transition-type(back) {
+    --page-shift: -1;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(calc(-28px * var(--page-shift, 1)));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(calc(28px * var(--page-shift, 1)));
+  }
+}
+
+.modal,
+.modal::backdrop {
+  opacity: 0;
+  transition:
+    opacity 110ms ease-in,
+    scale 110ms ease-in,
+    display 110ms allow-discrete,
+    overlay 110ms allow-discrete;
+}
+
+.modal[open],
+.modal[open]::backdrop {
+  opacity: 1;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-soft);
+}
+
+.modal-pop {
+  scale: 0.97;
+}
+
+.modal-pop[open] {
+  scale: 1;
+}
+
+.pop-menu {
+  transform-origin: top right;
+  transition:
+    opacity 200ms var(--ease-out-soft),
+    scale 200ms var(--ease-out-soft),
+    display 200ms allow-discrete;
+}
+
+.pop-menu[hidden] {
+  opacity: 0;
+  scale: 0.97;
+  transition-duration: 90ms;
+}
+
+@starting-style {
+  .modal[open],
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+
+  .modal-pop[open] {
+    scale: 0.94;
+  }
+
+  .pop-menu:not([hidden]) {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.travel-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 0.85);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    translate 260ms var(--ease-out-soft),
+    width 260ms var(--ease-out-soft);
+}
+
+.travel-tip > span {
+  display: inline-block;
+  padding: 4px 8px;
+  vertical-align: top;
+}
+
+.travel-tip[data-open] {
+  opacity: 1;
+}
+
+.travel-tip[data-still] {
+  transition: none;
 }
 
 @layer base {
@@ -189,4 +312,31 @@ a.hl-link.hl-link:hover {
 
 .dark a.hl-link.hl-link {
   --hl-band: color-mix(in oklab, var(--hl) 32%, transparent);
+}
+
+[data-reorder][data-sorting] {
+  user-select: none;
+}
+
+[data-reorder][data-sorting] > [data-reorder-item] {
+  transition: translate 220ms var(--ease-out-soft);
+}
+
+[data-reorder] > [data-reorder-item][data-dragging],
+[data-reorder] > [data-reorder-item][data-landing] {
+  position: relative;
+  z-index: 10;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+[data-reorder] > [data-reorder-item][data-dragging] {
+  transition: none;
+  rotate: 0.8deg;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 8px 20px rgb(0 0 0 / 0.12);
 }

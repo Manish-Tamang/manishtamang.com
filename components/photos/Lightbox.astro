@@ -47,13 +47,13 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
     padding: 0;
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--color-heading);
     overflow: hidden;
   }
 
   .lightbox::backdrop {
-    background: rgb(18 18 18 / 0.9);
-    backdrop-filter: blur(6px);
+    background: color-mix(in oklab, var(--color-background) 60%, transparent);
+    backdrop-filter: blur(14px);
   }
 
   /* Fades in and out; the global reduced-motion rule makes this instant */
@@ -61,14 +61,16 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
   .lightbox::backdrop {
     opacity: 0;
     transition:
-      opacity 0.2s var(--ease-out-soft),
-      display 0.2s allow-discrete,
-      overlay 0.2s allow-discrete;
+      opacity 0.28s ease-out,
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
   }
 
   .lightbox[open],
   .lightbox[open]::backdrop {
     opacity: 1;
+    transition-duration: 0.25s;
+    transition-timing-function: var(--ease-out-soft);
   }
 
   @starting-style {
@@ -79,7 +81,7 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
   }
 
   .lightbox :focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--color-heading);
     outline-offset: 3px;
   }
 
@@ -155,12 +157,12 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.14);
+    background: color-mix(in oklab, var(--color-heading) 10%, transparent);
     transition: background-color 0.15s;
   }
 
   .lightbox__close:hover {
-    background: rgb(255 255 255 / 0.26);
+    background: color-mix(in oklab, var(--color-heading) 18%, transparent);
   }
 
   .lightbox__close svg {
@@ -189,14 +191,14 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
   }
 
   .lightbox__caption {
-    color: rgb(255 255 255 / 0.78);
+    color: var(--color-heading);
   }
 
   .lightbox__date {
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
     letter-spacing: var(--text-sm--letter-spacing);
-    color: rgb(255 255 255 / 0.5);
+    color: var(--color-foreground);
     font-variant-numeric: tabular-nums;
   }
 
@@ -220,18 +222,18 @@ import VideoPlayer from "@/components/ui/VideoPlayer.astro"
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 0.1);
-    opacity: 0.45;
+    background: color-mix(in oklab, var(--color-heading) 10%, transparent);
+    opacity: 0.6;
     transition: opacity 0.2s;
   }
 
   .lightbox__thumb:hover {
-    opacity: 0.8;
+    opacity: 0.85;
   }
 
   .lightbox__thumb[aria-current="true"] {
     opacity: 1;
-    box-shadow: 0 0 0 2px #fff;
+    box-shadow: 0 0 0 2px var(--color-heading);
   }
 
   .lightbox__thumb img {
