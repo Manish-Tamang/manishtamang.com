@@ -9,6 +9,21 @@ const dialog = document.querySelector<HTMLDialogElement>(
 )!;
 const toastEl = document.querySelector<HTMLElement>("[data-toast]")!;
 const form = document.querySelector<HTMLFormElement>("[data-guestbook-form]");
+
+const settleAvatar = (image: HTMLImageElement) => {
+  if (image.naturalWidth) image.classList.add("bg-muted");
+  else image.remove();
+};
+const isAvatar = (target: EventTarget | null): target is HTMLImageElement =>
+  target instanceof HTMLImageElement && target.hasAttribute("data-avatar");
+
+for (const type of ["load", "error"]) {
+  list.addEventListener(type, ({ target }) => isAvatar(target) && settleAvatar(target), true);
+}
+for (const image of list.querySelectorAll<HTMLImageElement>("[data-avatar]")) {
+  if (image.complete && image.currentSrc) settleAvatar(image);
+}
+
 let imageFile: File | null = null;
 let toastTimer: number;
 

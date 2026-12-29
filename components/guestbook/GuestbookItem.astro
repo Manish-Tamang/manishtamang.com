@@ -8,7 +8,9 @@ import Smile from "@/components/icons/Smile.astro"
 import Trash2 from "@/components/icons/Trash2.astro"
 import Verified from "@/components/icons/Verified.astro"
 import X from "@/components/icons/X.astro"
+import Avatar from "./Avatar.astro"
 import GuestbookMessage from "./GuestbookMessage.astro"
+import { adminAvatar, smallAvatar } from "@/lib/guestbook/avatar"
 import { MAX_MESSAGE } from "@/lib/guestbook/rich-text"
 import { EMOJIS, timeAgo, type GuestbookEntry } from "@/lib/guestbook"
 
@@ -27,7 +29,6 @@ const reveal = "transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:fo
 const iconButton = "flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-subtle"
 const action = "flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors"
 const actionIcon = "size-3.5 transition-transform active:scale-125"
-const avatar = "shrink-0 rounded-md bg-muted object-cover"
 
 // The admin's like and emoji show the same way: small round badges on their avatar
 const adminTitle = [entry.likedByAdmin && "Liked", entry.adminReaction && `reacted ${entry.adminReaction}`]
@@ -47,7 +48,7 @@ const badge = "flex items-center justify-center rounded-full border border-backg
   {(entry.likedByAdmin || entry.adminReaction) && (
     <span class="absolute right-0 bottom-2 z-10" title={`${adminTitle.charAt(0).toUpperCase()}${adminTitle.slice(1)} by Manish`}>
       <span class="relative block">
-        <img src="https://github.com/Manish-Tamang.png" alt="" width="20" height="20" loading="lazy" class="size-5 rounded-full border border-background object-cover" />
+        <img src={smallAvatar(adminAvatar)} alt="" width="20" height="20" loading="lazy" class="size-5 rounded-full border border-background object-cover" />
         <span class="absolute -right-2 -bottom-2 flex items-end -space-x-1">
           {entry.adminReaction && (
             <span class:list={[badge, "size-4.5 bg-background text-xs leading-none"]}>{entry.adminReaction}</span>
@@ -72,11 +73,7 @@ const badge = "flex items-center justify-center rounded-full border border-backg
 
   <div class="flex flex-col items-center">
     <div class="relative size-8 shrink-0">
-      {entry.image_url ? (
-        <img src={entry.image_url} alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer" class:list={[avatar, "size-full"]} />
-      ) : (
-        <span class:list={[avatar, "flex size-full items-center justify-center text-xs font-subsection text-heading"]}>{entry.name.charAt(0)}</span>
-      )}
+      <Avatar name={entry.name} image={entry.image_url} class="size-full" />
       <!-- Only the admin can like, so only they need the pop animation -->
       {isAdmin && <Heart data-heart-pop class="pointer-events-none absolute top-0 left-1/2 z-50 hidden size-6 -translate-x-1/2 -translate-y-8 animate-bounce fill-current text-danger" />}
     </div>
@@ -186,11 +183,7 @@ const badge = "flex items-center justify-center rounded-full border border-backg
       <div class="mt-4 space-y-4">
         {entry.replies!.map((reply) => (
           <div data-entry={reply.id} class="group/reply relative flex gap-3">
-            {reply.image_url ? (
-              <img src={reply.image_url} alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" class:list={[avatar, "size-6"]} />
-            ) : (
-              <span class:list={[avatar, "flex size-6 items-center justify-center text-xs font-subsection text-heading"]}>{reply.name.charAt(0)}</span>
-            )}
+            <Avatar name={reply.name} image={reply.image_url} class="size-6" />
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 flex-wrap items-center gap-x-2">
