@@ -40,6 +40,7 @@ const show = (item: HTMLElement) => {
   const travelling = box.hasAttribute("data-open")
   current = item
   label.textContent = item.dataset.tip ?? ""
+  box.toggleAttribute("data-wide", item.hasAttribute("data-tip-wide"))
 
   const rect = item.getBoundingClientRect()
   const gap = Number(item.closest<HTMLElement>("[data-tips]")?.dataset.tips) || 10
@@ -68,7 +69,7 @@ document.addEventListener("pointerover", (event) => {
 
 document.addEventListener("focusin", (event) => {
   const item = find(event.target)
-  if (item?.matches(":focus-visible")) show(item)
+  if (item?.matches(":focus-visible, [data-tip-wide]")) show(item)
 })
 document.addEventListener("focusout", hide)
 document.documentElement.addEventListener("pointerleave", hide)

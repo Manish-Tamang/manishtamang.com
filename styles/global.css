@@ -145,6 +145,19 @@
   vertical-align: top;
 }
 
+.travel-tip[data-wide] {
+  background: #000;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.travel-tip[data-wide] > span {
+  width: 15.5rem;
+  padding: 8px 11px;
+  white-space: normal;
+  text-wrap: pretty;
+}
+
 .travel-tip[data-open] {
   opacity: 1;
 }

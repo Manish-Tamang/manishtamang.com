@@ -248,6 +248,7 @@ export const groups: Group[] = [
         props: [
           { name: "data-tips", type: "number", default: "8", text: "On the group. Gap above the item in pixels" },
           { name: "title or data-tip", type: "string", text: "On each item. The tooltip text" },
+          { name: "data-tip-wide", type: "boolean", text: "On an item with a sentence or two. Wraps the text, and also opens on tap" },
         ],
       },
       {
