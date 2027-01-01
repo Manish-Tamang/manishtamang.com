@@ -1,0 +1,112 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const buttons = [
+  { name: "Primary", label: "Apply now", use: "The one main action" },
+  { name: "Dark", label: "Continue", use: "Next step in the form" },
+  { name: "Secondary", label: "Read the FAQs", use: "Quieter links" },
+  { name: "WhatsApp", label: "Chat with us", use: "WhatsApp only" },
+]
+---
+
+<Demo caption="Hover or press one. They darken, then shrink to 98% while held.">
+  <ul class="buttons">
+    {
+      buttons.map(({ name, label, use }) => (
+        <li>
+          <button type="button" class:list={["button", `is-${name.toLowerCase()}`]}>
+            {label}
+          </button>
+          <span class="text-sm text-heading">{name}</span>
+          <span class="text-xs text-muted-foreground">{use}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Demo>
+
+<style>
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .buttons li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    margin: 0;
+    padding: 0;
+  }
+
+  .button {
+    height: 2.5rem;
+    margin-bottom: 0.625rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--edge, var(--fill));
+    border-radius: 4px;
+    background: var(--fill);
+    color: var(--text, #ffffff);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.08);
+    cursor: var(--cursor-hand);
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid rgb(232 131 74 / 0.5);
+    outline-offset: 2px;
+  }
+
+  .is-primary {
+    --fill: #e8834a;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 1px 2px rgb(16 24 40 / 0.08);
+  }
+
+  .is-primary:hover {
+    --fill: #d4733c;
+  }
+
+  .is-dark {
+    --fill: #172541;
+  }
+
+  .is-dark:hover {
+    --fill: #0b3d4e;
+  }
+
+  .is-secondary {
+    --fill: #ffffff;
+    --edge: #dce3e8;
+    --text: #172541;
+  }
+
+  .is-secondary:hover {
+    --fill: #f4f7f8;
+    --edge: #c5d0d8;
+  }
+
+  .is-whatsapp {
+    --fill: #25d366;
+  }
+
+  .is-whatsapp:hover {
+    --fill: #1fb257;
+  }
+</style>

@@ -1,0 +1,247 @@
+---
+import SectionHeader from "@/components/home/SectionHeader.astro"
+import Avatar from "@/components/guestbook/Avatar.astro"
+import WashFrame from "@/components/ui/WashFrame.astro"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
+import { featuredReviews, reviewTerms } from "@/data/home"
+import { getGuestbookEntries, type GuestbookEntry } from "@/lib/guestbook"
+import { messageText } from "@/lib/guestbook/rich-text"
+
+const entries = await getGuestbookEntries().catch((error): GuestbookEntry[] => {
+  console.error("Homepage reviews failed to load:", error)
+  return []
+})
+const reviews = featuredReviews.flatMap((id) => entries.find((entry) => entry.id === id) ?? [])
+
+const tones = ["meadow", "iris", "dawn", "sun"] as const
+
+const termPattern = new RegExp(`\\b(${Object.keys(reviewTerms).join("|")})\\b`)
+
+const month = (timestamp: string) =>
+  new Date(timestamp).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+
+const arrow =
+  "flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[color,opacity] hover:text-accent disabled:pointer-events-none disabled:opacity-30"
+---
+
+{reviews.length > 0 && (
+  <section data-carousel aria-roledescription="carousel" aria-label="Guestbook messages">
+    <SectionHeader title="From the guestbook" href="/guestbook" linkLabel="All messages" />
+
+    <div class="view" data-view>
+      <ul class="track" data-track-slides data-tips>
+        {reviews.map(({ id, name, image_url, message, format, timestamp }, index) => (
+          <li class="slide">
+            <WashFrame tone={tones[index % tones.length]} class="h-full ring-1 ring-border ring-inset" inner="flex h-full flex-col p-4">
+              <p class="line-clamp-6 text-sm text-foreground">{messageText(message, format).split(termPattern).map((part) =>
+                reviewTerms[part] ? (
+                  <><span
+                    tabindex="0"
+                    data-tip={reviewTerms[part]}
+                    data-tip-wide
+                    aria-describedby={`term-${id}`}
+                    class="cursor-help rounded-xs underline decoration-current/40 decoration-dotted underline-offset-[0.2em] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >{part}</span><span id={`term-${id}`} hidden>{reviewTerms[part]}</span></>
+                ) : part
+              )}</p>
+              <div class="mt-auto flex items-center gap-2.5 pt-4">
+                <Avatar name={name} image={image_url} class="size-8" />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm/5 font-medium text-heading">{name}</p>
+                  <a href={`/guestbook#${id}`} draggable="false" aria-label={`Read ${name}'s message in the guestbook`} class="block w-fit text-xs/4 text-muted-foreground transition-colors hover:text-accent">
+                    <time datetime={timestamp}>{month(timestamp)}</time>
+                  </a>
+                </div>
+              </div>
+            </WashFrame>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-4 flex items-center justify-center gap-3">
+      <button type="button" data-prev disabled aria-label="Previous message" class={arrow}>
+        <ArrowMorph class="size-4 rotate-180" />
+      </button>
+      <div class="flex items-center">
+        {reviews.map((_, index) => (
+          <button type="button" data-dot aria-label={`Go to message ${index + 1}`} aria-current={index === 0 ? "true" : undefined} class="dot" />
+        ))}
+      </div>
+      <button type="button" data-next aria-label="Next message" class={arrow}>
+        <ArrowMorph class="size-4" />
+      </button>
+    </div>
+  </section>
+)}
+
+<style>
+  .view {
+    overflow: clip;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .view:global(.is-dragging) {
+    cursor: grabbing;
+  }
+
+  .track {
+    display: flex;
+    gap: 0.75rem;
+    translate: var(--x, 0) 0;
+    transition: translate 400ms var(--ease-out-soft);
+  }
+
+  .view:global(.is-dragging) .track {
+    transition: none;
+  }
+
+  .slide {
+    flex: 0 0 min(17rem, 86%);
+  }
+
+  .dot {
+    display: flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.1875rem;
+    cursor: pointer;
+  }
+
+  .dot[hidden] {
+    display: none;
+  }
+
+  .dot::before {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-heading) 20%, transparent);
+    transition:
+      width 250ms var(--ease-out-soft),
+      background-color 250ms ease;
+    content: "";
+  }
+
+  .dot[aria-current]::before {
+    width: 1.125rem;
+    background: var(--color-heading);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track,
+    .dot::before {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const SWIPE = 40
+  const FLICK = 0.5
+
+  const setup = (root: HTMLElement) => {
+    const view = root.querySelector<HTMLElement>("[data-view]")!
+    const track = root.querySelector<HTMLElement>("[data-track-slides]")!
+    const previous = root.querySelector<HTMLButtonElement>("[data-prev]")!
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")]
+    const slides = [...track.children] as HTMLElement[]
+
+    let index = 0
+    let drag: { id: number; x: number; time: number; dx: number; moved: boolean } | null = null
+    let swallowClick = false
+
+    const step = () => slides[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)
+    const overflow = () => Math.max(0, track.scrollWidth - view.clientWidth)
+    const last = () => Math.min(slides.length - 1, Math.ceil((overflow() - 1) / step()))
+    const place = (dx = 0) => track.style.setProperty("--x", `${dx - Math.min(index * step(), overflow())}px`)
+
+    const go = (to: number) => {
+      const end = Math.max(0, last())
+      index = Math.max(0, Math.min(end, to))
+      place()
+      previous.disabled = index === 0
+      next.disabled = index === end
+      dots.forEach((dot, i) => {
+        dot.hidden = i > end
+        dot.toggleAttribute("aria-current", i === index)
+        if (i === index) dot.setAttribute("aria-current", "true")
+      })
+    }
+
+    view.addEventListener("pointerdown", (event) => {
+      swallowClick = false
+      if (event.button !== 0) return
+      drag = { id: event.pointerId, x: event.clientX, time: performance.now(), dx: 0, moved: false }
+    })
+
+    view.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return
+      const dx = event.clientX - drag.x
+      if (!drag.moved) {
+        if (Math.abs(dx) < 5) return
+        drag.moved = true
+        view.setPointerCapture(event.pointerId)
+        view.classList.add("is-dragging")
+      }
+      const pastEdge = (index === 0 && dx > 0) || (index >= last() && dx < 0)
+      drag.dx = pastEdge ? dx * 0.35 : dx
+      place(drag.dx)
+    })
+
+    const release = () => {
+      if (!drag) return
+      const { dx, time, moved } = drag
+      drag = null
+      if (!moved) return
+      swallowClick = true
+      view.classList.remove("is-dragging")
+      const speed = dx / Math.max(1, performance.now() - time)
+      const moveBy = Math.max(1, Math.round(Math.abs(dx) / step()))
+      if (dx < -SWIPE || speed < -FLICK) go(index + moveBy)
+      else if (dx > SWIPE || speed > FLICK) go(index - moveBy)
+      else go(index)
+    }
+
+    addEventListener("pointerup", release)
+    addEventListener("pointercancel", release)
+    view.addEventListener(
+      "click",
+      (event) => {
+        if (!swallowClick) return
+        swallowClick = false
+        event.preventDefault()
+        event.stopPropagation()
+      },
+      true,
+    )
+
+    previous.addEventListener("click", () => go(index - 1))
+    next.addEventListener("click", () => go(index + 1))
+    dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)))
+    slides.forEach((slide, i) =>
+      slide.addEventListener("focusin", (event) => {
+        if ((event.target as HTMLElement).matches(":focus-visible")) go(i)
+      }),
+    )
+
+    track.addEventListener("transitionend", (event) => {
+      const focused = document.activeElement
+      if (event.target !== track || !focused?.matches("[data-tip]:focus-visible") || !track.contains(focused)) return
+      focused.dispatchEvent(new FocusEvent("focusout", { bubbles: true }))
+      focused.dispatchEvent(new FocusEvent("focusin", { bubbles: true }))
+    })
+
+    for (const image of root.querySelectorAll<HTMLImageElement>("[data-avatar]")) {
+      if (image.complete && image.naturalWidth === 0 && image.currentSrc) image.remove()
+      else image.addEventListener("error", () => image.remove())
+    }
+
+    new ResizeObserver(() => go(index)).observe(view)
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach(setup)
+</script>

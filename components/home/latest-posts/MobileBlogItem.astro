@@ -1,7 +1,8 @@
 ---
+import TopicBadge from "@/components/blog/TopicBadge.astro"
 import BlurImage from "@/components/ui/BlurImage.astro"
-import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
-import { formatDate, postPath, type Post } from "@/lib/blog"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
+import { formatDate, postPath, readingTime, type Post } from "@/lib/blog"
 
 export interface Props {
   post: Post
@@ -21,10 +22,13 @@ const { id, data } = post
   </div>
   <div class="min-w-0 flex-1">
     <div class="flex items-center justify-between gap-2">
-      <h3 class="truncate text-sm font-subsection text-heading">{data.title}</h3>
-      <ArrowUpRight class="size-3 shrink-0 text-muted-foreground" />
+      <h3 class="truncate text-sm font-[450] text-heading">{data.title}</h3>
+      <ArrowMorph class="size-3 shrink-0 text-muted-foreground" />
     </div>
     <p class="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{data.description}</p>
-    <time datetime={data.date.toISOString()} class="mt-0.5 block text-xs text-muted-foreground tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
+    <div class="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
+      {data.topic && <TopicBadge topic={data.topic} />}
+      <span><time datetime={data.date.toISOString()}>{formatDate(data.date, { month: "short", day: "numeric" })}</time> · {readingTime(post)} min</span>
+    </div>
   </div>
 </a>

@@ -1,6 +1,6 @@
 /*
- * Home page content. Images are file names under assets/logos/ and
- * assets/projects/.
+ * Home page content. Logos are file names under assets/logos/. Featured
+ * projects use the cover in content/projects/<slug>/.
  */
 
 export const trustedLogos = [
@@ -21,28 +21,44 @@ export const featuredProjects = [
     excerpt:
       "Trekadviser is a leading hiking and trekking private travel company in Nepal that offers various hiking & trekking, tours and expeditions in the Himalayas.",
     link: "https://www.trekadviser.com",
-    image: "trek-adviser.png",
+    slug: "trek-adviser",
   },
   {
     title: "TravAction Nepal",
     tagline: "Volunteering site built with Next.js",
     excerpt:
-      "TravAction Nepal has been placing volunteers in Nepal communities since 2024, no international middlemen, no inflated program fees, no detached coordinators halfway across the world.",
+      "TravAction Nepal has been placing volunteers in Nepal communities since 2004, no international middlemen, no inflated program fees, no detached coordinators halfway across the world.",
     link: "https://travactionnepal.org",
-    image: "travaction-nepal.png",
+    slug: "travaction-nepal",
   },
   {
     title: "Godawari Hacks",
     tagline: "Landing and registration page",
     excerpt: "A minimalist hackathon management and registration portal designed for efficiency and modern aesthetics.",
     link: "https://hack.godawari.edu.np",
-    image: "godawari-hacks.png",
+    slug: "godawari-hacks",
   },
   {
     title: "MALTAed Connects",
     tagline: "Event website built with WordPress",
     excerpt: "A custom-theme WordPress site for an event in Malta.",
     link: "https://maltaedconnects.com",
-    image: "maltaed-connects.png",
+    slug: "maltaed-connects",
   },
+]
+
+export const reviewTerms: Record<string, string> = {
+  IndieWeb:
+    "A community of people who run their own personal websites instead of relying only on social media. This site is part of its webring.",
+}
+
+export const featuredReviews = [
+  "8104055d-dd60-4635-8f9e-f72c7fd20054",
+  "2rlpZRYFzS17k8CbkXHV",
+  "ddd313de-5be4-49c0-bc48-66472a347f02",
+  "1d881e67-4ed1-4133-a697-977ba968d5ea",
+  "L6lDcDQDdA3BnfX5UkIA",
+  "h2C7xCleCUyhOIFbMkkZ",
+  "LQvEMTBdiy7JZZo5PUIM",
+  "SlgczhYEYyyb9hCOJlKE",
 ]

@@ -1,0 +1,123 @@
+---
+title: "Trek Adviser"
+tagline: "Trekking company site"
+description: "The website for a trekking company in Nepal, and the design I made for it."
+metaDescription: "The website for Trekadviser, a trekking and expedition company in Nepal, and how its original design was made."
+date: "2026-05-28T15:13:00.000Z"
+updated: "2027-01-01T00:00:00.000Z"
+projectUrl: "https://www.trekadviser.com"
+tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Payload", "Motion", "GSAP"]
+cover: ./cover.webp
+coverAlt: "The original Trek Adviser homepage"
+featured: 1
+summary: "Website for a Nepal-based trekking, tours and expeditions company."
+borderless: true
+shots:
+  - src: ./design-home.webp
+    alt: "Homepage"
+  - src: ./design-packages.webp
+    alt: "Travel packages"
+  - src: ./design-routes.webp
+    alt: "Trekking routes"
+  - src: ./design-trip.webp
+    alt: "Trip page"
+---
+
+import Demo from "@/components/blog/demo/Demo.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import ColorStrip from "@/components/colophon/ColorStrip.astro"
+import ArrowLinks from "@/components/projects/trek-adviser/ArrowLinks.astro"
+import HeroFrame from "@/components/projects/trek-adviser/HeroFrame.astro"
+import MountainFade from "@/components/projects/trek-adviser/MountainFade.astro"
+import PackageCard from "@/components/projects/trek-adviser/PackageCard.astro"
+import TypeRoles from "@/components/projects/trek-adviser/TypeRoles.astro"
+
+export const tree = `
+app/(frontend)/design/   # every page, built with sample content first
+components/design/
+  header/                # menu and mega menu
+  footer/                # mountain scene and contact details
+  expeditions/           # trip page, route map, price tag
+  search/
+  blog/
+  Hero.tsx
+  TravelPackages.tsx     # the flipping card
+  TrekkingRoutes.tsx     # map of Nepal
+lib/design/              # sample content and the logo animation
+`
+
+Trekadviser runs treks, tours and expeditions in Nepal. I designed and built the interface between March and June 2026. The live site has changed since then, so this page shows the original design.
+
+## Typography
+
+Headings are in Times New Roman, which makes the site feel more like a travel book than a booking tool. Inter does everything else. Small labels use wide capitals in red.
+
+<TypeRoles />
+
+## Colour
+
+Green and red come from the logo. Green is for links and buttons, and red is for small details. Yellow appears once, on the hero frame.
+
+<Demo caption="Hover a swatch for its hex, click to copy it.">
+  <ColorStrip
+    label="Trek Adviser colours"
+    swatches={[
+      { name: "Green", hex: "#03661e", use: "Links, buttons and the hero title" },
+      { name: "Tag green", hex: "#0f8a38", use: "Price tags" },
+      { name: "Red", hex: "#c20000", use: "Labels, icons and short lines" },
+      { name: "Yellow", hex: "#fdd600", use: "The hero frame" },
+      { name: "Ink", hex: "#1f1f1f", use: "The hero title" },
+      { name: "Grey", hex: "#5f5f5f", use: "Reading text" },
+      { name: "Line", hex: "#e8e8e8", use: "Dividers" },
+    ]}
+  />
+</Demo>
+
+## The hero frame
+
+One photo sits across a thick yellow frame, pushed off centre. Behind it is a faint dotted map of the world.
+
+<HeroFrame />
+
+## Package cards
+
+Photos have square corners and a folded price tag that hangs over the edge, like a label tied to a bag.
+
+<PackageCard />
+
+## Mountains that fade
+
+Sections don't end with a line. A grey mountain photo fades up into white, so the page reads like one long view.
+
+<MountainFade />
+
+## Links
+
+The main links share one shape: an arrow in a green ring.
+
+<ArrowLinks />
+
+## Pages
+
+<Grid>
+  <Figure caption="Travel packages">
+    ![Five trek photos with green price tags](./design-packages.webp)
+  </Figure>
+  <Figure caption="Trekking routes">
+    ![A map of Nepal's trekking routes over grey mountains](./design-routes.webp)
+  </Figure>
+  <Figure caption="Trip page">
+    ![The Everest Base Camp via Gokyo page, with key facts under the photo](./design-trip.webp)
+  </Figure>
+  <Figure caption="Travel guide">
+    ![The travel guide page, with a stupa and prayer flags](./design-guide.webp)
+  </Figure>
+</Grid>
+
+## File structure
+
+I built every page with sample content first, in its own `design` folder. That let me finish the look before connecting it to Payload, the CMS.
+
+<FileTree tree={tree} />

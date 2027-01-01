@@ -1,12 +1,17 @@
 ---
 import { site } from "@/lib/site"
 import Container from "./Container.astro"
+import FooterFlowers from "./FooterFlowers.astro"
 import ThemeSwitcher from "./ThemeSwitcher.astro"
+import SearchToggle from "./SearchToggle.astro"
 import SoundToggle from "./SoundToggle.astro"
 import Webring from "./Webring.astro"
+import Yeti from "./Yeti.astro"
+import YetiGaze from "./YetiGaze.astro"
 import Separator from "@/components/ui/Separator.astro"
 import { BLANK_IMAGE } from "@/lib/defer"
 
+const isHome = Astro.url.pathname === "/"
 const year = new Date().getFullYear()
 
 // 88×31 buttons, one row per list
@@ -30,26 +35,32 @@ const badgeRows = [
 ]
 ---
 
-<footer class="mt-12">
-  <Container>
-    <Separator class="mb-6" />
-    <div class="flex flex-wrap items-end justify-between gap-4">
+<footer class:list={["relative isolate", isHome ? "mt-12 [--gaze-top:3rem]" : "mt-20 [--gaze-top:5rem]"]}>
+  <YetiGaze />
+  <Container class="pointer-events-none">
+    <div class="relative mb-6">
+      <Separator />
+      <Yeti class="absolute bottom-0 left-0 w-[120px] translate-y-[13%]" />
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-x-2 gap-y-4">
       <div>
         <p class="text-xs text-foreground">
-          © 2023-{year} {site.name}{" · "}<a href="/feed.xml" data-track="footer-click" data-track-to="rss" class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">RSS</a>{" · "}<a
+          © 2023-{year} {site.name}{" · "}<a href="/feed.xml" data-track="footer-click" data-track-to="rss" data-look-x="5" data-look-y="4" class="pointer-events-auto decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">RSS</a>{" · "}<a
             href={site.social.github}
             data-track="footer-click"
             data-track-to="github"
-            class="decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">GitHub</a
+            data-look-x="6"
+            data-look-y="4"
+            class="pointer-events-auto decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-heading hover:underline">GitHub</a
           ><span data-last-visitor hidden>{" · "}Last visitor from <img data-last-visitor-flag src={BLANK_IMAGE} alt="" width="16" height="12" class="inline-block h-3 w-4 -translate-y-px object-contain align-middle" /> <span data-last-visitor-name></span></span>
         </p>
         <!-- Desktop shows this under the sidebar instead -->
-        <Webring class="mt-3 md:hidden" />
+        <Webring class="pointer-events-auto mt-3 md:hidden" />
         <div class="mt-3 mb-1 space-y-2.5">
           {badgeRows.map((row) => (
             <div class="flex flex-wrap gap-2.5">
-              {row.map(({ href, src, alt }) => (
-                <a href={href} data-track="footer-badge" data-track-to={href} class="block bg-muted has-data-loaded:bg-transparent">
+              {row.map(({ href, src, alt }, column) => (
+                <a href={href} data-track="footer-badge" data-track-to={href} data-look-x={Math.min(column + 3, 6)} data-look-y="4" class="pointer-events-auto block bg-muted has-data-loaded:bg-transparent">
                   <img src={BLANK_IMAGE} data-defer-src={src} alt={alt} width="88" height="31" decoding="async" class="block opacity-0 transition-opacity duration-300 [image-rendering:pixelated] data-loaded:opacity-100" />
                 </a>
               ))}
@@ -58,28 +69,18 @@ const badgeRows = [
         </div>
       </div>
       <div class="ml-auto flex flex-col items-end justify-end gap-4 self-stretch">
-        <p data-weather hidden class="mb-auto flex items-center gap-1 text-xs text-foreground tabular-nums"><span data-weather-icon aria-hidden="true"></span><span data-weather-text></span></p>
-        <div class="flex items-center gap-3">
-          <SoundToggle />
+        <p data-weather data-look-x="6" data-look-y="3" hidden class="pointer-events-auto mb-auto flex items-center gap-1 text-xs text-foreground tabular-nums"><span data-weather-icon aria-hidden="true"></span><span data-weather-text></span></p>
+        <div data-look-x="6" data-look-y="4" class="pointer-events-auto mb-1 flex items-center gap-2">
+          <div class="flex items-center gap-1">
+            <SearchToggle />
+            <SoundToggle />
+          </div>
           <ThemeSwitcher />
         </div>
       </div>
     </div>
 
-    <!-- Decorative flowers, sitting flush on the bottom edge of the page. A plain <img>:
-         this also renders on request-time pages, where there is no image service. -->
-    <img
-      src={BLANK_IMAGE}
-      data-defer-src="/images/flowers-1200.webp"
-      data-defer-srcset="/images/flowers-480.webp 480w, /images/flowers-768.webp 768w, /images/flowers-1200.webp 1200w"
-      sizes="(max-width: 768px) 100vw, 720px"
-      alt=""
-      width="1200"
-      height="165"
-      decoding="async"
-      draggable="false"
-      class="pointer-events-none mt-10 aspect-[1200/165] h-auto w-full rounded-t-xl select-none"
-    />
+    <FooterFlowers />
   </Container>
 </footer>
 

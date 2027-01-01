@@ -7,8 +7,8 @@
 import { Image, getImage } from "astro:assets"
 import BlurImage from "@/components/ui/BlurImage.astro"
 import SectionHeader from "@/components/home/SectionHeader.astro"
-import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
-import PenTool from "@/components/icons/PenTool.astro"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
+import PenMorph from "@/components/icons/PenMorph.astro"
 import BentoCard from "./BentoCard.astro"
 import StickyNote from "@/components/home/sticky-notes/StickyNote.astro"
 import NowPlayingCard from "./NowPlayingCard.astro"
@@ -19,6 +19,9 @@ import hungerStrikeAlbum from "@/assets/images/hunger-strike-album.png"
 
 // The disc shows the cover at 70px; the source is a 350 KB PNG
 const albumArt = await getImage({ src: hungerStrikeAlbum, width: 140, format: "webp", quality: 75 })
+
+const miniGoleAlt = "Manish as a kid, standing in front of a stone wall"
+const miniGoleFull = await getImage({ src: miniGole, widths: [800, 1280, 1920], format: "webp", quality: 82 })
 
 const recentFavorite = {
   title: "Hunger Strike",
@@ -44,39 +47,50 @@ const cardLink = "mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium 
       <!-- The sticky note lives inside the card at the old -9° tilt, layered over the
            "About me" pill. Smaller on phones, where the card is half as wide. -->
       <BentoCard tone="blue" clip={false} class="order-1 min-h-32 justify-between md:order-none">
-        <div class="h-1 w-12 rounded-full bg-white/50"></div>
         <StickyNote
           id="about-me-note"
           background="/svg/sticky-green.svg"
           rotation={-9}
-          class="top-2 left-2 size-[80px] text-xs md:top-3 md:left-10 md:size-[110px] md:text-sm"
+          class="top-2 left-2 size-[80px] text-xs md:top-2.5 md:left-3 md:size-[104px] md:text-sm"
         >
           Manish Gole Tamang
         </StickyNote>
-        <span class="mt-8 self-end rounded-full bg-[#FFD166] px-3 py-1 text-xs font-medium text-[#352600]">About me</span>
+        <span class="mt-auto self-end rounded-full bg-[#FFD166] px-3 py-1 text-xs font-medium text-[#352600]">About me</span>
       </BentoCard>
 
       <BentoCard tone="image" class="order-3 col-span-2 min-h-50 flex-1 md:order-none md:col-span-1 md:min-h-80">
         <!-- The largest thing on a phone's first screen: phones get a 2:1 crop made for
              the 200px banner (see mini-gole.ts); wider screens the 4:3 photo for the tall column -->
-        <picture>
-          <source media={mobileMedia} srcset={mobileArt.srcSet.attribute} sizes={mobileSizes} type="image/webp" />
-          <BlurImage
-            src={miniGole}
-            alt="Manish as a kid, standing in front of a stone wall"
-            width={800}
-            widths={[480, 800]}
-            sizes="480px"
-            quality={60}
-            loading="eager"
-            fetchpriority="high"
-            position={miniGolePosition}
-            class="absolute inset-0 size-full object-cover"
-          />
-        </picture>
-        <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3">
-          <p class="text-sm font-medium text-white">Mini Gole</p>
-        </div>
+        <button
+          type="button"
+          class="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+          aria-label={`${miniGoleAlt} (view larger)`}
+          data-photo
+          data-src={miniGoleFull.src}
+          data-srcset={miniGoleFull.srcSet.attribute}
+          data-width={miniGole.width}
+          data-height={miniGole.height}
+          data-alt={miniGoleAlt}
+          data-caption="Mini Gole"
+          data-date=""
+        >
+          <picture>
+            <source media={mobileMedia} srcset={mobileArt.srcSet.attribute} sizes={mobileSizes} type="image/webp" />
+            <BlurImage
+              src={miniGole}
+              alt=""
+              width={800}
+              widths={[480, 800]}
+              sizes="480px"
+              quality={60}
+              loading="eager"
+              fetchpriority="high"
+              position={miniGolePosition}
+              class="absolute inset-0 size-full object-cover"
+            />
+          </picture>
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3 text-left text-sm font-medium text-white">Mini Gole</span>
+        </button>
       </BentoCard>
 
     </div>
@@ -92,26 +106,25 @@ const cardLink = "mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium 
 
       <NowPlayingCard {...recentFavorite} class="order-5 md:order-none" />
 
-      <!-- White on green by design: it balances the card visually (large display text) -->
       <BentoCard tone="green" class="order-4 flex-1 justify-between text-white md:order-none">
         <p class="font-display text-xl">Welcome to my corner on the internet :)</p>
-        <a href="/about" class={cardLink}>My journey <ArrowUpRight class="size-3.5" /></a>
+        <a href="/about" class={cardLink}>My journey <ArrowMorph class="size-3.5" /></a>
       </BentoCard>
 
     </div>
 
     <div class="contents md:flex md:flex-col">
-      <BentoCard tone="yellow" class="order-6 col-span-2 md:order-none md:col-span-1">
-        <span class="flex size-8 items-center justify-center rounded-full bg-white/50">
-          <PenTool class="size-4" />
+      <BentoCard data-morph-card tone="yellow" class="order-6 col-span-2 md:order-none md:col-span-1">
+        <span class="flex size-8 items-center justify-center rounded-full bg-[#352600] text-[#FFD86E]">
+          <PenMorph class="size-4" />
         </span>
         <p class:list={[title, "mt-4"]}>Building scalable &amp; performant web apps</p>
         <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
           {["React", "TypeScript", "Modern backends"].map((item) => (
-            <li class="rounded-full bg-black/8 px-2.5 py-0.5 text-xs">{item}</li>
+            <li class="rounded-full bg-white/55 px-2.5 py-0.5 text-xs">{item}</li>
           ))}
         </ul>
-        <a href="/bio" class={cardLink}>Read my logs <ArrowUpRight class="size-3.5" /></a>
+        <a href="/bio" class={cardLink}>Read my logs <ArrowMorph class="size-3.5" /></a>
       </BentoCard>
 
       <BentoCard tone="brown" class="order-7 col-span-2 flex-1 md:order-none md:col-span-1">

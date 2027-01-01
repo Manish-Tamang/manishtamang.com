@@ -1,0 +1,83 @@
+---
+const columns = [1, 2, 3, 4, 5, 6]
+const rows = [1, 2, 3, 4]
+---
+
+<div class="gaze mx-auto max-w-page" aria-hidden="true">
+  {rows.map((y) => columns.map((x) => <span data-look-x={x} data-look-y={y} />))}
+</div>
+
+<style>
+  .gaze {
+    position: absolute;
+    inset: calc(var(--gaze-top) * -1) 0 0;
+    z-index: -1;
+    display: none;
+    grid-template-columns: 3.25rem 1.25rem 1.25rem 2.5rem 6rem 1fr;
+    grid-template-rows: calc(var(--gaze-top) - 1rem) 1.75rem 3rem 1fr;
+  }
+
+  @media (hover: hover) {
+    .gaze {
+      display: grid;
+    }
+  }
+</style>
+
+<style is:global>
+  @media (hover: hover) {
+    body:has(main:hover, > div > aside:hover, [data-look-x]:hover) .yeti {
+      --look-delay: 0ms;
+    }
+
+    body:has(main:hover) .yeti {
+      --look-x: 0.8;
+      --look-y: -1;
+    }
+
+    body:has(> div > aside:hover) .yeti {
+      --look-x: -1;
+      --look-y: -0.6;
+    }
+
+    body:has([data-look-x="1"]:hover) .yeti {
+      --look-x: -1;
+    }
+
+    body:has([data-look-x="2"]:hover) .yeti {
+      --look-x: -0.5;
+    }
+
+    body:has([data-look-x="3"]:hover) .yeti {
+      --look-x: 0;
+    }
+
+    body:has([data-look-x="4"]:hover) .yeti {
+      --look-x: 0.4;
+    }
+
+    body:has([data-look-x="5"]:hover) .yeti {
+      --look-x: 0.75;
+    }
+
+    body:has([data-look-x="6"]:hover) .yeti {
+      --look-x: 1;
+    }
+
+    body:has([data-look-y="1"]:hover) .yeti {
+      --look-y: -1;
+    }
+
+    body:has([data-look-y="2"]:hover) .yeti {
+      --look-y: 0;
+    }
+
+    body:has([data-look-y="3"]:hover) .yeti {
+      --look-y: 0.6;
+    }
+
+    body:has([data-look-y="4"]:hover) .yeti {
+      --look-y: 1;
+    }
+  }
+</style>

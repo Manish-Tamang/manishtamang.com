@@ -1,7 +1,8 @@
 ---
 import BlurImage from "@/components/ui/BlurImage.astro"
+import TopicBadge from "@/components/blog/TopicBadge.astro"
 import GitHub from "@/components/icons/GitHub.astro"
-import { formatDate, postPath, type Post } from "@/lib/blog"
+import { formatDate, postPath, readingTime, type Post } from "@/lib/blog"
 
 export interface Props {
   post: Post
@@ -10,6 +11,8 @@ export interface Props {
 
 const { post, index } = Astro.props
 const { id, data } = post
+
+const clamp = data.title.length <= 28 ? "line-clamp-4" : data.title.length <= 54 ? "line-clamp-3" : "line-clamp-2"
 
 const rotations = ["-rotate-3", "rotate-1", "rotate-3"]
 ---
@@ -20,26 +23,25 @@ const rotations = ["-rotate-3", "rotate-1", "rotate-3"]
   data-track-slug={id}
   data-track-from="home-cards"
   class:list={[
-    "group relative flex h-[340px] w-[260px] flex-col rounded-xl border border-border/50 bg-white shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:z-30 hover:-translate-y-8 hover:scale-105 hover:rotate-0 dark:bg-[#1C1C1C]",
+    "group relative flex h-[336px] w-[260px] flex-col rounded-xl border border-border/50 bg-white shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:z-30 hover:-translate-y-5 hover:scale-105 hover:rotate-0 dark:bg-[#1C1C1C]",
     rotations[index % rotations.length],
   ]}
 >
-  <div class="relative h-36 w-full overflow-hidden rounded-t-xl bg-muted">
+  <div class="relative h-36 w-full shrink-0 overflow-hidden rounded-t-xl bg-muted">
     {data.cover ? (
-      <BlurImage src={data.cover} alt={data.title} widths={[260, 520]} sizes="260px" quality={75} class="size-full object-cover transition-transform duration-500 group-hover:scale-110" />
+      <BlurImage src={data.cover} alt={data.title} widths={[260, 520]} sizes="260px" quality={75} class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
     ) : (
       <div class="flex size-full items-center justify-center">
         <GitHub class="size-8 text-zinc-400/20" />
       </div>
     )}
-    <div class="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
   </div>
-  <div class="flex flex-1 flex-col rounded-b-xl border-t border-border bg-white p-5 dark:bg-[#1C1C1C]">
-    <div class="mb-3 flex items-center justify-between text-xs leading-[1.125rem] text-muted-foreground">
-      <span class="rounded-sm bg-muted px-1.5 font-medium">Blog</span>
-      <time datetime={data.date.toISOString()} class="tabular-nums">{formatDate(data.date, { month: "short", day: "numeric" })}</time>
+  <div class="flex flex-1 flex-col rounded-b-xl border-t border-border bg-white p-4 dark:bg-[#1C1C1C]">
+    <div class="mb-2.5 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+      {data.topic && <TopicBadge topic={data.topic} />}
+      <span class="whitespace-nowrap tabular-nums"><time datetime={data.date.toISOString()}>{formatDate(data.date, { month: "short", day: "numeric" })}</time> · {readingTime(post)} min</span>
     </div>
-    <h3 class="mb-1 line-clamp-2 text-base leading-[1.375rem] tracking-[-0.011em] font-subsection text-heading">{data.title}</h3>
-    <p class="line-clamp-3 text-[0.8125rem]/[1.125rem] tracking-[-0.003em] text-muted-foreground">{data.description}</p>
+    <h3 class="mb-1.5 line-clamp-3 text-[0.9375rem]/[1.1875rem] tracking-[-0.014em] font-[450] text-heading">{data.title}</h3>
+    <p class:list={["text-xs/[1.0625rem] text-muted-foreground", clamp]}>{data.description}</p>
   </div>
 </a>

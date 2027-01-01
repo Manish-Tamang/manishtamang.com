@@ -111,12 +111,12 @@
   top: 0;
   left: 0;
   z-index: 60;
-  overflow: hidden;
+  clip-path: inset(0 0 -6px);
   border-radius: var(--radius-md);
   background: rgb(0 0 0 / 0.85);
   color: #fff;
   font-size: 11px;
-  line-height: 1.2;
+  line-height: 14px;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -126,17 +126,44 @@
     width 260ms var(--ease-out-soft);
 }
 
+.travel-tip::after {
+  position: absolute;
+  top: 100%;
+  left: var(--arrow, 50%);
+  width: 10px;
+  height: 5px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+  translate: -50%;
+  transition: left 260ms var(--ease-out-soft);
+}
+
 .travel-tip > span {
   display: inline-block;
   padding: 4px 8px;
   vertical-align: top;
 }
 
+.travel-tip[data-wide] {
+  background: #000;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.travel-tip[data-wide] > span {
+  width: 15.5rem;
+  padding: 8px 11px;
+  white-space: normal;
+  text-wrap: pretty;
+}
+
 .travel-tip[data-open] {
   opacity: 1;
 }
 
-.travel-tip[data-still] {
+.travel-tip[data-still],
+.travel-tip[data-still]::after {
   transition: none;
 }
 

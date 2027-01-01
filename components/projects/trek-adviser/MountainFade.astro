@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets"
+import Demo from "@/components/blog/demo/Demo.astro"
+import Tabs from "@/components/blog/demo/Tabs.astro"
+import mountains from "@/assets/projects/trek-adviser/mountains.webp"
+---
+
+<Demo plain state="fade" caption="White covers the top 40% of the photo, then clears. A second, shorter fade closes the bottom edge.">
+  <Tabs
+    slot="controls"
+    label="Mountain fade"
+    selected="fade"
+    options={[
+      { label: "With the fade", value: "fade" },
+      { label: "Photo only", value: "photo" },
+    ]}
+  />
+  <div class="stage">
+    <Image src={mountains} alt="A grey mountain range" widths={[720, 1440]} sizes="(max-width: 768px) 100vw, 720px" />
+    <div class="fade" aria-hidden="true"></div>
+  </div>
+</Demo>
+
+<style>
+  .stage {
+    position: relative;
+    height: 20rem;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: #ffffff;
+  }
+
+  .stage img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  .fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, #ffffff, rgb(255 255 255 / 0.7) 14%, transparent 30%),
+      linear-gradient(to bottom, #ffffff 40%, transparent);
+    transition: opacity 400ms var(--ease-out-soft);
+  }
+
+  :global([data-state="photo"]) .fade {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade {
+      transition: none;
+    }
+  }
+</style>

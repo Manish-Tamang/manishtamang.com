@@ -3,7 +3,7 @@
  * Spotify-style card with a vinyl record tucked into the bottom-right corner.
  * Shows the favourite passed in, then swaps to what's playing via /api/now-playing.
  */
-import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
 import BentoCard from "./BentoCard.astro"
 
 export interface Props {
@@ -23,15 +23,17 @@ const { title, artist, albumImageUrl, songUrl, class: className } = Astro.props
   <div class="relative z-10 flex flex-1 flex-col justify-between gap-3">
     <div>
       <div class="mb-2 flex items-start justify-between">
-        <p class="flex items-center gap-1.5 text-xs font-medium whitespace-nowrap text-[#1DB954]">
+        <p class="flex items-center gap-1.5 text-xs font-medium whitespace-nowrap text-[#117A37]">
           <span data-np-dot hidden class="relative flex size-1.5">
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#1DB954] opacity-75"></span>
             <span class="relative inline-flex size-1.5 rounded-full bg-[#1DB954]"></span>
           </span>
           <span data-np-label>Recent favourite</span>
         </p>
-        <svg class="size-4 shrink-0 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg data-play-morph class="size-4 shrink-0 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.308c-.216.354-.675.467-1.03.251-2.859-1.747-6.458-2.143-10.697-1.176-.406.093-.815-.162-.908-.568-.093-.406.162-.815.568-.908 4.636-1.06 8.599-.606 11.815 1.357.355.216.468.677.252 1.031v.013zm1.467-3.264c-.273.443-.849.584-1.292.311-3.272-2.012-8.259-2.593-12.127-1.417-.5.152-1.026-.131-1.178-.631-.152-.5.131-1.026.631-1.178 4.414-1.339 9.897-.687 13.655 1.619.443.273.584.85.311 1.296zm.127-3.411c-3.924-2.33-10.387-2.544-14.153-1.401-.602.182-1.242-.164-1.425-.766-.182-.602.164-1.242.766-1.425 4.316-1.31 11.439-1.062 15.961 1.621.542.321.72 1.022.399 1.564-.321.542-1.022.72-1.564.399l.016.008z"></path>
+          <circle class="cover" cx="12" cy="12" r="11"></circle>
+          <path class="play" d="M9.5 7.5v9l7-4.5z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"></path>
         </svg>
       </div>
       <!-- Two copies scrolling by half their width, so the loop has no seam -->
@@ -48,15 +50,15 @@ const { title, artist, albumImageUrl, songUrl, class: className } = Astro.props
       href={songUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="group/link flex w-fit items-center gap-1 text-xs font-medium text-[#1DB954] underline-offset-[0.2em] hover:underline"
+      class="flex w-fit items-center gap-1 text-xs font-medium text-[#117A37] underline-offset-[0.2em] hover:underline"
     >
       View track
-      <ArrowUpRight class="size-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+      <ArrowMorph to="up-right" class="size-3" />
     </a>
   </div>
 
   <div class="absolute -right-10 -bottom-10 z-10 transition-all duration-500 group-hover:-right-4 group-hover:-bottom-4 group-hover:z-50 group-hover:scale-110">
-    <svg viewBox="0 0 179 171" fill="none" class="size-32" aria-hidden="true">
+    <svg viewBox="0 0 179 171" fill="none" class="size-24 md:size-28" aria-hidden="true">
       <circle cx="89.5" cy="104.5" r="89.5" fill="#121212"></circle>
       <circle cx="89.501" cy="104.5" r="87.06" stroke="#282828" stroke-width="2"></circle>
       <circle cx="89.4992" cy="104.5" r="80.3" stroke="#181818" stroke-width="0.5"></circle>
@@ -108,3 +110,30 @@ const { title, artist, albumImageUrl, songUrl, class: className } = Astro.props
     pollNowPlaying(render)
   }
 </script>
+
+<style>
+  [data-play-morph] :is(.cover, .play) {
+    opacity: 0;
+    transform-origin: 12px 12px;
+    transition:
+      transform 320ms var(--ease-out-soft),
+      opacity 160ms linear;
+  }
+
+  [data-play-morph] .play {
+    transform: rotate(-90deg) scale(0.4);
+  }
+
+  @media (hover: hover) {
+    :global([data-now-playing]:hover) [data-play-morph] :is(.cover, .play) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-play-morph] :is(.cover, .play) {
+      transition: none;
+    }
+  }
+</style>
