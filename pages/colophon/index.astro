@@ -8,7 +8,7 @@ import Prose from "@/components/typography/Prose.astro"
 import Link from "@/components/ui/Link.astro"
 import ToolItem from "@/components/uses/ToolItem.astro"
 import ColorStrip from "@/components/colophon/ColorStrip.astro"
-import { designCredits, fonts, inspirations, launchDate, palette, services, stack } from "@/data/colophon"
+import { designCredits, fonts, inspirations, launchDate, palette, services, stack, usedBy } from "@/data/colophon"
 import { BLANK_IMAGE } from "@/lib/defer"
 import { highlighter } from "@/lib/highlight"
 
@@ -174,6 +174,18 @@ const dmcaId = "c4b71fdb-965c-43a1-bdfc-734439b4056b"
     <p class="mt-4 text-sm text-muted-foreground">
       And to many more talented developers and designers whose work has unknowingly shaped my approach. Thank you all.
     </p>
+  </section>
+
+  <section class={section}>
+    <h2 class={sectionTitle}>My designs used by others</h2>
+    <p class="text-sm">Other websites that use my design:</p>
+    <ul class="mt-2 list-disc space-y-1 pl-5 text-sm marker:text-muted-foreground">
+      {usedBy.map(({ name, url }) => (
+        <li>
+          <a class="hl-link" style={highlight()} href={url} target="_blank" rel="nofollow noopener noreferrer">{name}</a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <a
