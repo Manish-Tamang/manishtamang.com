@@ -1,0 +1,116 @@
+---
+title: "TravAction Nepal"
+tagline: "Volunteering site built with Next.js"
+description: "The website for a volunteering organisation run from Kathmandu, Nepal, and how it was designed and built."
+metaDescription: "The website for TravAction Nepal, a locally-run Kathmandu organisation placing volunteers in Nepal communities since 2004."
+date: "2026-04-16T17:05:00.000Z"
+updated: "2027-01-01T00:00:00.000Z"
+projectUrl: "https://travactionnepal.org"
+tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Sanity", "GSAP", "Resend", "Cloudflare Turnstile"]
+cover: ./cover.webp
+coverAlt: "The TravAction Nepal homepage"
+featured: 2
+summary: "Website for a locally run Kathmandu organisation placing volunteers in Nepal communities."
+borderless: true
+shots:
+  - src: ./shot-1.webp
+    alt: "Homepage"
+  - src: ./shot-2.webp
+    alt: "Pricing"
+  - src: ./shot-3.webp
+    alt: "FAQs"
+  - src: ./shot-4.webp
+    alt: "Apply to volunteer"
+---
+
+import Demo from "@/components/blog/demo/Demo.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import ColorStrip from "@/components/colophon/ColorStrip.astro"
+import ApplySteps from "@/components/projects/travaction-nepal/ApplySteps.astro"
+import Buttons from "@/components/projects/travaction-nepal/Buttons.astro"
+import TypeRoles from "@/components/projects/travaction-nepal/TypeRoles.astro"
+
+export const tree = `
+app/
+  (frontend)/        # public pages
+    placements/      # volunteer and internship programs
+    package/         # charity tours
+    apply-now/       # the application form
+    blog/
+  api/               # applications, drafts, page updates
+  studio/            # Sanity Studio
+components/
+  home/              # homepage sections
+  apply-now/         # form steps, stepper, validation
+  global/            # header, footer, rich text
+  shared/            # buttons and other reused parts
+lib/
+  sanity/            # queries and schema
+  emails/            # application emails
+  fonts.ts           # every font, loaded locally
+`
+
+TravAction Nepal has placed volunteers in Nepal communities since 2004. It's run from Kathmandu by people who know the schools and families they work with. The site shows the programs, explains the costs and takes applications.
+
+## Typography
+
+Three fonts do most of the work. Inter runs the homepage, the menu and the buttons. Rubik is for headings on inner pages, and Roboto is for reading and forms.
+
+<TypeRoles />
+
+Headings are bold and slightly tight. Reading text goes the other way, with a little extra space between letters.
+
+## Colour
+
+Orange comes from the logo and is kept for actions. Navy and deep teal carry the headings, so the photos stay the brightest thing on the page.
+
+<Demo caption="Hover a swatch for its hex, click to copy it.">
+  <ColorStrip
+    label="TravAction Nepal colours"
+    swatches={[
+      { name: "Orange", hex: "#e8834a", use: "Main buttons and links" },
+      { name: "Saffron", hex: "#ff9f1c", use: "Small labels" },
+      { name: "Navy", hex: "#172541", use: "Headings" },
+      { name: "Deep teal", hex: "#0b3d4e", use: "Charity tour pages" },
+      { name: "Slate", hex: "#2b343b", use: "Top bar and blog headings" },
+      { name: "Line", hex: "#dce3e8", use: "Borders" },
+      { name: "Mist", hex: "#f4f7f8", use: "Quiet panels" },
+    ]}
+  />
+</Demo>
+
+## Buttons
+
+Every button comes from one file, so they share the same 4px corners, weight and press effect. Only the colour changes, and each colour has one job.
+
+<Buttons />
+
+## Pages
+
+<Grid>
+  <Figure caption="Pricing">
+    ![The Pricing page, with a table of program fees by week](./shot-2.webp)
+  </Figure>
+  <Figure caption="Apply to volunteer">
+    ![The application form, on the first of four steps](./shot-4.webp)
+  </Figure>
+</Grid>
+
+## Application form
+
+The form asks for a lot, so it's split into four short steps.
+
+<ApplySteps />
+
+1. Each step is checked before the next one opens.
+2. The server checks the captcha and every answer again.
+3. The application is saved in Sanity, marked as new.
+4. The applicant and the team each get an email. If an email fails, the application is still saved.
+
+## File structure
+
+It's a Next.js app with the Sanity Studio built in at `/studio`, so the team can edit pages, programs and posts without touching code.
+
+<FileTree tree={tree} />

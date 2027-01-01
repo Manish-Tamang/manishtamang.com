@@ -1,0 +1,79 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const roles = [
+  { name: "Inter", use: "homepage headings, menu and buttons", sample: "More than a visit, a connection.", class: "inter" },
+  { name: "Rubik", use: "headings on inner pages", sample: "Apply to volunteer in Nepal", class: "rubik" },
+  {
+    name: "Roboto",
+    use: "reading text and forms",
+    sample: "Our team in Kathmandu reviews every application and replies within 48 hours.",
+    class: "roboto",
+  },
+]
+---
+
+<Demo caption="The three fonts, set the way the site uses them.">
+  <div class="space-y-6">
+    {
+      roles.map((role) => (
+        <div>
+          <p class="text-xs text-muted-foreground">
+            {role.name} · {role.use}
+          </p>
+          <p class:list={["mt-1", role.class]}>{role.sample}</p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  @font-face {
+    font-family: "Rubik";
+    src: url("../../../assets/fonts/Rubik-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Roboto";
+    src: url("../../../assets/fonts/Roboto-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  .inter,
+  .rubik {
+    color: #172541;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .inter {
+    font-size: clamp(1.75rem, 7vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  .rubik {
+    font-family: "Rubik", var(--font-sans);
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .roboto {
+    font-family: "Roboto", var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.625rem;
+    letter-spacing: 0.02em;
+    color: #3d4a63;
+  }
+
+  :global(.dark) :is(.inter, .rubik) {
+    color: #b9c7e6;
+  }
+
+  :global(.dark) .roboto {
+    color: var(--color-foreground);
+  }
+</style>

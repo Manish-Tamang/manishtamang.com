@@ -1,0 +1,120 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+import Tabs from "@/components/blog/demo/Tabs.astro"
+
+const steps = [
+  { value: "personal", label: "Personal", title: "Personal details", fields: ["Full name", "Date of birth", "Email", "Phone number", "Country", "Gender", "Home address", "Available on"] },
+  { value: "program", label: "Program", title: "Program selection", fields: ["Program name", "Preferred start date", "Duration", "How did you find us?", "Social profile"] },
+  { value: "background", label: "Background", title: "Background & motivation", fields: ["Objective", "Concerns or questions", "Prior experience"] },
+  { value: "review", label: "Review", title: "Review & submit", fields: ["Every answer, ready to check", "Security check"] },
+]
+---
+
+<Demo state="personal" caption="Finished steps turn navy, the current one is orange. You can go back to a step, but not skip ahead.">
+  <Tabs slot="controls" label="Form step" selected="personal" options={steps.map(({ value, label }) => ({ value, label }))} />
+  <div class="card">
+    <div class="bars" aria-hidden="true">{steps.map(() => <i />)}</div>
+    {
+      steps.map(({ value, title, fields }, index) => (
+        <div class="step" data-step={value}>
+          <p class="count">Step {index + 1} of 4</p>
+          <p class="title">{title}</p>
+          <ul>
+            {fields.map((field) => (
+              <li>{field}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  .card {
+    min-height: 15rem;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #172541;
+  }
+
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .bars i {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: #e8eaed;
+    transition: background-color 300ms;
+  }
+
+  :global([data-state="personal"]) .bars i:nth-child(1),
+  :global([data-state="program"]) .bars i:nth-child(2),
+  :global([data-state="background"]) .bars i:nth-child(3),
+  :global([data-state="review"]) .bars i:nth-child(4) {
+    background: #e8834a;
+  }
+
+  :global([data-state="program"]) .bars i:nth-child(-n + 1),
+  :global([data-state="background"]) .bars i:nth-child(-n + 2),
+  :global([data-state="review"]) .bars i:nth-child(-n + 3) {
+    background: #172541;
+  }
+
+  .step {
+    display: none;
+    margin-top: 1rem;
+  }
+
+  :global([data-state="personal"]) [data-step="personal"],
+  :global([data-state="program"]) [data-step="program"],
+  :global([data-state="background"]) [data-step="background"],
+  :global([data-state="review"]) [data-step="review"] {
+    display: block;
+  }
+
+  .count,
+  .title {
+    margin: 0;
+  }
+
+  .count {
+    color: #b85a24;
+    font-size: 0.8125rem;
+  }
+
+  .title {
+    margin-top: 0.125rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .step ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.875rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step li {
+    margin: 0;
+    padding: 0.4375rem 0.75rem;
+    border: 1px solid #dce3e8;
+    border-radius: 4px;
+    color: #3d4a63;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars i {
+      transition: none;
+    }
+  }
+</style>
