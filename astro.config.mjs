@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite"
 import vercel from "@astrojs/vercel"
 import mdx from "@astrojs/mdx"
 import { placeholders } from "./lib/shiki/placeholders.mjs"
+import { searchIndex } from "./lib/search-index.mjs"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 
 // Slugs and titles for server routes, so they don't bundle every post's content
@@ -24,7 +25,7 @@ export default defineConfig({
 
   // Pages are prerendered; only routes with `prerender = false` (the API) run on Vercel.
   adapter: vercel(),
-  integrations: [mdx()],
+  integrations: [mdx(), searchIndex()],
 
   // Code blocks are highlighted at build time; both themes are emitted as CSS variables
   // and switched by the .dark class in prose.css

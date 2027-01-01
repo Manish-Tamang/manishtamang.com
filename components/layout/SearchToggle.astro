@@ -1,0 +1,260 @@
+---
+import Kbd from "@/components/ui/Kbd.astro"
+import Search from "@/components/icons/Search.astro"
+import SearchMorph from "@/components/icons/SearchMorph.astro"
+---
+
+<button
+  type="button"
+  data-search-toggle
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K Meta+K"
+  aria-label="Search the site"
+  title="Search (Ctrl K)"
+  class="relative flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors before:absolute before:-inset-x-0.5 before:-inset-y-2 hover:text-accent"
+>
+  <SearchMorph class="size-4" />
+</button>
+
+<dialog
+  data-search-dialog
+  aria-label="Search the site"
+  class="modal modal-pop mx-auto mt-[12dvh] mb-auto h-[min(30rem,76dvh)] w-[calc(100%-2rem)] max-w-xl flex-col overflow-hidden rounded-2xl bg-background p-0 text-sm text-foreground shadow-[0_24px_64px_rgb(0_0_0/0.18)] backdrop:bg-black/40 open:flex dark:border dark:border-border"
+>
+  <div class="flex h-14 flex-none items-center gap-3 border-b border-border pr-3 pl-5">
+    <Search class="size-4 flex-none text-muted-foreground" />
+    <input
+      data-search-input
+      type="text"
+      role="combobox"
+      aria-label="Search the site"
+      aria-expanded="true"
+      aria-autocomplete="list"
+      aria-controls="site-search-results"
+      placeholder="Search"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      class="h-full min-w-0 flex-1 bg-transparent text-base text-heading outline-none placeholder:text-muted-foreground"
+    />
+    <span data-search-count role="status" class="flex-none text-xs text-muted-foreground tabular-nums"></span>
+    <button
+      type="button"
+      data-search-close
+      aria-label="Close search"
+      class="flex size-8 flex-none cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-accent"
+    >
+      <SearchMorph class="size-4" />
+    </button>
+  </div>
+
+  <div class="relative min-h-0 flex-1">
+    <div id="site-search-results" data-search-results role="listbox" aria-label="Results" class="h-full scroll-pt-9 scroll-pb-2 overflow-y-auto overscroll-contain px-2 pb-2"></div>
+    <p data-search-status role="status" hidden class="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-muted-foreground"></p>
+  </div>
+
+  <div class="hidden flex-none items-center gap-4 border-t border-border px-5 py-2.5 text-xs text-muted-foreground sm:flex">
+    <span class="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> Move</span>
+    <span class="flex items-center gap-1.5"><Kbd>↵</Kbd> Open</span>
+    <span class="flex items-center gap-1.5"><Kbd>Esc</Kbd> Close</span>
+  </div>
+</dialog>
+
+<template data-search-group>
+  <div role="group">
+    <p data-group-label class="sticky top-0 z-10 bg-background px-3 pt-3 pb-1.5 text-xs text-muted-foreground"></p>
+  </div>
+</template>
+
+<template data-search-row>
+  <a role="option" tabindex="-1" aria-selected="false" class="block rounded-lg px-3 py-2 aria-selected:bg-muted">
+    <span data-row-title class="block truncate font-medium text-heading"></span>
+    <span data-row-text class="block truncate text-xs text-muted-foreground"></span>
+  </a>
+</template>
+
+<template data-search-more>
+  <button type="button" role="option" tabindex="-1" aria-selected="false" class="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-xs text-muted-foreground aria-selected:bg-muted aria-selected:text-heading"></button>
+</template>
+
+<script>
+  import { play } from "@/lib/client/sound"
+  import { createSearch, wordStart, type Group, type Result } from "@/lib/client/site-search"
+
+  const SHOWN = 5
+
+  const toggle = document.querySelector<HTMLButtonElement>("[data-search-toggle]")
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search-dialog]")
+
+  if (toggle && dialog) {
+    const input = dialog.querySelector<HTMLInputElement>("[data-search-input]")!
+    const results = dialog.querySelector<HTMLElement>("[data-search-results]")!
+    const status = dialog.querySelector<HTMLElement>("[data-search-status]")!
+    const count = dialog.querySelector<HTMLElement>("[data-search-count]")!
+    const groupTemplate = document.querySelector<HTMLTemplateElement>("[data-search-group]")!
+    const more = document.querySelector<HTMLTemplateElement>("[data-search-more]")!
+    const row = document.querySelector<HTMLTemplateElement>("[data-search-row]")!
+    const icons = document.querySelectorAll<SVGElement>("[data-search-morph]")
+    let search: ReturnType<typeof createSearch> | undefined
+    let loading: Promise<void> | undefined
+    let options: HTMLElement[] = []
+    let active = 0
+
+    const showStatus = (text: string) => {
+      status.textContent = text
+      status.hidden = !text
+    }
+
+    const select = (index: number, scroll = true) => {
+      options[active]?.setAttribute("aria-selected", "false")
+      active = index
+      const option = options[index]
+      if (!option) return input.removeAttribute("aria-activedescendant")
+      option.setAttribute("aria-selected", "true")
+      input.setAttribute("aria-activedescendant", option.id)
+      if (scroll) option.scrollIntoView({ block: "nearest" })
+    }
+
+    const highlight = (element: Element, text: string, words: string[]) => {
+      if (!words.length) return void (element.textContent = text)
+      text.split(wordStart(words)).forEach((part, i) => {
+        if (i % 2 === 0) return element.append(part)
+        const match = document.createElement("span")
+        match.className = "text-accent"
+        match.textContent = part
+        element.append(match)
+      })
+    }
+
+    const clone = (template: HTMLTemplateElement) =>
+      (template.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement
+
+    const toOption = ({ title, text, href }: Result, words: string[]) => {
+      const option = clone(row) as HTMLAnchorElement
+      option.href = href
+      highlight(option.querySelector("[data-row-title]")!, title, words)
+      highlight(option.querySelector("[data-row-text]")!, text, words)
+      return option
+    }
+
+    const collect = () => {
+      options = [...results.querySelectorAll<HTMLElement>("[role=option]")]
+      options.forEach((option, index) => (option.id = `site-search-${index}`))
+    }
+
+    const toGroup = ({ label, results: found }: Group, words: string[]) => {
+      const group = clone(groupTemplate)
+      group.setAttribute("aria-label", label)
+      group.querySelector("[data-group-label]")!.textContent = label
+      const shown = found.length > SHOWN + 1 ? SHOWN : found.length
+      group.append(...found.slice(0, shown).map((result) => toOption(result, words)))
+      if (shown < found.length) {
+        const button = clone(more)
+        button.textContent = `Show ${found.length - shown} more`
+        button.addEventListener("click", () => {
+          const index = options.indexOf(button)
+          button.replaceWith(...found.slice(shown).map((result) => toOption(result, words)))
+          collect()
+          select(index)
+          input.focus()
+        })
+        group.append(button)
+      }
+      return group
+    }
+
+    const render = () => {
+      if (!search) return
+      const { groups, total, words } = search(input.value)
+      results.replaceChildren(...groups.map((group) => toGroup(group, words)))
+      results.scrollTop = 0
+      collect()
+      count.textContent = total ? `${total} ${total === 1 ? "result" : "results"}` : ""
+      showStatus(groups.length ? "" : `No results for “${input.value.trim()}”`)
+      select(0, false)
+    }
+
+    const load = () =>
+      (loading ??= fetch("/search.json")
+        .then((response) => {
+          if (!response.ok) throw new Error(`Search ${response.status}`)
+          return response.json()
+        })
+        .then((entries) => {
+          search = createSearch(entries)
+          render()
+        })
+        .catch(() => {
+          loading = undefined
+          showStatus("Couldn't load search. Close it and try again.")
+        }))
+
+    const open = () => {
+      if (dialog.open) return
+      input.value = ""
+      if (search) render()
+      else {
+        showStatus("Loading...")
+        load()
+      }
+      dialog.showModal()
+      input.focus()
+      play("open")
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (dialog.open) for (const icon of icons) icon.toggleAttribute("data-open", true)
+        }),
+      )
+      window.umami?.track("site-search-open")
+    }
+
+    const close = () => {
+      if (!dialog.open) return
+      play("close")
+      dialog.close()
+    }
+
+    dialog.addEventListener("close", () => {
+      for (const icon of icons) icon.removeAttribute("data-open")
+    })
+    dialog.addEventListener("cancel", () => play("close"))
+
+    toggle.addEventListener("click", open)
+    toggle.addEventListener("pointerenter", load)
+    dialog.querySelector("[data-search-close]")!.addEventListener("click", close)
+    input.addEventListener("input", render)
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) return close()
+      const option = (event.target as Element).closest("a[role=option]")
+      if (option && !event.ctrlKey && !event.metaKey && !event.shiftKey) dialog.close()
+    })
+
+    input.addEventListener("keydown", (event) => {
+      if (event.isComposing || !options.length) return
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault()
+        select((active + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length)
+      } else if (event.key === "Enter") {
+        event.preventDefault()
+        options[active].click()
+      }
+    })
+
+    results.addEventListener("pointermove", (event) => {
+      const option = (event.target as Element).closest<HTMLElement>("[role=option]")
+      const index = option ? options.indexOf(option) : -1
+      if (index >= 0 && index !== active) select(index, false)
+    })
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() !== "k" || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return
+      if ((event.target as HTMLElement).isContentEditable) return
+      if (!dialog.open && document.querySelector("dialog[open]")) return
+      event.preventDefault()
+      if (dialog.open) close()
+      else open()
+    })
+  }
+</script>

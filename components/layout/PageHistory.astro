@@ -14,7 +14,7 @@ const format = (date: string) =>
 ---
 
 {history.total > 0 && (
-  <details class:list={["group text-xs text-muted-foreground", className]}>
+  <details data-search-skip class:list={["group text-xs text-muted-foreground", className]}>
     <summary class="inline-flex cursor-pointer list-none items-center gap-1 select-none transition-colors hover:text-heading [&::-webkit-details-marker]:hidden">
       <span aria-hidden="true" class="inline-block transition-transform group-open:rotate-90">›</span>
       History · {history.total} {history.total === 1 ? "version" : "versions"}
