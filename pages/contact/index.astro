@@ -31,6 +31,7 @@ const helpTips = [
 
 // Field labels sit 6px above their control; every control is one 40px height
 const fieldLabel = "mb-1.5 block text-sm text-muted-foreground"
+const fieldError = "mt-1.5 text-xs text-danger"
 const choice =
   "flex h-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-subtle text-sm transition-colors hover:border-border-strong peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-heading peer-focus-visible:ring-3 peer-focus-visible:ring-ring"
 ---
@@ -73,14 +74,16 @@ const choice =
       <label for="email" class={fieldLabel}>
         Your email address <span class="opacity-70">(required)</span>
       </label>
-      <Input type="email" id="email" name="email" required autocomplete="email" placeholder="hi@example.com" />
+      <Input type="email" id="email" name="email" required autocomplete="email" maxlength={254} placeholder="hi@example.com" aria-describedby="email-error" />
+      <p id="email-error" class={fieldError} hidden></p>
     </div>
 
     <div>
       <label for="message" class={fieldLabel}>
-        Your message <span class="opacity-70">(required)</span>
+        Your message <span class="opacity-70">(required, no links)</span>
       </label>
-      <Textarea id="message" name="message" required rows={5} placeholder="What's on your mind?" class="min-h-32" />
+      <Textarea id="message" name="message" required maxlength={5000} rows={5} placeholder="What's on your mind?" class="min-h-32" aria-describedby="message-error" />
+      <p id="message-error" class={fieldError} hidden></p>
     </div>
 
     <div class="grid gap-5 sm:grid-cols-2">
@@ -172,6 +175,8 @@ const choice =
 </StoryLayout>
 
 <script>
+  import { hasLink, isEmail } from "@/lib/contact"
+
   // Nepal time and a guess at what I'm doing, from the visitor's clock
   const timeEl = document.querySelector<HTMLElement>("[data-nepal-time]")
   const availabilityEl = document.querySelector<HTMLElement>("[data-availability]")
@@ -217,6 +222,47 @@ const choice =
   if (form) {
     const status = form.querySelector<HTMLElement>("[data-form-status]")!
     const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!
+
+    const watch = (name: string, problem: (value: string) => string) => {
+      const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement
+      const note = document.getElementById(`${name}-error`)!
+
+      const check = () => field.setCustomValidity(problem(field.value.trim()))
+      const show = () => {
+        note.textContent = field.validationMessage
+        note.hidden = field.validity.valid
+        field.setAttribute("aria-invalid", String(!field.validity.valid))
+      }
+
+      field.addEventListener("input", () => {
+        check()
+        if (!note.hidden) show()
+      })
+      field.addEventListener("change", () => {
+        check()
+        if (field.value) show()
+      })
+      field.addEventListener("invalid", (event) => {
+        event.preventDefault()
+        show()
+        form.querySelector<HTMLElement>("input:invalid, textarea:invalid")?.focus()
+      })
+      form.addEventListener("reset", () => {
+        note.hidden = true
+        field.removeAttribute("aria-invalid")
+        setTimeout(check)
+      })
+      check()
+    }
+
+    watch("email", (value) => {
+      if (!value) return "Please add your email address."
+      return isEmail(value) ? "" : "That email doesn't look right. Use one like name@example.com."
+    })
+    watch("message", (value) => {
+      if (!value) return "Please write a message."
+      return hasLink(value) ? "Links aren't allowed here. Please remove them and try again." : ""
+    })
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault()
