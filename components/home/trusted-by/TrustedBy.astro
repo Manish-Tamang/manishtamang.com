@@ -9,6 +9,17 @@ const logos = import.meta.glob<{ default: ImageMetadata }>("/assets/logos/*", { 
 // Each logo fits a 112×44 box (sm and up; 96×40 below). Sizing by height alone made
 // wide logos up to 579px wide for that box.
 const fitWidth = ({ width, height }: ImageMetadata) => Math.round(Math.min(112, (44 * width) / height))
+
+const variants = (file: string) => {
+  const light = logos[`/assets/logos/${file}`].default
+  const dark = logos[`/assets/logos/${file.replace(".png", "-dark.png")}`]?.default
+  return dark
+    ? [
+        { src: light, theme: "dark:hidden" },
+        { src: dark, theme: "hidden dark:block" },
+      ]
+    : [{ src: light, theme: "" }]
+}
 ---
 
 <section>
@@ -18,18 +29,20 @@ const fitWidth = ({ width, height }: ImageMetadata) => Math.round(Math.min(112, 
     trust, not just a one-off handoff.
   </SectionHeader>
 
-  <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-10 sm:gap-y-8">
+  <ul data-tips class="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-10 sm:gap-y-8">
     {trustedLogos.map(({ name, file }) => (
-      <li class="flex h-10 w-24 items-center justify-center opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-11 sm:w-28 dark:opacity-60" title={name}>
-        <Image
-          src={logos[`/assets/logos/${file}`].default}
-          alt={name}
-          width={fitWidth(logos[`/assets/logos/${file}`].default)}
-          densities={[1, 2]}
-          quality={70}
-          draggable="false"
-          class="h-full w-auto max-w-full object-contain"
-        />
+      <li class="flex h-10 w-24 items-center justify-center opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-11 sm:w-28 dark:opacity-100 dark:filter-[grayscale(1)_contrast(0.25)_brightness(1.6)] dark:hover:filter-none" data-tip={name}>
+        {variants(file).map(({ src, theme }) => (
+          <Image
+            src={src}
+            alt={name}
+            width={fitWidth(src)}
+            densities={[1, 2]}
+            quality={70}
+            draggable="false"
+            class:list={["h-full w-auto max-w-full object-contain", theme]}
+          />
+        ))}
       </li>
     ))}
   </ul>
