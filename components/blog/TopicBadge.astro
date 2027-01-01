@@ -1,0 +1,19 @@
+---
+import type { Topic } from "@/lib/blog/topics"
+
+export interface Props {
+  topic: Topic
+  class?: string
+}
+
+const { topic, class: className } = Astro.props
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-md border border-border bg-white px-1.5 text-[0.6875rem]/[1.125rem] font-medium whitespace-nowrap text-heading dark:bg-white/5",
+    className,
+  ]}
+>
+  {topic}
+</span>

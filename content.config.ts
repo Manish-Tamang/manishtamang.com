@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content"
 import { glob } from "astro/loaders"
 import { z } from "astro/zod"
+import { topics } from "./lib/blog/topics"
 
 // Blog posts live in content/blog/<slug>/index.mdx, next to their images
 const blog = defineCollection({
@@ -22,6 +23,7 @@ const blog = defineCollection({
       /** Written with AI help; shows an AI tag so readers know up front. */
       ai: z.boolean().default(false),
       draft: z.boolean().default(false),
+      topic: z.enum(topics).optional(),
       kind: z.enum(["post", "docs"]).default("post"),
       product: z
         .object({
