@@ -190,3 +190,7 @@ export const inspirations = [
   { name: "Sayan Dey", url: "https://sayandey.dev/" },
   { name: "Håvard Brynjulfsen", url: "https://www.havardbrynjulfsen.design/" },
 ];
+
+export const usedBy = [
+  { name: "Sushanka Lamichhane", url: "https://sushanka.com.np/" },
+];
