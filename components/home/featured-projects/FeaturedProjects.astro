@@ -2,10 +2,15 @@
 import type { ImageMetadata } from "astro"
 import BlurImage from "@/components/ui/BlurImage.astro"
 import SectionHeader from "@/components/home/SectionHeader.astro"
-import ArrowUpRight from "@/components/icons/ArrowUpRight.astro"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
 import { featuredProjects } from "@/data/home"
+import { faviconDataUri } from "@/lib/favicon"
 
-const images = import.meta.glob<{ default: ImageMetadata }>("/assets/projects/*", { eager: true })
+const covers = import.meta.glob<{ default: ImageMetadata }>("/content/projects/*/cover.webp", { eager: true })
+
+const projects = await Promise.all(
+  featuredProjects.map(async (project) => ({ ...project, favicon: await faviconDataUri(project.link) })),
+)
 
 const truncateWords = (text: string, maxWords: number) => {
   const words = text.trim().split(/\s+/)
@@ -16,11 +21,11 @@ const truncateWords = (text: string, maxWords: number) => {
 <section>
   <SectionHeader title="Featured projects" href="/projects" linkLabel="All projects" />
   <ul class="space-y-6">
-    {featuredProjects.map(({ title, tagline, excerpt, link, image }) => (
+    {projects.map(({ title, tagline, excerpt, link, slug, favicon }) => (
       <li>
         <a href={link} data-track="project-click" data-track-name={title} data-track-from="home-featured" target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
           <BlurImage
-            src={images[`/assets/projects/${image}`].default}
+            src={covers[`/content/projects/${slug}/cover.webp`].default}
             alt={title}
             widths={[180, 360, 720]}
             sizes="(min-width: 768px) 180px, 100vw"
@@ -32,8 +37,9 @@ const truncateWords = (text: string, maxWords: number) => {
             <p class="text-muted-foreground">{tagline}</p>
             <p class="mt-2 line-clamp-2">{truncateWords(excerpt, 18)}</p>
             <span class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+              {favicon && <img src={favicon} alt="" width="14" height="14" class="mr-0.5 size-3.5 shrink-0 rounded-xs" />}
               <span class="truncate">{link.replace(/^https?:\/\//, "")}</span>
-              <ArrowUpRight class="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+              <ArrowMorph to="up-right" class="size-3 shrink-0" />
             </span>
           </div>
         </a>
