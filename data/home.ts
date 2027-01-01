@@ -46,3 +46,19 @@ export const featuredProjects = [
     slug: "maltaed-connects",
   },
 ]
+
+export const reviewTerms: Record<string, string> = {
+  IndieWeb:
+    "A community of people who run their own personal websites instead of relying only on social media. This site is part of its webring.",
+}
+
+export const featuredReviews = [
+  "8104055d-dd60-4635-8f9e-f72c7fd20054",
+  "2rlpZRYFzS17k8CbkXHV",
+  "ddd313de-5be4-49c0-bc48-66472a347f02",
+  "1d881e67-4ed1-4133-a697-977ba968d5ea",
+  "L6lDcDQDdA3BnfX5UkIA",
+  "h2C7xCleCUyhOIFbMkkZ",
+  "LQvEMTBdiy7JZZo5PUIM",
+  "SlgczhYEYyyb9hCOJlKE",
+]
