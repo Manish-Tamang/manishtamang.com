@@ -20,6 +20,9 @@ import hungerStrikeAlbum from "@/assets/images/hunger-strike-album.png"
 // The disc shows the cover at 70px; the source is a 350 KB PNG
 const albumArt = await getImage({ src: hungerStrikeAlbum, width: 140, format: "webp", quality: 75 })
 
+const miniGoleAlt = "Manish as a kid, standing in front of a stone wall"
+const miniGoleFull = await getImage({ src: miniGole, widths: [800, 1280, 1920], format: "webp", quality: 82 })
+
 const recentFavorite = {
   title: "Hunger Strike",
   artist: "Temple of the Dog",
@@ -58,24 +61,36 @@ const cardLink = "mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium 
       <BentoCard tone="image" class="order-3 col-span-2 min-h-50 flex-1 md:order-none md:col-span-1 md:min-h-80">
         <!-- The largest thing on a phone's first screen: phones get a 2:1 crop made for
              the 200px banner (see mini-gole.ts); wider screens the 4:3 photo for the tall column -->
-        <picture>
-          <source media={mobileMedia} srcset={mobileArt.srcSet.attribute} sizes={mobileSizes} type="image/webp" />
-          <BlurImage
-            src={miniGole}
-            alt="Manish as a kid, standing in front of a stone wall"
-            width={800}
-            widths={[480, 800]}
-            sizes="480px"
-            quality={60}
-            loading="eager"
-            fetchpriority="high"
-            position={miniGolePosition}
-            class="absolute inset-0 size-full object-cover"
-          />
-        </picture>
-        <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3">
-          <p class="text-sm font-medium text-white">Mini Gole</p>
-        </div>
+        <button
+          type="button"
+          class="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+          aria-label={`${miniGoleAlt} (view larger)`}
+          data-photo
+          data-src={miniGoleFull.src}
+          data-srcset={miniGoleFull.srcSet.attribute}
+          data-width={miniGole.width}
+          data-height={miniGole.height}
+          data-alt={miniGoleAlt}
+          data-caption="Mini Gole"
+          data-date=""
+        >
+          <picture>
+            <source media={mobileMedia} srcset={mobileArt.srcSet.attribute} sizes={mobileSizes} type="image/webp" />
+            <BlurImage
+              src={miniGole}
+              alt=""
+              width={800}
+              widths={[480, 800]}
+              sizes="480px"
+              quality={60}
+              loading="eager"
+              fetchpriority="high"
+              position={miniGolePosition}
+              class="absolute inset-0 size-full object-cover"
+            />
+          </picture>
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-4 pt-10 pb-3 text-left text-sm font-medium text-white">Mini Gole</span>
+        </button>
       </BentoCard>
 
     </div>
