@@ -11,9 +11,9 @@ const posts = (await getPosts()).slice(0, 3)
   <SectionHeader title="Latest from the blog" href="/blog" linkLabel="All posts" />
 
   <!-- Cards run past the bottom edge; hovering one lifts it clear -->
-  <div class="relative hidden h-[310px] flex-row items-end justify-center gap-2 [clip-path:inset(-4rem_-4rem_0_-4rem)] md:flex">
+  <div class="relative hidden h-[332px] flex-row items-end justify-center gap-2 [clip-path:inset(-4rem_-4rem_0_-4rem)] md:flex">
     {posts.map((post, index) => (
-      <div class="-mb-12 flex min-w-0 flex-1 justify-center">
+      <div class="-mb-6 flex min-w-0 flex-1 justify-center">
         <BlogCard post={post} index={index} />
       </div>
     ))}
