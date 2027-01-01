@@ -3,6 +3,10 @@ type Noise = { noise: number; to?: number; q?: number; length: number; gain: num
 
 const sounds = {
   tick: [{ from: 880, length: 0.035, gain: 0.025 }],
+  note: [
+    { from: 523, length: 0.22, gain: 0.11, type: "triangle" },
+    { from: 1046, length: 0.12, gain: 0.04 },
+  ],
   tap: [
     { noise: 3200, q: 1.5, length: 0.012, gain: 0.12 },
     { from: 420, to: 260, length: 0.04, gain: 0.05 },
@@ -139,5 +143,6 @@ document.addEventListener("pointerover", (event) => {
   const now = performance.now()
   if (now - hoveredAt < HOVER_GAP) return
   hoveredAt = now
-  play("tick", Number(element.dataset.soundNote) % 8)
+  unlock()
+  play("note", Number(element.dataset.soundNote) % 8)
 })
