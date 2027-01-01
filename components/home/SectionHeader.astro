@@ -1,5 +1,5 @@
 ---
-import ArrowRight from "@/components/icons/ArrowRight.astro"
+import ArrowMorph from "@/components/icons/ArrowMorph.astro"
 
 export interface Props {
   title: string
@@ -21,7 +21,7 @@ const { title, href, linkLabel } = Astro.props
         class="inline-flex shrink-0 items-center gap-1 text-sm text-link decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:text-link-hover hover:underline"
       >
         {linkLabel}
-        <ArrowRight class="size-3.5" />
+        <ArrowMorph class="size-3.5" />
       </a>
     )}
   </div>

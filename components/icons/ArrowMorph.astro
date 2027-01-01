@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+export interface Props extends HTMLAttributes<"svg"> {
+  to?: "right" | "up-right" | "up"
+}
+
+const { to = "right", ...props } = Astro.props
+---
+
+<svg data-arrow-morph={to} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {...props}>
+  <g class="arrow">
+    <path class="head" d="m12 5 7 7-7 7"></path>
+    <path class="shaft" d="M19 12H5" pathLength="1"></path>
+  </g>
+</svg>
+
+<style is:global>
+  [data-arrow-morph] {
+    translate: 0 0.07em;
+  }
+
+  [data-arrow-morph] :is(.arrow, .head, .shaft) {
+    transform-origin: 12px 12px;
+    transition:
+      transform 320ms var(--ease-out-soft),
+      stroke-dashoffset 320ms var(--ease-out-soft),
+      opacity 120ms linear;
+  }
+
+  [data-arrow-morph="up"] .arrow {
+    transform: rotate(-90deg);
+  }
+
+  [data-arrow-morph] .head {
+    transform: translateX(-6px);
+  }
+
+  [data-arrow-morph] .shaft {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover [data-arrow-morph="up-right"] .arrow {
+      transform: rotate(-45deg);
+    }
+
+    :is(a, button):hover [data-arrow-morph] .head {
+      transform: none;
+    }
+
+    :is(a, button):hover [data-arrow-morph] .shaft {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  :is(a, button):is(:focus-visible, :active) [data-arrow-morph="up-right"] .arrow {
+    transform: rotate(-45deg);
+  }
+
+  :is(a, button):is(:focus-visible, :active, [data-rising]) [data-arrow-morph] .head {
+    transform: none;
+  }
+
+  :is(a, button):is(:focus-visible, :active, [data-rising]) [data-arrow-morph] .shaft {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-arrow-morph] :is(.arrow, .head, .shaft) {
+      transition: none;
+    }
+  }
+</style>
