@@ -1,0 +1,99 @@
+---
+import { BLANK_IMAGE } from "@/lib/defer"
+
+const WIDTH = 1793
+const HEIGHT = 240
+
+const flowers = [
+  { name: "pink", layer: 3, box: [19, 144, 78, 126], area: [0, 148, 92, 92] },
+  { name: "sunflower", layer: 2, box: [88, 35, 176, 235], area: [92, 38, 170, 202] },
+  { name: "tulip", layer: 3, box: [255, 132, 88, 138], area: [262, 130, 73, 110] },
+  { name: "anemone", layer: 2, box: [306, 73, 162, 197], area: [335, 74, 103, 166] },
+  { name: "yellow", layer: 4, box: [434, 38, 192, 232], area: [438, 40, 184, 200] },
+  { name: "poppy", layer: 4, box: [606, 76, 139, 194], area: [622, 78, 84, 162] },
+  { name: "lily", layer: 3, box: [693, 20, 152, 250], area: [706, 22, 116, 218] },
+  { name: "hibiscus", layer: 1, box: [814, 21, 190, 249], area: [822, 22, 170, 218] },
+  { name: "magnolia", layer: 5, box: [992, 123, 116, 147], area: [992, 122, 100, 118] },
+  { name: "iris", layer: 4, box: [1082, 84, 130, 186], area: [1092, 84, 113, 112] },
+  { name: "dahlia", layer: 6, box: [1117, 198, 57, 72], area: [1105, 196, 75, 44] },
+  { name: "peony", layer: 3, box: [1175, 97, 137, 173], area: [1205, 98, 85, 142] },
+  { name: "paradise", layer: 1, box: [1271, 1, 186, 269], area: [1290, 4, 158, 136] },
+  { name: "star", layer: 2, box: [1445, 43, 120, 227], area: [1448, 44, 108, 121] },
+  { name: "berries", layer: 5, box: [1382, 140, 189, 130], area: [1362, 140, 194, 100] },
+  { name: "sunflower-two", layer: 3, box: [1552, 39, 163, 231], area: [1556, 38, 152, 202] },
+  { name: "firecracker", layer: 4, box: [1711, 162, 65, 108], area: [1708, 160, 85, 80] },
+]
+
+const lookColumn = (center: number) => [100, 140, 190, 290, 540].filter((edge) => center > edge).length + 1
+
+const percent = (value: number, total: number) => `${((value / total) * 100).toFixed(3)}%`
+---
+
+<div class="flowers" aria-hidden="true">
+  <div class="bed" style={`aspect-ratio: ${WIDTH} / ${HEIGHT}`}>
+    {
+      flowers.map(({ name, layer, box: [x, y, width, height], area: [left, top, areaWidth, areaHeight] }) => (
+        <span
+          class="flower"
+          data-look-x={lookColumn(left + areaWidth / 2)}
+          data-look-y="4"
+          style={{
+            left: percent(left, WIDTH),
+            top: percent(top, HEIGHT),
+            width: percent(areaWidth, WIDTH),
+            height: percent(areaHeight, HEIGHT),
+            zIndex: layer,
+          }}
+        >
+          <img
+            src={BLANK_IMAGE}
+            data-defer-src={`/images/flowers/${name}.webp`}
+            alt=""
+            width={width}
+            height={height}
+            decoding="async"
+            draggable="false"
+            style={{
+              left: percent(x - left, areaWidth),
+              top: percent(y - top, areaHeight),
+              width: percent(width, areaWidth),
+              height: percent(height, areaHeight),
+            }}
+          />
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .flowers {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .bed {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .flower {
+    position: absolute;
+    pointer-events: auto;
+  }
+
+  .flower img {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+    transition: translate 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .flower:hover img {
+      translate: 0 -8px;
+    }
+  }
+</style>
