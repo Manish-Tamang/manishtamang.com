@@ -1,0 +1,58 @@
+---
+import ChevronDown from "@/components/icons/ChevronDown.astro"
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const links = ["Read our story", "View all", "More info"]
+---
+
+<Demo caption="Hover one. The ring fills with green and the arrow turns white.">
+  <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 py-2">
+    {
+      links.map((label) => (
+        <button type="button" class="arrow-link">
+          <span class="ring">
+            <ChevronDown class="size-5 -rotate-90" />
+          </span>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  .arrow-link {
+    --green: #03661e;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--green);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: var(--cursor-hand);
+  }
+
+  :global(.dark) .arrow-link {
+    --green: #7cc793;
+  }
+
+  .ring {
+    display: grid;
+    place-items: center;
+    padding: 0.25rem;
+    border: 2px solid var(--green);
+    border-radius: 999px;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+
+  .arrow-link:is(:hover, :focus-visible) .ring {
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  :global(.dark) .arrow-link:is(:hover, :focus-visible) .ring {
+    color: #161616;
+  }
+</style>

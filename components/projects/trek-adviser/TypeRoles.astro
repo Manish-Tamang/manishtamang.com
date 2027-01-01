@@ -1,0 +1,65 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+---
+
+<Demo caption="The three voices, set the way the site uses them.">
+  <div class="space-y-6">
+    <div>
+      <p class="text-xs text-muted-foreground">Times New Roman · hero and section titles</p>
+      <p class="serif">Experience <b>Nepal</b> & Explore <b>Himalayan Adventures!</b></p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">Inter, wide capitals · small labels</p>
+      <p class="label">Local experts</p>
+    </div>
+    <div>
+      <p class="text-xs text-muted-foreground">Inter · reading text</p>
+      <p class="body">Trekadviser is a leading hiking and trekking private travel company in Nepal.</p>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .serif {
+    margin-top: 0.25rem;
+    color: #1f1f1f;
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(1.875rem, 7vw, 3rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+  }
+
+  .serif b {
+    color: #03661e;
+    font-weight: inherit;
+  }
+
+  .label {
+    margin-top: 0.375rem;
+    color: #c20000;
+    font-size: 0.78125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .body {
+    margin-top: 0.25rem;
+    color: #5f5f5f;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  :global(.dark) :is(.serif, .body) {
+    color: var(--color-foreground);
+  }
+
+  :global(.dark) .serif b {
+    color: #7cc793;
+  }
+
+  :global(.dark) .label {
+    color: #ff8a8a;
+  }
+</style>
