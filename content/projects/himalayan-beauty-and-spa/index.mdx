@@ -1,0 +1,128 @@
+---
+title: "Himalayan Beauty & Spa"
+tagline: "Ayurvedic spa in Pasila, Helsinki"
+description: "The website for an Ayurvedic spa in Helsinki, and how it was designed and built."
+metaDescription: "The website for Himalayan Beauty & Spa, an Ayurvedic spa in Pasila, Helsinki, and how it was designed and built."
+date: "2026-06-22T15:21:00.000Z"
+updated: "2027-01-02T00:00:00.000Z"
+projectUrl: "https://himalayanbeauty.fi/en/"
+tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Stripe", "Resend", "Timma"]
+cover: ./cover.webp
+coverAlt: "The Himalayan Beauty & Spa homepage"
+featured: 3
+summary: "Website for a Helsinki spa bringing together Himalayan warmth and Nordic clarity."
+borderless: true
+shots:
+  - src: ./shot-1.webp
+    alt: "Homepage"
+  - src: ./shot-2.webp
+    alt: "Treatments and prices"
+  - src: ./shot-3.webp
+    alt: "Shirodhara ritual"
+  - src: ./shot-4.webp
+    alt: "Spa gift cards"
+---
+
+import Demo from "@/components/blog/demo/Demo.astro"
+import Figure from "@/components/blog/mdx/Figure.astro"
+import FileTree from "@/components/blog/mdx/FileTree.astro"
+import Grid from "@/components/blog/mdx/Grid.astro"
+import ColorStrip from "@/components/colophon/ColorStrip.astro"
+import Buttons from "@/components/projects/himalayan-beauty-and-spa/Buttons.astro"
+import DoshaCards from "@/components/projects/himalayan-beauty-and-spa/DoshaCards.astro"
+import PriceBand from "@/components/projects/himalayan-beauty-and-spa/PriceBand.astro"
+import TypeRoles from "@/components/projects/himalayan-beauty-and-spa/TypeRoles.astro"
+
+export const tree = `
+src/
+  app/
+    [lang]/          # every page, in Finnish and English
+    api/             # gift card checkout and Stripe webhook
+  components/
+    home/            # homepage sections
+    treatment/       # treatment page and booking card
+    gift-card/       # form and live preview
+    sections/        # page headers, bands and titles
+    ui/              # icons, badges and images
+  copy/              # the text, in both languages
+  lib/               # treatments, prices, search and SEO
+`
+
+Himalayan Beauty & Spa is a small spa in Pasila, Helsinki. Its founder, Shila, trained in Ayurveda in Nepal. The site shows the treatments and prices, sells gift cards and sends people to book on Timma.
+
+## Typography
+
+Rubik is for headings and prices. Its rounded corners keep the page friendly. Söhne handles the reading text, the menu and the buttons.
+
+<TypeRoles />
+
+## Colour
+
+Gold comes from the logo and the lit wall in the reception. Cream and a warm near-black sit around it, so nothing on the page is a cold grey.
+
+<Demo caption="Hover a swatch for its hex, click to copy it.">
+  <ColorStrip
+    label="Himalayan Beauty & Spa colours"
+    swatches={[
+      { name: "Light gold", hex: "#f2c94c", use: "Icon badges and the top of buttons" },
+      { name: "Gold", hex: "#d4a72c", use: "The bottom of buttons" },
+      { name: "Bronze", hex: "#7d5f29", use: "Prices, links and small labels" },
+      { name: "Night", hex: "#1f1b16", use: "Headings and dark bands" },
+      { name: "Soft ink", hex: "#554c40", use: "Reading text" },
+      { name: "Line", hex: "#e7dece", use: "Borders" },
+      { name: "Sand", hex: "#f6f0e6", use: "Quiet bands" },
+    ]}
+  />
+</Demo>
+
+Bright gold is hard to read as text on white, so links and prices use the darker bronze.
+
+## Buttons
+
+The main button fades from light gold to gold, with a thin darker edge. Corners are 4px, the same as the cards and photos.
+
+<Buttons />
+
+## Cards over dark bands
+
+Dark bands split up the long homepage. On some of them a white card hangs over the bottom edge, which ties the band to the section below.
+
+<PriceBand />
+
+## Icon badges
+
+Icons sit in gold circles. On photo cards, the circle covers the line where the photo meets the text.
+
+<DoshaCards />
+
+## Pages
+
+<Grid>
+  <Figure caption="Treatments and prices">
+    ![The Treatments page, with a dim treatment room behind the title](./shot-2.webp)
+  </Figure>
+  <Figure caption="A treatment">
+    ![The Shirodhara page, with photos beside the price and booking buttons](./shot-3.webp)
+  </Figure>
+  <Figure caption="Gift cards">
+    ![The gift cards page, with a lit candle behind the title](./shot-4.webp)
+  </Figure>
+  <Figure caption="Price list">
+    ![The homepage price list, a white card over a dark band](./shot-5.webp)
+  </Figure>
+</Grid>
+
+## Gift cards
+
+1. The buyer picks an amount and pays through Stripe.
+2. Stripe tells the site the payment went through.
+3. The site makes a code and a PDF gift card.
+4. Resend emails it out.
+
+## Two languages
+
+The spa is mainly for people in Finland, so the site opens in Finnish. Switching to English is saved in a cookie, and the page address stays the same.
+
+## File structure
+
+<FileTree tree={tree} />
