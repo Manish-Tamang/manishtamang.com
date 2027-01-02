@@ -1,0 +1,70 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const roles = [
+  { name: "Hero", use: "56px, the homepage only", sample: "Experience the Harmony", class: "hero" },
+  { name: "Section title", use: "36px", sample: "Rituals at the heart of the house", class: "section" },
+  { name: "Small title", use: "22px", sample: "Shirodhara Ritual", class: "small" },
+  { name: "Price", use: "24px", sample: "129€", class: "price" },
+]
+---
+
+<Demo caption="Rubik, at the sizes the site uses on a wide screen.">
+  <div class="space-y-6">
+    {
+      roles.map((role) => (
+        <div>
+          <p class="text-xs text-muted-foreground">
+            {role.name} · {role.use}
+          </p>
+          <p class:list={["sample mt-1", role.class]}>{role.sample}</p>
+        </div>
+      ))
+    }
+  </div>
+</Demo>
+
+<style>
+  @font-face {
+    font-family: "Rubik Spa";
+    src: url("../../../assets/fonts/Rubik-Variable.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
+  .sample {
+    color: #1f1b16;
+    font-family: "Rubik Spa", var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .hero {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .section {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+  }
+
+  .small {
+    font-size: 1.375rem;
+  }
+
+  .price {
+    color: #7d5f29;
+    font-size: 1.5rem;
+  }
+
+  :global(.dark) .sample {
+    color: #f6f0e6;
+  }
+
+  :global(.dark) .price {
+    color: #f2c94c;
+  }
+</style>
