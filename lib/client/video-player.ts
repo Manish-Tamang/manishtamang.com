@@ -10,8 +10,8 @@ let youtube: Promise<unknown> | undefined
 export const loadVideoJs = (withYouTube = false) => {
   core ??= Promise.all([import("@videojs/html/video/player"), import("@videojs/html/video/neutral-skin")])
   if (!withYouTube) return core
-  youtube ??= import("@videojs/html/media/youtube-video")
-  return Promise.all([core, youtube])
+  youtube ??= core.then(() => import("@videojs/html/media/youtube-video"))
+  return youtube
 }
 
 export const watchVideoPlayers = () => {
