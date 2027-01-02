@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets"
+import Demo from "@/components/blog/demo/Demo.astro"
+import vata from "@/assets/projects/himalayan-beauty-and-spa/vata.webp"
+import pitta from "@/assets/projects/himalayan-beauty-and-spa/pitta.webp"
+import kapha from "@/assets/projects/himalayan-beauty-and-spa/kapha.webp"
+
+const doshas = [
+  {
+    name: "Vata",
+    elements: "Air & space",
+    src: vata,
+    icon: "M120,104H24a8,8,0,0,1-8-8.53A8.17,8.17,0,0,1,24.27,88H112a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,111.73,72H92.29a4,4,0,0,1-4-4.58A32,32,0,1,1,120,104Zm119.92-2.29a32,32,0,0,0-63.59-2.29,4,4,0,0,0,4,4.58h19.44a8.17,8.17,0,0,1,8.25,7.47,8,8,0,0,1-8,8.53H32.27A8.17,8.17,0,0,0,24,127.47,8,8,0,0,0,32,136H208A32,32,0,0,0,239.92,101.71ZM152,152H40.27A8.17,8.17,0,0,0,32,159.47,8,8,0,0,0,40,168H143.73a8.17,8.17,0,0,1,8.25,7.47,8,8,0,0,1-8,8.53H124.29a4,4,0,0,0-4,4.58A32,32,0,1,0,152,152Z",
+  },
+  {
+    name: "Pitta",
+    elements: "Fire & water",
+    src: pitta,
+    icon: "M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85Zm40.51,135.49a57.6,57.6,0,0,1-46.56,46.55A7.65,7.65,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z",
+  },
+  {
+    name: "Kapha",
+    elements: "Earth & water",
+    src: kapha,
+    icon: "M205.41,159.07a60.9,60.9,0,0,1-31.83,8.86,71.71,71.71,0,0,1-27.36-5.66A55.55,55.55,0,0,0,136,194.51V224a8,8,0,0,1-8.53,8,8.18,8.18,0,0,1-7.47-8.25V211.31L81.38,172.69A52.5,52.5,0,0,1,63.44,176a45.82,45.82,0,0,1-23.92-6.67C17.73,156.09,6,125.62,8.27,87.79a8,8,0,0,1,7.52-7.52c37.83-2.23,68.3,9.46,81.5,31.25A46,46,0,0,1,103.74,140a4,4,0,0,1-6.89,2.43l-19.2-20.1a8,8,0,0,0-11.31,11.31l53.88,55.25c.06-.78.13-1.56.21-2.33a68.56,68.56,0,0,1,18.64-39.46l50.59-53.46a8,8,0,0,0-11.31-11.32l-49,51.82a4,4,0,0,1-6.78-1.74c-4.74-17.48-2.65-34.88,6.4-49.82,17.86-29.48,59.42-45.26,111.18-42.22a8,8,0,0,1,7.52,7.52C250.67,99.65,234.89,141.21,205.41,159.07Z",
+  },
+]
+---
+
+<Demo caption="The three body types in Ayurveda, as the homepage shows them.">
+  <ul class="cards">
+    {
+      doshas.map(({ name, elements, src, icon }) => (
+        <li>
+          <Image src={src} alt="" width={480} />
+          <div class="text">
+            <span class="badge" aria-hidden="true">
+              <svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor">
+                <path d={icon} />
+              </svg>
+            </span>
+            <p class="name">{name}</p>
+            <p class="elements">{elements}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Demo>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards li {
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e7dece;
+    border-radius: 4px;
+    background: #ffffff;
+    text-align: center;
+  }
+
+  .cards img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .text {
+    position: relative;
+    padding: 2rem 0.5rem 1.25rem;
+  }
+
+  .badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #f2c94c;
+    box-shadow: 0 0 0 4px #ffffff;
+    color: #1f1b16;
+    translate: -50% -50%;
+  }
+
+  .name,
+  .elements {
+    margin: 0;
+  }
+
+  .name {
+    color: #1f1b16;
+    font-weight: 600;
+  }
+
+  .elements {
+    color: #7d5f29;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+</style>

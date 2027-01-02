@@ -1,0 +1,105 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const rows = [
+  { name: "Shirodhara Ritual", time: "90 min", price: "129€" },
+  { name: "Himalayan Trekkers Recovery Massage", time: "60 / 90 min", price: "79€ – 109€" },
+  { name: "Urban Reset (Stress & Burnout)", time: "120 min", price: "129€" },
+  { name: "Jet Lag Recovery Ritual", time: "90 min", price: "99€" },
+]
+---
+
+<Demo plain caption="The price list on the homepage.">
+  <div class="band">
+    <p class="kicker">Treatment menu</p>
+    <p class="title">Most-loved treatments &amp; prices</p>
+    <ul>
+      {
+        rows.map(({ name, time, price }) => (
+          <li>
+            <span class="name">{name}</span>
+            <span class="time">{time}</span>
+            <span class="price">{price}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Demo>
+
+<style>
+  .band {
+    padding: 2rem 1.25rem 1.5rem;
+    border-radius: 4px;
+    background: linear-gradient(#1f1b16 calc(100% - 5rem), #f6f0e6 0);
+  }
+
+  .kicker,
+  .title {
+    margin: 0;
+  }
+
+  .kicker {
+    color: #f2c94c;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .title {
+    margin-top: 0.25rem;
+    color: #ffffff;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  ul {
+    margin: 1.5rem 0 0;
+    padding: 0.25rem 1.25rem;
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow:
+      0 1px 3px rgb(31 27 22 / 0.1),
+      0 18px 40px -20px rgb(31 27 22 / 0.28);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 6rem 6rem;
+    gap: 0.125rem 1rem;
+    margin: 0;
+    padding: 0.875rem 0;
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+
+  li + li {
+    border-top: 1px solid #e7dece;
+  }
+
+  .name {
+    color: #1f1b16;
+    font-weight: 500;
+  }
+
+  .time {
+    color: #6b6051;
+  }
+
+  .price {
+    color: #7d5f29;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  @media (max-width: 639px) {
+    li {
+      grid-template-columns: 1fr auto;
+    }
+
+    .name {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

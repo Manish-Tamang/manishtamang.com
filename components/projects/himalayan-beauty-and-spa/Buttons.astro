@@ -1,0 +1,111 @@
+---
+import Demo from "@/components/blog/demo/Demo.astro"
+
+const buttons = [
+  { name: "Gold", label: "Book Appointment", use: "Booking and other main actions", class: "gold" },
+  { name: "White", label: "Experience Abhyanga", use: "The quieter choice beside it", class: "white" },
+  { name: "Glass", label: "+358 45 787 05946", use: "On photos and dark bands", class: "glass" },
+]
+---
+
+<Demo caption="Hover one to see it change.">
+  <ul class="buttons">
+    {
+      buttons.map(({ name, label, use, class: kind }) => (
+        <li>
+          <div class:list={["stage", { night: kind === "glass" }]}>
+            <button type="button" class:list={["button", kind]}>
+              {label}
+            </button>
+          </div>
+          <span class="text-sm text-heading">{name}</span>
+          <span class="text-xs text-muted-foreground">{use}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Demo>
+
+<style>
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .buttons li {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stage {
+    display: grid;
+    height: 6rem;
+    margin-bottom: 0.625rem;
+    place-items: center;
+    border-radius: 4px;
+    background: #f6f0e6;
+  }
+
+  .night {
+    background: #1f1b16;
+  }
+
+  .button {
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 4px;
+    color: #1f1b16;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: var(--cursor-hand);
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .button:focus-visible {
+    outline: 2px solid #7d5f29;
+    outline-offset: 3px;
+  }
+
+  .gold {
+    background: linear-gradient(180deg, #f2c94c, #d4a72c);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 0 0 1px #b88d1f;
+  }
+
+  .gold:hover {
+    background: linear-gradient(180deg, #d4a72c, #b88d1f);
+  }
+
+  .white {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px #e7dece;
+  }
+
+  .white:hover {
+    box-shadow: inset 0 0 0 1px #554c40;
+  }
+
+  .glass {
+    background: rgb(255 255 255 / 0.1);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  }
+
+  .glass:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .glass:focus-visible {
+    outline-color: #f2c94c;
+  }
+</style>
